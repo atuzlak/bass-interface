@@ -1,0 +1,378 @@
+{
+ "input_buffer.cir": {
+  "zin_100hz": {
+   "min": 2000000.0
+  },
+  "zin_1khz": {
+   "min": 1000000.0
+  },
+  "lf_10hz_db": {
+   "min": -0.5
+  },
+  "lf_30hz_db": {
+   "min": -0.1
+  },
+  "hf_20khz_db": {
+   "min": -0.1
+  },
+  "en_1khz": {
+   "max": 6e-09
+  },
+  "ein_20_20k": {
+   "max": 1e-06
+  },
+  "thd_17dbu_pct": {
+   "max": 0.1
+  },
+  "vpk_17dbu": {
+   "min": 7.7
+  }
+ },
+ "gain_stage.cir": {
+  "gain_min_db": {
+   "min": -0.5,
+   "max": 1.0
+  },
+  "gain_max_db": {
+   "min": 39.0,
+   "max": 41.5
+  },
+  "pad_db": {
+   "min": -11.0,
+   "max": -9.0
+  },
+  "lf_10hz_max_db": {
+   "min": -1.0
+  },
+  "hf_20khz_max_db": {
+   "min": -0.5
+  },
+  "ein_dbu": {
+   "max": -116.0
+  },
+  "headroom_db": {
+   "min": 8.0
+  },
+  "headroom_min_gain_db": {
+   "min": 6.0
+  },
+  "thd_fs_pct": {
+   "max": 0.1
+  },
+  "gain_open_wiper_db": {
+   "max": 41.5
+  }
+ },
+ "meter_detector.cir": {
+  "slap_capture_db": {
+   "min": -1.0,
+   "max": 0.5
+  },
+  "attack_ms": {
+   "max": 0.1
+  },
+  "ledmin": {
+   "max": 0.5
+  },
+  "clip_hold_s": {
+   "min": 0.4,
+   "max": 1.2
+  },
+  "release_s": {
+   "min": 0.2,
+   "max": 0.5
+  },
+  "static_err_db": {
+   "min": -0.5,
+   "max": 0.5
+  },
+  "idle_mv": {
+   "max": 20.0
+  }
+ },
+ "headphone_amp.cir": {
+  "gain_high_db": {
+   "min": 11.7,
+   "max": 12.7
+  },
+  "gain_low_db": {
+   "min": -6.8,
+   "max": -4.8
+  },
+  "v300_rms": {
+   "min": 6.4
+  },
+  "thd_300_pct": {
+   "max": 0.1
+  },
+  "v32_rms": {
+   "min": 1.7
+  },
+  "thd_32_pct": {
+   "max": 0.1
+  },
+  "thd_32_30hz_pct": {
+   "max": 0.1
+  },
+  "lf_30hz_db": {
+   "min": -0.1,
+   "max": 0.1
+  },
+  "lf_10hz_db": {
+   "min": -0.1
+  },
+  "hf_20khz_db": {
+   "min": -0.2
+  },
+  "peak_db": {
+   "max": 3.0
+  },
+  "overshoot_pct": {
+   "max": 25.0
+  },
+  "noise_low_uv": {
+   "max": 3.0
+  }
+ },
+ "lf_response.cir": {
+  "hp_10hz_db": {
+   "min": -1.0
+  },
+  "line_10hz_db": {
+   "min": -1.0
+  },
+  "sub_10hz_db": {
+   "min": -1.0
+  },
+  "adc_10hz_db": {
+   "min": -1.0
+  },
+  "hp_30hz_db": {
+   "min": -0.3
+  },
+  "line_30hz_db": {
+   "min": -0.3
+  },
+  "hp_10hz_maxgain_db": {
+   "min": -1.5
+  },
+  "di_30hz_db": {
+   "min": -0.5
+  },
+  "di_f3_hz": {
+   "max": 5.0
+  },
+  "di_level_db": {
+   "min": -22.5,
+   "max": -19.5
+  },
+  "thru_10hz_db": {
+   "min": -0.5
+  },
+  "thru_f3_10k_hz": {
+   "max": 5.0
+  },
+  "thru_gain_db": {
+   "min": -0.3,
+   "max": 0.3
+  },
+  "thru_hum_rej_db": {
+   "max": -30.0
+  },
+  "mix_leak_31hz_db": {
+   "max": -40.0
+  }
+ },
+ "dc_offset.cir": {
+  "hp_high_worst_mv": {
+   "max": 20.0
+  },
+  "hp_low_worst_mv": {
+   "max": 20.0
+  },
+  "hp_high_worst_neg_mv": {
+   "max": 20.0
+  },
+  "hp_low_worst_neg_mv": {
+   "max": 20.0
+  },
+  "hp_high_typ_mv": {
+   "max": 5.0
+  },
+  "line_worst_mv": {
+   "max": 10.0
+  },
+  "sub_worst_mv": {
+   "max": 10.0
+  },
+  "volpot_worst_mv": {
+   "max": 5.0
+  },
+  "mixpot_worst_mv": {
+   "max": 5.0
+  },
+  "gainpot_worst_mv": {
+   "max": 5.0
+  }
+ },
+ "adc_clamp.cir": {
+  "thd_m1dbfs_pct": {
+   "max": 0.0032
+  },
+  "thd_0dbfs_pct": {
+   "max": 0.03
+  },
+  "iclamp_0dbfs_ua": {
+   "max": 1.0
+  },
+  "pin_max_27c": {
+   "max": 5.0
+  },
+  "pin_max_m10c": {
+   "max": 5.0
+  },
+  "pin_max_60c": {
+   "max": 5.0
+  },
+  "pin_max_hr": {
+   "max": 5.0
+  },
+  "pin_min_27c": {
+   "min": -1.7
+  },
+  "ipin_asym_ma": {
+   "max": 2.0
+  },
+  "vclp_overshoot_mv": {
+   "max": 100.0
+  },
+  "vclp_ripple_mv": {
+   "max": 5.0
+  }
+ },
+ "mute.cir": {
+  "thd_unmuted_1k_pct": {
+   "max": 0.001
+  },
+  "thd_unmuted_20k_pct": {
+   "max": 0.01
+  },
+  "mute_jfet_db": {
+   "max": -32.0
+  },
+  "mute_total_db": {
+   "max": -70.0
+  },
+  "mute_time_ms": {
+   "max": 50.0
+  },
+  "unmute_time_ms": {
+   "max": 100.0
+  },
+  "click_mute_mv": {
+   "max": 10.0
+  },
+  "click_unmute_mv": {
+   "max": 10.0
+  }
+ },
+ "negative_rail.cir": {
+  "headroom_idle_v": {
+   "min": 1.0
+  },
+  "headroom_110ma_v": {
+   "min": 0.85
+  },
+  "ripple_idle_mv": {
+   "max": 20.0
+  },
+  "headroom_290ma_v": {
+   "min": 0.7
+  }
+ },
+ "power_sequence.cir": {
+  "t_rails_s": {
+   "min": 0.2,
+   "max": 1.5
+  },
+  "track_err_v": {
+   "max": 0.6
+  },
+  "mute_at_enable_v": {
+   "min": 3.0
+  },
+  "unmute_delay_s": {
+   "min": 0.3,
+   "max": 2.5
+  },
+  "idle_branch_ma": {
+   "max": 262.0
+  },
+  "n10_at_ovl_mute_v": {
+   "max": -9.8
+  },
+  "p10_at_ovl_mute_v": {
+   "min": 9.8
+  },
+  "ovl_period_s": {
+   "min": 0.5,
+   "max": 4.0
+  },
+  "n10_after_ovl_v": {
+   "max": -9.8
+  },
+  "mute_after_ovl_v": {
+   "max": -8.0
+  },
+  "port_max_ma": {
+   "max": 500.0
+  },
+  "mute_lead_pd_ms": {
+   "min": 1.0
+  },
+  "t_mute_pd_ms": {
+   "max": 1.0
+  },
+  "n10_at_ovl_mute_hi_v": {
+   "max": -9.8
+  },
+  "p10_at_ovl_mute_hi_v": {
+   "min": 9.8
+  },
+  "ovl_period_hi_s": {
+   "min": 0.5,
+   "max": 4.0
+  },
+  "n10_after_ovl_hi_v": {
+   "max": -9.8
+  },
+  "port_max_hi_ma": {
+   "max": 900.0
+  },
+  "unmute_mon_delay_s": {
+   "min": 0.3,
+   "max": 2.5
+  },
+  "en_rails_low_v": {
+   "max": 0.65
+  },
+  "en_after_rails_s": {
+   "min": 0.1
+  },
+  "unmute_early_s": {
+   "min": 0.1
+  },
+  "unmute_mon_early_s": {
+   "min": 0.1
+  },
+  "en_rails_low_early_v": {
+   "max": 0.65
+  },
+  "unmute_late_s": {
+   "max": 3.0
+  },
+  "en_rails_low_late_v": {
+   "max": 0.65
+  }
+ }
+}

@@ -1,0 +1,97 @@
+* bass-(inter)face prototype v1 - monitor mute: JFET shunt at the line-driver input + BJT shunt at the output (arch. sim item 8)
+* SPEC [9], [11]: plugging in headphones mutes line and sub outputs.  [14]: no pops/clicks.  [3]: the mute elements must not
+* distort the un-muted signal at any level the path can pass (+/-4.6 V at the JFET node before the x2 driver clips).
+* Control line MUTE_MON_C: -10 V = un-muted, +4.7 V = muted (from +5V_HOLD through the AO3401A).
+* Limits in limits.json:
+*   thd_unmuted_1k_pct <= 0.001 %    [3] JFET off, worst pinch-off (-3 V), 4.6 V peak at the node (the most the path can pass)
+*   thd_unmuted_20k_pct <= 0.01 %    [3] the same at 20 kHz and DAC full scale (2.97 V peak): voltage-dependent gate capacitance
+*   mute_jfet_db <= -32 dB        [9] input shunt alone, worst on-resistance (100 ohm against 4.7 kohm = -33.6 dB)
+*   mute_total_db <= -70 dB       [9] both shunts (architecture: about 80 dB)
+*   mute_time_ms <= 50 ms         [9] time from the control edge until the output is 40 dB down
+*   click_mute_mv, click_unmute_mv <= 10 mV   [14] output step when the mute engages / releases without signal
+*   unmute_time_ms <= 100 ms      [9] signal back within 1 dB after release of the control line
+.include models.inc
+.param amp=4.6 f0=1k corner=0 ctl=0
+Vp vp 0 10
+Vn vn 0 -10
+Vin vol 0 dc 0 sin(0 {amp} {f0})
+* control line: ctl=0 static un-muted, 1 static muted, 2 mute at 20 ms and release at 120 ms
+Vc mc 0 pwl(0 {ctl==1 ? 4.7 : -10} 20m {ctl==1 ? 4.7 : -10} 20.05m {ctl==0 ? -10 : 4.7} 120m {ctl==0 ? -10 : 4.7} 120.5m {ctl==1 ? 4.7 : -10})
+C501 vol lla 10u
+R501 lla llb 4.7k
+R502 llb 0 1meg
+R506 mc llg 1meg
+C502 llg 0 10n
+.if (corner == 0)
+J1 llb llg 0 J113HI
+.else
+J1 llb llg 0 J113LO
+.endif
+X6 llb lln ldrv vp vn OPAMP hr=0.9
+R503 ldrv lln 4.7k
+C503 ldrv lln 100p
+R504 lln 0 4.7k
+R505 ldrv line 100
+C504 line 0 470p
+R507 mc qb 4.7k
+C505 qb 0 100n
+Q1 line qb 0 Q2SC3326
+Rline line 0 10k
+.control
+* --- un-muted, 1 kHz, 4.6 V peak at the JFET node
+tran 1.953125u 9.998046875m 2m 1.953125u
+linearize v(llb)
+set specwindow=none
+fft v(llb)
+let m = mag(v(llb))
+let thd_unmuted_1k_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_unmuted_1k_pct
+* --- 20 kHz: 8 periods in 4096 points
+alterparam f0=20k
+alterparam amp=2.97
+reset
+tran 97.65625n 0.4999023m 0.1m 97.65625n
+linearize v(llb)
+fft v(llb)
+let m = mag(v(llb))
+let thd_unmuted_20k_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2)/m[8]
+print thd_unmuted_20k_pct
+* --- muted, worst on-resistance
+alterparam f0=1k
+alterparam amp=2
+alterparam corner=1
+alterparam ctl=1
+reset
+tran 5u 60m 40m 5u
+meas tran a_in rms v(lla)
+meas tran a_b rms v(llb)
+meas tran a_out rms v(line)
+let mute_jfet_db = 20*log10(a_b/a_in)
+let mute_total_db = 20*log10(a_out/(2*a_in))
+print mute_jfet_db mute_total_db
+* --- dynamic: mute at 20 ms, release at 120 ms, with signal
+alterparam ctl=2
+reset
+tran 5u 400m 0 5u
+meas tran e1 rms v(line) from=18m to=20m
+let lvl = e1/100
+meas tran tm when v(line)=lvl cross=last from=20m to=119m
+let mute_time_ms = (tm-20m)*1000
+print mute_time_ms
+let lv2 = 2*2*0.89*0.99
+meas tran tu when v(line)=lv2 rise=1 from=120m
+let unmute_time_ms = (tu-120.5m)*1000
+print unmute_time_ms
+* --- the same without signal: clicks
+alterparam amp=0
+reset
+tran 5u 400m 0 5u
+meas tran c1a max v(line) from=20m to=119m
+meas tran c1b min v(line) from=20m to=119m
+meas tran c2a max v(line) from=120m to=400m
+meas tran c2b min v(line) from=120m to=400m
+let click_mute_mv = 1000*max(abs(c1a), abs(c1b))
+let click_unmute_mv = 1000*max(abs(c2a), abs(c2b))
+print click_mute_mv click_unmute_mv
+.endc
+.end

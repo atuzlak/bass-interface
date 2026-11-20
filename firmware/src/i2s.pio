@@ -1,0 +1,64 @@
+;
+; bass-(inter)face · prototype v1 — I2S slave programs for the RP2040 PIO
+;
+; The PCM1865 is the I2S clock master (BCK 3.072 MHz, LRCK 48 kHz, both from
+; its own 24.576 MHz crystal). The RP2040 only listens to those clocks:
+;   - two receive state machines (one per ADC data line)
+;   - one transmit state machine (data line of the PCM5102A)
+; All three synchronise once to the falling edge of LRCK (start of the left
+; slot) and then count bit clocks: 32 per slot, 64 per frame. The firmware
+; restarts them whenever the clocks have been interrupted.
+;
+; I2S framing (Philips): LRCK changes on a falling BCK edge, data changes on
+; falling edges and is valid on rising edges, the MSB is transmitted one bit
+; clock after the LRCK edge.
+;
+; Timing at a 48 MHz system clock (20.8 ns): one BCK period is 15.6 system
+; clocks, one half period 7.8. Each loop below needs 3 clocks, the input
+; synchroniser adds 2. See README.md "PIO timing margin" and
+; tests/test_pio_i2s.py, which runs these programs in an emulator.
+;
+; SPDX-License-Identifier: MIT
+
+.define PUBLIC BF_PIO_BCK_GPIO  10
+.define PUBLIC BF_PIO_LRCK_GPIO 11
+
+; ---------------------------------------------------------------------------
+; Receive: one data pin (IN base), shift left, autopush every 32 bits.
+;
+; The first rising BCK edge after the LRCK edge samples the "delay" bit of the
+; I2S format, so a pushed word looks like this (MSB first):
+;     bit 31      : delay bit (last bit of the previous slot, always 0)
+;     bits 30..7  : the 24-bit sample, MSB first
+;     bits 6..0   : padding of the 32-bit slot
+; sample = (int32_t)(word << 1) >> 8
+; ---------------------------------------------------------------------------
+.program i2s_slave_rx
+    wait 1 gpio BF_PIO_LRCK_GPIO       ; right slot in progress ...
+    wait 0 gpio BF_PIO_LRCK_GPIO       ; ... LRCK falls: left slot starts, BCK is low
+.wrap_target
+    wait 1 gpio BF_PIO_BCK_GPIO        ; rising edge: data is valid
+    in   pins, 1
+    wait 0 gpio BF_PIO_BCK_GPIO
+.wrap
+
+; ---------------------------------------------------------------------------
+; Transmit: one data pin (OUT base), shift left, autopull every 32 bits.
+;
+; After the LRCK edge the pin still carries bit 0 of the previous word (always
+; 0), which the DAC reads as the delay bit. Bit 31 of the new word is driven
+; after the next falling BCK edge and read by the DAC on the second rising
+; edge, as I2S requires. A word is therefore  sample24 << 8.
+;
+; The TX FIFO must never run empty (a stalled "out" would lose bit sync):
+; a DMA channel feeds it from a ring buffer for as long as the state machine
+; is enabled.
+; ---------------------------------------------------------------------------
+.program i2s_slave_tx
+    wait 1 gpio BF_PIO_LRCK_GPIO
+    wait 0 gpio BF_PIO_LRCK_GPIO       ; left slot starts, BCK is low
+.wrap_target
+    wait 1 gpio BF_PIO_BCK_GPIO        ; DAC samples the bit that is on the pin
+    wait 0 gpio BF_PIO_BCK_GPIO        ; falling edge: next bit
+    out  pins, 1
+.wrap

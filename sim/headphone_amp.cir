@@ -1,0 +1,106 @@
+* bass-(inter)face prototype v1 - headphone amplifier (U401 OPA1622, gain x4.08, DC-coupled, sheet "headphone")
+* SPEC [8]: drives 32-300 ohm loudly and cleanly, low/high gain switch.  [5]: full low end to ~30 Hz without loss or
+* distortion, even at high volume.  Supply = filtered raw rails behind 1 ohm (+11.6 / -11.2 V under load).
+* Limits in limits.json:
+*   gain_high_db 11.7 ... 12.7 dB, gain_low_db -6.8 ... -4.8 dB     [8] gain switch (+12 / -6 dB nominal)
+*   v300_rms >= 6.4 V, thd_300_pct <= 0.1 %    [8] 135 mW into 300 ohm, no clipping
+*   v32_rms >= 1.70 V, thd_32_pct <= 0.1 %     [8] 90 mW into 32 ohm (amplifier capability; the USB budget, not the amplifier,
+*                                                  sets the continuous power on a default port, see power_overload.cir)
+*   thd_32_30hz_pct <= 0.1 %                   [5] same level at 30 Hz: no extra distortion at the low end
+*   lf_30hz_db -0.1 ... +0.1 dB, lf_10hz_db >= -0.1 dB   [5] response at 30 Hz / 10 Hz relative to 1 kHz (32 ohm): DC-coupled
+*   hf_20khz_db >= -0.2 dB                     flat audio band
+*   peak_db <= 3 dB                            stability: no gain peaking with 300 ohm || 2.2 nF cable up to 30 MHz
+*   overshoot_pct <= 25 %                      stability: step response into 2.2 nF with no headphone connected
+*   noise_low_uv <= 3 uV                       [21] output noise 20 Hz - 20 kHz, Low position (target A26)
+.include models.inc
+.param rl=300 low=0 amp=2.275 f0=1k cl=1p
+Vp vpr 0 11.7
+Vn vnr 0 -11.3
+R411 vpr vp 1
+R412 vnr vn 1
+C411 vp 0 10u
+C412 0 vn 10u
+Vin vol 0 dc 0 ac 1 sin(0 {amp} {f0})
+* phones switch on the front board: High shorts the 4.7k
+R318 vol hpin {4.7k*low+1m}
+R319 hpin 0 680
+R401 hpin inp 220
+C401 inp 0 220p
+R402 inp 0 47k
+X1 inp inn o vp vn OPAMP gbw=32e6 sr=10e6 en=2.8e-9 hr=1.0 ro=4 ilim=145m ib=1.2u
+R403 o inn 1.2k
+C402 o inn 100p
+R404 inn 0 390
+R405 o hp 2.2
+Rl hp 0 {rl}
+Cl hp 0 {cl}
+.control
+* --- 300 ohm, 6.5 Vrms at the jack (141 mW)
+ac dec 20 1 30meg
+meas ac gain_high_db find vdb(hp) at=1k
+tran 1.953125u 9.998046875m 2m 1.953125u
+meas tran v300_rms rms v(hp)
+linearize v(hp)
+set specwindow=none
+fft v(hp)
+let m = mag(v(hp))
+let thd_300_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_300_pct
+* --- 32 ohm, 1.73 Vrms (94 mW)
+alterparam rl=32
+alterparam amp=0.6415
+reset
+ac dec 20 1 30meg
+meas ac g1k find vdb(hp) at=1k
+meas ac g30 find vdb(hp) at=30
+meas ac g10 find vdb(hp) at=10
+meas ac g20k find vdb(hp) at=20k
+let lf_30hz_db = g30 - g1k
+let lf_10hz_db = g10 - g1k
+let hf_20khz_db = g20k - g1k
+print lf_30hz_db lf_10hz_db hf_20khz_db
+tran 1.953125u 9.998046875m 2m 1.953125u
+meas tran v32_rms rms v(hp)
+linearize v(hp)
+fft v(hp)
+let m = mag(v(hp))
+let thd_32_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_32_pct
+* --- 32 ohm at 30 Hz: 4 periods in 4096 points -> harmonic k is bin 4k
+alterparam f0=30
+reset
+tran 32.5520833u 199.96744m 66.666667m 32.5520833u
+linearize v(hp)
+fft v(hp)
+let m = mag(v(hp))
+let thd_32_30hz_pct = 100*sqrt(m[8]^2+m[12]^2+m[16]^2+m[20]^2+m[24]^2+m[28]^2+m[32]^2+m[36]^2)/m[4]
+print thd_32_30hz_pct
+* --- Low position, 300 ohm: gain and noise
+alterparam f0=1k
+alterparam rl=300
+alterparam low=1
+reset
+ac dec 20 1 30meg
+meas ac gain_low_db find vdb(hp) at=1k
+noise v(hp) vin dec 30 20 20k
+let noise_low_uv = onoise_total*1e6
+print noise_low_uv
+* --- stability with cable capacitance
+alterparam low=0
+alterparam cl=2.2n
+reset
+ac dec 40 100 30meg
+meas ac gmax max vdb(hp)
+meas ac gref find vdb(hp) at=1k
+let peak_db = gmax - gref
+print peak_db
+alterparam rl=1meg
+reset
+alter @vin[pulse] = [ 0 0.2 1u 50n 50n 1 2 ]
+tran 5n 20u 0 5n
+meas tran vmax max v(hp)
+meas tran vfin find v(hp) at=19u
+let overshoot_pct = 100*(vmax/vfin-1)
+print overshoot_pct
+.endc
+.end

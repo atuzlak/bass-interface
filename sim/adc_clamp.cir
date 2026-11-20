@@ -1,0 +1,154 @@
+* bass-(inter)face prototype v1 - ADC input protection clamp (sheet "usb_audio"; arch. sim item 7, review item S1)
+* SPEC [3]: headroom - the analog side swings +/-9.4 V, the PCM1865 pin may only see -1.7 ... +5.0 V (absolute maximum),
+* [16]: the clamp must be transparent up to ADC full scale (2.97 V peak at the pin = 3.17 V at node N; pin biased at 1.65 V).
+* Path: op-amp -> 1 kohm -> N (2 + 2 clamp diodes to +/-VCL) -> 10 uF -> 680 ohm -> pin (10 kohm to 1.65 V)..
+* One pin is simulated in detail, the other four are lumped (area 8, 250 ohm) so that the references see all five clamping.
+* Transistor model with base and collector resistance; corner "hr" = high series resistance, low IS (review item S1).
+* Limits in limits.json:
+*   thd_m1dbfs_pct <= 0.0032 % (-90 dB)   [16] below the PCM1865's own THD+N (-93 dB) at -1 dBFS
+*   thd_0dbfs_pct  <= 0.03 %  (-70 dB)    [16] at exactly full scale
+*   iclamp_0dbfs_ua <= 1 uA               [16] clamp current at the peak of 0 dBFS (arch. 4)
+*   pin_max_27c, pin_max_m10c, pin_max_60c, pin_max_hr <= 5.0 V   [3] pin at +9.4 V drive: 27 C, -10 C, +60 C, and the
+*                                         worst corner (-10 C, high-resistance transistors, reference +0.5 %, AVDD/2 +2 %)
+*   pin_min_27c >= -1.7 V                 [3] the same for -9.4 V
+*   ipin_asym_ma <= 2 mA                  [3] asymmetric overdrive (30/70 duty square wave, +/-9.4 V): current forced into the
+*                                         pin's own protection through the coupling capacitor (datasheet: 5 mA absolute maximum)
+*   vclp_overshoot_mv <= 100 mV, vclp_ripple_mv <= 5 mV   reference loop: step of all five pins into the clamp, no oscillation
+.include models.inc
+.param rb=2.4k amp=3.092 vref=2.495 vbias=1.65 f0=1k
+.param hrc=0 tc=27 m0=1 m1=0 m2=0 m3=0 m4=0
+.options temp={tc}
+Vp vp 0 10
+Vn vn 0 -10
+* mode 0: sine ; 1: DC +9.4 V ; 2: DC -9.4 V ; 3: 30/70 duty square +/-9.4 V, 100 Hz ; 4: step 0 -> 9.4 V at 1 ms
+Vsq sq 0 pulse(-9.4 9.4 0 2u 2u 3m 10m)
+Vst st 0 pulse(0 9.4 1m 1u 1u 1 2)
+Bs src 0 V = {m0}*{amp}*sin(2*3.14159265*{f0}*time) + {m1}*9.4 - {m2}*9.4 + {m3}*v(sq) + {m4}*v(st)
+R601 src n 1k
+Vip n nq 0
+* two transistors in parallel per direction (halves the ohmic drop, review item S1)
+QP vclp nq nq QCL 2
+QN n vcln vcln QCL 2
+C601 n 0 1n
+C602 n nb 10u
+R602 nb pin 680
+Rpin pin bias 10k
+Vb bias 0 {vbias}
+* the pin's own protection, idealised at the absolute-maximum voltages
+Vph ph 0 5.0
+Vpl pl 0 -1.7
+Dph pin ph DIDEAL
+Dpl pl pin DIDEAL
+.model DIDEAL D(IS=1e-12 N=0.05)
+* the four other pins
+R6x src n4 250
+QP4 vclp n4 n4 QCL 8
+QN4 n4 vcln vcln QCL 8
+C6x n4 0 4n
+* +VCL
+R610 vp vclp 4.7k
+X431p vclp 0 vcpr REF431 vref={vref}
+C610 vclp 0 10u
+R611 vclp vcpr 1k
+R612 vcpr d1 {rb}
+QT1 d2 d1 d1 QCL
+QT2 d3 d2 d2 QCL
+QT3 0 d3 d3 QCL
+* -VCL
+R620 vcln vn 4.7k
+X431n 0 vcln vcnr REF431 vref={vref}
+C620 0 vcln 10u
+R621 0 vcnr 1k
+R622 vcnr e1 {rb}
+QU1 e2 e1 e1 QCL
+QU2 e3 e2 e2 QCL
+QU3 vcln e3 e3 QCL
+.if (hrc == 1)
+.model QCL NPN(IS=5f XTI=3 EG=1.11 VAF=74.03 BF=416.4 NE=1.259 ISE=6.734f IKF=66.78m XTB=1.5 BR=.7371 NC=2 RC=2 RB=18 CJC=3.638p CJE=4.493p TR=239.5n TF=301.2p)
+.else
+.model QCL NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=416.4 NE=1.259 ISE=6.734f IKF=66.78m XTB=1.5 BR=.7371 NC=2 RC=1 RB=10 CJC=3.638p CJE=4.493p TR=239.5n TF=301.2p)
+.endif
+.control
+* --- -1 dBFS
+alterparam amp=3.092
+reset
+tran 1.953125u 9.998046875m 2m 1.953125u
+linearize v(pin)
+set specwindow=none
+fft v(pin)
+let m = mag(v(pin))
+let thd_m1dbfs_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_m1dbfs_pct
+* --- 0 dBFS
+alterparam amp=3.469
+reset
+tran 1.953125u 9.998046875m 2m 1.953125u
+meas tran npk max v(n)
+meas tran icl max i(vip)
+let iclamp_0dbfs_ua = icl*1e6
+print iclamp_0dbfs_ua
+meas tran vclp_nom avg v(vclp)
+meas tran vcln_nom avg v(vcln)
+linearize v(pin)
+fft v(pin)
+let m = mag(v(pin))
+let thd_0dbfs_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_0dbfs_pct
+* --- static clamp level, +9.4 V and -9.4 V (pin = N + bias once the capacitor has settled: evaluate as N + bias)
+alterparam m0=0
+alterparam m1=1
+reset
+op
+let pin_max_27c = v(n)*10/10.68 + 1.65
+print pin_max_27c
+alterparam tc=-10
+reset
+op
+let pin_max_m10c = v(n)*10/10.68 + 1.65
+print pin_max_m10c
+alterparam tc=60
+reset
+op
+let pin_max_60c = v(n)*10/10.68 + 1.65
+print pin_max_60c
+alterparam tc=-10
+alterparam hrc=1
+alterparam vref=2.5075
+reset
+op
+let pin_max_hr = v(n)*10/10.68 + 1.683
+print pin_max_hr
+alterparam tc=27
+alterparam hrc=0
+alterparam vref=2.495
+alterparam m1=0
+alterparam m2=1
+reset
+op
+let pin_min_27c = v(n)*10/10.68 + 1.65
+print pin_min_27c
+* --- asymmetric overdrive
+alterparam m2=0
+alterparam m3=1
+reset
+tran 20u 0.6 0.4 20u
+meas tran ia max i(vph)
+meas tran ib max i(vpl)
+let ipin_asym_ma = 1000*max(ia, ib)
+print ipin_asym_ma
+meas tran pin_asym_max max v(pin)
+meas tran pin_asym_min min v(pin)
+* --- reference loop: all five pins step into the clamp
+alterparam m3=0
+alterparam m4=1
+reset
+tran 2u 40m 0 2u
+meas tran vc_max max v(vclp) from=1m to=40m
+meas tran npk4 max v(n)
+meas tran vc_fin avg v(vclp) from=35m to=40m
+meas tran vc_pp pp v(vclp) from=30m to=40m
+let vclp_overshoot_mv = 1000*(vc_max - vc_fin)
+let vclp_ripple_mv = 1000*vc_pp
+print vclp_overshoot_mv vclp_ripple_mv
+.endc
+.end

@@ -1,0 +1,55 @@
+{
+  "architecture": {
+    "deps": [],
+    "status": "done",
+    "done_at": "2026-11-18T18:30"
+  },
+  "schematic": {
+    "deps": [
+      "architecture"
+    ],
+    "status": "done",
+    "done_at": "2026-11-18T20:09"
+  },
+  "pcb": {
+    "deps": [
+      "schematic"
+    ],
+    "status": "done",
+    "done_at": "2026-11-20T09:18"
+  },
+  "firmware": {
+    "deps": [
+      "schematic"
+    ],
+    "status": "done",
+    "done_at": "2026-11-19T18:50"
+  },
+  "jlcpcb": {
+    "deps": [
+      "pcb"
+    ],
+    "status": "done",
+    "done_at": "2026-11-20T10:17"
+  },
+  "enclosure": {
+    "deps": [
+      "pcb"
+    ],
+    "status": "pending"
+  },
+  "docs": {
+    "deps": [
+      "jlcpcb",
+      "enclosure",
+      "firmware"
+    ],
+    "status": "pending"
+  },
+  "final": {
+    "deps": [
+      "docs"
+    ],
+    "status": "pending"
+  }
+}

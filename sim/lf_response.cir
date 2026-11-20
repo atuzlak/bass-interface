@@ -1,0 +1,167 @@
+* bass-(inter)face prototype v1 - low-frequency response of the complete analog path, DI and Thru coupling (arch. sim items 1, 10)
+* SPEC [1]: flat down to ~10 Hz.  [5]: headphone amp and all output coupling deliver the full low end (~30 Hz).  [13]: buffered thru.
+* Chain: jack -> buffer -> gain stage (param t) -> 100 uF -> Mix pot (full BASS) -> mix buffer -> Volume (full) -> volume buffer
+*        -> headphone amp (32 ohm) / 10 uF -> line driver -> 10 kohm / sub / ADC pin (1k + 10 uF + 680 + 10k).
+* All values are relative to 1 kHz.  Limits in limits.json:
+*   hp_10hz_db, line_10hz_db, sub_10hz_db, adc_10hz_db >= -1 dB     [1] A24: -1 dB at 10 Hz jack to output (Gain at 12 o'clock)
+*   hp_30hz_db, line_30hz_db >= -0.3 dB                              [5] nothing lost at 30 Hz
+*   hp_10hz_maxgain_db >= -1.5 dB                                    [1] the same at the +40 dB end stop (gain-leg capacitor)
+*   di_30hz_db >= -0.5 dB, di_f3_hz <= 5 Hz                          [12] A24: DI coupling, 1.2 kohm microphone input
+*   di_level_db -22.5 ... -19.5 dB                                   [12] mic level: -20 dB unloaded, -21.9 dB into 1.2 kohm (2 x 147 ohm source)
+*   thru_10hz_db >= -0.5 dB (100 kohm amp input), thru_f3_10k_hz <= 5 Hz (10 kohm worst-case load)   [13]
+*   mix_leak_31hz_db <= -40 dB                                       [2, 16] bass that leaks into the monitor mix with Mix fully at USB,
+*                                                                    at low B (31 Hz), 100 uF capacitors at -20 % (47 ohm / 10 kohm = -46.6 dB at mid band)
+*   thru_gain_db -0.3 ... +0.3 dB                                    [13] unity
+*   thru_hum_rej_db <= -30 dB                                        [21] ground-compensated thru with all four resistors at their
+*                                                                    1 % limits in the worst direction (arch. sim item 10)
+.include models.inc
+.param t=0.5 hum=0 sig=1 rthru=100k
+Vp vp 0 10
+Vn vn 0 -10
+Vin tip 0 dc 0 ac {sig}
+R101 tip ina 220
+C101 ina 0 100p
+C102 ina hiz 100n
+R102 hiz 0 3meg
+X1 hiz buf buf vp vn OPAMP
+R103 buf 0 1meg
+X2 buf inv bass vp vn OPAMP
+R104 bass inv 47k
+C103 bass inv 47p
+Rtop bass w {t*10k+1m}
+Rbot w gb {(1-t)*10k+1m}
+Rw w inv 1m
+R105 inv gc 430
+R106 gb gc 100
+C104 gc 0 940u
+* mix: 100 uF at each track end, two 10k gangs to the DAC outputs (47 ohm), wiper at the BASS end
+C301 bass mixb 100u
+R304 mixb 0 1meg
+Rmixl mixb mdl 10k
+Rmixr mixb mdr 10k
+C302 mdl dacl 100u
+C303 mdr dacr 100u
+Rdl dacl 0 47
+Rdr dacr 0 47
+* end-stop isolation of the Mix pot (review N1): knob fully at USB, bass source 1 V, capacitors at -20 %
+Vmx mxs 0 dc 0 ac 1
+Cmx1 mxs mxb 80u
+Rmx mxb mxw 10k
+Cmx2 mxw mxd 80u
+Rmx2 mxd 0 47
+Rmx3 mxw 0 1meg
+X3 mixb mon mon vp vn OPAMP
+* volume pot full up, buffer
+Rvol mon 0 10k
+X4 mon vol vol vp vn OPAMP
+* headphone amp, High, 32 ohm
+R319 vol 0 680
+X5 vol hn ho vp vn OPAMP gbw=32e6 sr=10e6 en=2.8e-9 hr=1 ro=4 ilim=145m
+R403 ho hn 1.2k
+R404 hn 0 390
+R405 ho hp 2.2
+Rhp hp 0 32
+* line driver
+C501 vol lla 10u
+R501 lla llb 4.7k
+R502 llb 0 1meg
+X6 llb lln ldrv vp vn OPAMP
+R503 ldrv lln 4.7k
+R504 lln 0 4.7k
+R505 ldrv line 100
+Rline line 0 10k
+* sub: both line drivers carry the same signal here
+R510 ldrv subsum 5k
+X7 subsum sdrv sdrv vp vn OPAMP gbw=5.1e6 sr=20e6 en=4.2e-9
+R511 sdrv sub 100
+Rsub sub 0 10k
+* ADC ch 3 from the monitor bus
+R601 mon cln 1k
+C601 cln clc 10u
+R602 clc adc 680
+Radc adc 0 10k
+* DI
+R520 buf dia 10k
+R521 dia 0 1.1k
+X8 dia didrv didrv vp vn OPAMP gbw=5.1e6 sr=20e6 en=4.2e-9
+R522 didrv dix 47
+C520 dihc dix 100u
+R523 dihc dihot 100
+R524 dihc 0 47k
+R525 dicold dicc 100
+C521 dicc dicx 100u
+R526 dicc 0 47k
+R527 dicx 0 47
+Rmic dihot dicold 1.2k
+* Thru: ground-compensated; the bass amp's ground (ag) carries the hum voltage, the sleeve is tied to it by the cable
+Vhum ag 0 dc 0 ac {hum}
+Rcab ag slv 0.05
+R530 slv 0 10
+R531 buf thp 2.222k
+R532 thp slv 2.178k
+R533 0 thn 2.178k
+R534 thn thdrv 2.222k
+X9 thp thn thdrv vp vn OPAMP gbw=5.1e6 sr=20e6 en=4.2e-9
+R535 thdrv thx 100
+C530 thx thhot 10u
+R536 thhot slv 100k
+Ramp thhot ag {rthru}
+.control
+ac dec 100 1 20k
+meas ac r_hp find vdb(hp) at=1k
+meas ac a_hp find vdb(hp) at=10
+let hp_10hz_db = a_hp - r_hp
+print hp_10hz_db
+meas ac r_line find vdb(line) at=1k
+meas ac a_line find vdb(line) at=10
+let line_10hz_db = a_line - r_line
+print line_10hz_db
+meas ac r_sub find vdb(sub) at=1k
+meas ac a_sub find vdb(sub) at=10
+let sub_10hz_db = a_sub - r_sub
+print sub_10hz_db
+meas ac r_adc find vdb(adc) at=1k
+meas ac a_adc find vdb(adc) at=10
+let adc_10hz_db = a_adc - r_adc
+print adc_10hz_db
+meas ac mix_leak_31hz_db find vdb(mxw) at=31
+meas ac hp30 find vdb(hp) at=30
+meas ac line30 find vdb(line) at=30
+let hp_30hz_db = hp30 - r_hp
+let line_30hz_db = line30 - r_line
+print hp_30hz_db line_30hz_db
+let di = db(v(dihot)-v(dicold))
+meas ac di_level_db find di at=1k
+meas ac di30 find di at=30
+let di_30hz_db = di30 - di_level_db
+print di_30hz_db
+let dif3 = di_level_db - 3
+meas ac di_f3_hz when di=dif3 rise=1
+let th = db(v(thhot)-v(ag))
+meas ac thru_gain_db find th at=1k
+meas ac th10 find th at=10
+let thru_10hz_db = th10 - thru_gain_db
+print thru_10hz_db
+alterparam rthru=10k
+reset
+ac dec 100 0.2 20k
+let th = db(v(thhot)-v(ag))
+meas ac thr find th at=1k
+let thf3 = thr - 3
+meas ac thru_f3_10k_hz when th=thf3 rise=1
+alterparam rthru=100k
+alterparam t=1
+reset
+ac dec 100 1 20k
+meas ac r1 find vdb(hp) at=1k
+meas ac a1 find vdb(hp) at=10
+let hp_10hz_maxgain_db = a1 - r1
+print hp_10hz_maxgain_db
+alterparam sig=0
+alterparam hum=1
+reset
+ac dec 10 20 2k
+let th = db(v(thhot)-v(ag))
+meas ac thru_hum_rej_db find th at=100
+.endc
+.end

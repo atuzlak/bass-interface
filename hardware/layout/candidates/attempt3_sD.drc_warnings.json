@@ -1,0 +1,4266 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-20T05:14:56",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C101",
+                    "pos": {
+                        "x": 64.4,
+                        "y": 100.1
+                    },
+                    "uuid": "acd71770-e873-4be3-ae8b-275940f3dcc6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C102",
+                    "pos": {
+                        "x": 65.8,
+                        "y": 103.5
+                    },
+                    "uuid": "618b0bf4-ffd3-4c6d-ad44-db49699369ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C103",
+                    "pos": {
+                        "x": 68.9,
+                        "y": 93.65
+                    },
+                    "uuid": "ca97625f-5840-4239-a760-806708b5a657"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C104",
+                    "pos": {
+                        "x": 70.85,
+                        "y": 104.25
+                    },
+                    "uuid": "36baa7d7-b6df-4dae-84e5-4d9e7f0f9d47"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C105",
+                    "pos": {
+                        "x": 64.3,
+                        "y": 96.7
+                    },
+                    "uuid": "c03571ed-2edb-4689-abdd-c02af1c931e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C106",
+                    "pos": {
+                        "x": 73.85,
+                        "y": 101.1
+                    },
+                    "uuid": "7f2bc45a-6772-4a13-875c-dc5412c7066d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C107",
+                    "pos": {
+                        "x": 69.1,
+                        "y": 94.8
+                    },
+                    "uuid": "ffc5edd2-bc87-407a-9566-3c13c48824bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Polarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C108",
+                    "pos": {
+                        "x": 54.1,
+                        "y": 85.5
+                    },
+                    "uuid": "a9734e63-6c42-4c76-aa22-f4b99b3ef21e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Polarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C109",
+                    "pos": {
+                        "x": 65.9,
+                        "y": 85.5
+                    },
+                    "uuid": "c8beea68-581a-4ee6-9c69-34a8961da01f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C110",
+                    "pos": {
+                        "x": 80.9,
+                        "y": 98.15
+                    },
+                    "uuid": "68e33d84-b081-46b6-91ee-358c0f2a22b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.neutrik.com/en/product/nmj6hcd2')",
+            "items": [
+                {
+                    "description": "Footprint J101",
+                    "pos": {
+                        "x": 58.315,
+                        "y": 101.95
+                    },
+                    "uuid": "060a4105-f4a6-4873-b9fa-a6de7682224e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf')",
+            "items": [
+                {
+                    "description": "Footprint Q101",
+                    "pos": {
+                        "x": 73.45,
+                        "y": 103.3
+                    },
+                    "uuid": "67bd121b-ce33-4862-83dc-12c647ac73f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf')",
+            "items": [
+                {
+                    "description": "Footprint Q102",
+                    "pos": {
+                        "x": 73.45,
+                        "y": 99.75
+                    },
+                    "uuid": "9253e611-cd3d-4a25-9311-d5bdfe40b134"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pub/Collateral/NDS7002A-D.PDF')",
+            "items": [
+                {
+                    "description": "Footprint Q103",
+                    "pos": {
+                        "x": 82.6,
+                        "y": 97.15
+                    },
+                    "uuid": "2724ff3e-1d00-49fa-9872-18422953af02"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R101",
+                    "pos": {
+                        "x": 61.9,
+                        "y": 100.2
+                    },
+                    "uuid": "bef19e5f-4f5d-4057-adef-7a4a180c66f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R102",
+                    "pos": {
+                        "x": 61.9,
+                        "y": 101.95
+                    },
+                    "uuid": "3b0f5d06-9d76-4f7b-9c67-7c30578fbb80"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R103",
+                    "pos": {
+                        "x": 69.7,
+                        "y": 103.5
+                    },
+                    "uuid": "bf4bf255-e824-4312-bf2b-73f1ff57262e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R104",
+                    "pos": {
+                        "x": 64.65,
+                        "y": 96.85
+                    },
+                    "uuid": "61c49aa0-e712-469a-b114-326931a8529f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R105",
+                    "pos": {
+                        "x": 69.1,
+                        "y": 93.2
+                    },
+                    "uuid": "db6ce638-2b1f-4fbe-a97e-26c46b5ced7d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R106",
+                    "pos": {
+                        "x": 73.6,
+                        "y": 96.65
+                    },
+                    "uuid": "0c0c6f57-503a-4820-9edc-f31c27e9ff4f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R107",
+                    "pos": {
+                        "x": 77.4,
+                        "y": 95.55
+                    },
+                    "uuid": "c8470aee-2687-4249-b13e-e71e18934990"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R108",
+                    "pos": {
+                        "x": 62.3,
+                        "y": 103.95
+                    },
+                    "uuid": "3f894614-ae3e-4f85-bff8-285b34a3f759"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R109",
+                    "pos": {
+                        "x": 62.3,
+                        "y": 106.15
+                    },
+                    "uuid": "43069b1f-4978-4f0c-86bb-7703c6940a53"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'http://www.ti.com/lit/ds/symlink/opa1678.pdf')",
+            "items": [
+                {
+                    "description": "Footprint U101",
+                    "pos": {
+                        "x": 69.1,
+                        "y": 98.9
+                    },
+                    "uuid": "261b52a6-b7da-40a0-8c83-ef320d00e470"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C201",
+                    "pos": {
+                        "x": 73.15,
+                        "y": 135.3
+                    },
+                    "uuid": "988c3e40-43f7-4221-b553-9a11e46f18dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C202",
+                    "pos": {
+                        "x": 70.95,
+                        "y": 135.3
+                    },
+                    "uuid": "b797ba38-f7d6-4bed-b47b-f64c3b2e9005"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C203",
+                    "pos": {
+                        "x": 63.15,
+                        "y": 139.1
+                    },
+                    "uuid": "e96befe1-25e4-4352-bf7a-fe49ca0b1dc6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C204",
+                    "pos": {
+                        "x": 60.55,
+                        "y": 126.8
+                    },
+                    "uuid": "4de8c0cd-d4d2-4364-9a49-42b807a8e8d8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C205",
+                    "pos": {
+                        "x": 66.7,
+                        "y": 132.55
+                    },
+                    "uuid": "e15a2139-7005-4a1f-812e-8280a527b6d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C206",
+                    "pos": {
+                        "x": 82.7,
+                        "y": 137.95
+                    },
+                    "uuid": "d4519eb5-2871-45f1-abde-c13d0da59357"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C207",
+                    "pos": {
+                        "x": 82.7,
+                        "y": 132.55
+                    },
+                    "uuid": "afcecbb8-d34d-4e77-ac61-426860c75faa"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C208",
+                    "pos": {
+                        "x": 82.7,
+                        "y": 140.15
+                    },
+                    "uuid": "b8e2b13e-f550-4a6f-8523-7033f416a6f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C209",
+                    "pos": {
+                        "x": 82.7,
+                        "y": 135.4
+                    },
+                    "uuid": "4c7efa8a-ddcd-401d-ba72-04312ccdeb5e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C210",
+                    "pos": {
+                        "x": 101.35,
+                        "y": 137.4
+                    },
+                    "uuid": "0c9efecc-012d-4c50-9e89-1ab919bcf3ce"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Diode')",
+            "items": [
+                {
+                    "description": "Footprint D201",
+                    "pos": {
+                        "x": 62.75,
+                        "y": 143.75
+                    },
+                    "uuid": "ace2f0ec-2f19-4c36-833b-c689899ead9d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Diode')",
+            "items": [
+                {
+                    "description": "Footprint D202",
+                    "pos": {
+                        "x": 82.55,
+                        "y": 143.95
+                    },
+                    "uuid": "6fb7eec8-355c-4d05-ba07-02c303961e79"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Light emitting diode')",
+            "items": [
+                {
+                    "description": "Footprint D203",
+                    "pos": {
+                        "x": 82.2,
+                        "y": 145.5
+                    },
+                    "uuid": "371f91fd-28ec-42bc-87ee-cdabbdb3c675"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Light emitting diode')",
+            "items": [
+                {
+                    "description": "Footprint D204",
+                    "pos": {
+                        "x": 82.2,
+                        "y": 141.0
+                    },
+                    "uuid": "86ce1f5c-416f-438c-9fee-de6fb9fae880"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Light emitting diode')",
+            "items": [
+                {
+                    "description": "Footprint D205",
+                    "pos": {
+                        "x": 82.2,
+                        "y": 136.5
+                    },
+                    "uuid": "c6ce5915-305a-4448-a937-b882ca001c72"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Light emitting diode')",
+            "items": [
+                {
+                    "description": "Footprint D206",
+                    "pos": {
+                        "x": 82.2,
+                        "y": 132.0
+                    },
+                    "uuid": "b17269f5-933d-4f62-94a8-98f433ffa3f8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Light emitting diode')",
+            "items": [
+                {
+                    "description": "Footprint D207",
+                    "pos": {
+                        "x": 82.2,
+                        "y": 127.5
+                    },
+                    "uuid": "f8c45c65-13f7-43bd-8ffc-b22575e0f8ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Light emitting diode')",
+            "items": [
+                {
+                    "description": "Footprint D208",
+                    "pos": {
+                        "x": 61.7,
+                        "y": 140.9
+                    },
+                    "uuid": "612eb604-99d3-4e1f-9a6d-6d9ce0e95082"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf')",
+            "items": [
+                {
+                    "description": "Footprint Q201",
+                    "pos": {
+                        "x": 62.7,
+                        "y": 133.75
+                    },
+                    "uuid": "954c31a2-a5d7-483f-820a-983b640a071b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R201",
+                    "pos": {
+                        "x": 72.9,
+                        "y": 132.35
+                    },
+                    "uuid": "826056c0-c8cf-42c6-a345-aca666f505e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R202",
+                    "pos": {
+                        "x": 69.95,
+                        "y": 131.5
+                    },
+                    "uuid": "d8522c5b-460d-4b4d-9845-5df7556a8dc5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R203",
+                    "pos": {
+                        "x": 65.7,
+                        "y": 130.35
+                    },
+                    "uuid": "6a1ce1f9-80d6-4222-9fca-7e2db56cf821"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R204",
+                    "pos": {
+                        "x": 65.7,
+                        "y": 128.15
+                    },
+                    "uuid": "5142389a-4f8e-478c-8bb2-ac594871a5ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R205",
+                    "pos": {
+                        "x": 62.75,
+                        "y": 129.5
+                    },
+                    "uuid": "1d0da315-24c0-4afe-aec1-e8471b7705f8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R206",
+                    "pos": {
+                        "x": 63.5,
+                        "y": 125.95
+                    },
+                    "uuid": "ea86aee8-a51a-44c5-9163-5ad1d77851cc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R207",
+                    "pos": {
+                        "x": 58.35,
+                        "y": 126.8
+                    },
+                    "uuid": "93c84199-6c64-4fa3-803f-e658046c35ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R208",
+                    "pos": {
+                        "x": 67.3,
+                        "y": 125.35
+                    },
+                    "uuid": "a26073df-0e1b-4d8e-8543-6206e4814deb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R209",
+                    "pos": {
+                        "x": 73.7,
+                        "y": 125.35
+                    },
+                    "uuid": "e614b7e0-1e75-40bc-bd54-b6d3c435ff28"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R210",
+                    "pos": {
+                        "x": 99.1,
+                        "y": 130.45
+                    },
+                    "uuid": "28eecfa8-0c6e-4ff1-a995-a88d78c3dd66"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R211",
+                    "pos": {
+                        "x": 89.95,
+                        "y": 131.9
+                    },
+                    "uuid": "ccd9825d-b9cb-4ada-88ad-17b2f65f6be7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R212",
+                    "pos": {
+                        "x": 86.7,
+                        "y": 128.15
+                    },
+                    "uuid": "6e3e80de-6b60-4446-a776-e460401e32a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R213",
+                    "pos": {
+                        "x": 86.1,
+                        "y": 125.95
+                    },
+                    "uuid": "c7e61c7f-333b-49fe-8f26-a3f5c22bb6bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R214",
+                    "pos": {
+                        "x": 79.9,
+                        "y": 132.62
+                    },
+                    "uuid": "24d02ed0-2ed6-41d1-a66f-0ca051bc046f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R215",
+                    "pos": {
+                        "x": 96.7,
+                        "y": 144.95
+                    },
+                    "uuid": "9eb077c9-af96-4fe3-a1d1-c9ccb89aa6af"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R216",
+                    "pos": {
+                        "x": 99.1,
+                        "y": 128.25
+                    },
+                    "uuid": "b8d4e6f8-8484-458b-bb79-e4d931ec1d9a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R217",
+                    "pos": {
+                        "x": 100.5,
+                        "y": 145.05
+                    },
+                    "uuid": "acbb314a-8bc1-496b-9369-d813289e51f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R218",
+                    "pos": {
+                        "x": 100.5,
+                        "y": 126.05
+                    },
+                    "uuid": "1f4d39b1-5690-43a6-943d-66764c786983"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R219",
+                    "pos": {
+                        "x": 103.55,
+                        "y": 137.4
+                    },
+                    "uuid": "1b256540-987f-4332-8ca6-34a15e1158f0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R220",
+                    "pos": {
+                        "x": 101.9,
+                        "y": 134.45
+                    },
+                    "uuid": "65eb7f8d-5f81-45c1-b55b-66879421254d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R221",
+                    "pos": {
+                        "x": 105.75,
+                        "y": 135.6
+                    },
+                    "uuid": "3e854df8-5843-4578-99c6-6da70f2fcf82"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R222",
+                    "pos": {
+                        "x": 102.9,
+                        "y": 130.45
+                    },
+                    "uuid": "2e1c6f6a-c032-438a-ad34-0589fca044ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R223",
+                    "pos": {
+                        "x": 102.9,
+                        "y": 128.25
+                    },
+                    "uuid": "3ef917b5-45d5-47c8-8b49-743e64e39b03"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R224",
+                    "pos": {
+                        "x": 59.7,
+                        "y": 130.25
+                    },
+                    "uuid": "809ecaff-8566-40ac-8289-a003c30662bb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'http://www.ti.com/lit/ds/symlink/tl061.pdf')",
+            "items": [
+                {
+                    "description": "Footprint U201",
+                    "pos": {
+                        "x": 69.4,
+                        "y": 141.3
+                    },
+                    "uuid": "167748f8-e6fd-443e-89ca-c7989bd6642b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'http://www.ti.com/lit/ds/symlink/tl431.pdf')",
+            "items": [
+                {
+                    "description": "Footprint U202",
+                    "pos": {
+                        "x": 86.7,
+                        "y": 131.55
+                    },
+                    "uuid": "ae12b1b6-5ef7-4614-8671-01a19ce9d167"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'http://www.ti.com/lit/ds/symlink/lm393.pdf')",
+            "items": [
+                {
+                    "description": "Footprint U203",
+                    "pos": {
+                        "x": 77.7,
+                        "y": 142.7
+                    },
+                    "uuid": "78465726-0f4c-4ad0-9d8c-9752938e6eea"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'http://www.ti.com/lit/ds/symlink/lm393.pdf')",
+            "items": [
+                {
+                    "description": "Footprint U204",
+                    "pos": {
+                        "x": 79.9,
+                        "y": 128.3
+                    },
+                    "uuid": "71735234-1e4e-41a0-aad7-20c4e0ce23be"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'http://www.ti.com/lit/ds/symlink/lm393.pdf')",
+            "items": [
+                {
+                    "description": "Footprint U205",
+                    "pos": {
+                        "x": 87.7,
+                        "y": 141.3
+                    },
+                    "uuid": "01dead81-fbb0-4af6-a3ad-8ef9768fbc3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C301",
+                    "pos": {
+                        "x": 113.2,
+                        "y": 87.5
+                    },
+                    "uuid": "7aa7af1b-5e03-4f93-b1a3-fcb4b042ac2b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C302",
+                    "pos": {
+                        "x": 107.1,
+                        "y": 143.5
+                    },
+                    "uuid": "fdc0d4b8-99c6-4cc6-81af-c3b4be426c52"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C303",
+                    "pos": {
+                        "x": 110.6,
+                        "y": 142.6
+                    },
+                    "uuid": "9e79142a-7902-4892-b113-7b15a5d35d9a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C304",
+                    "pos": {
+                        "x": 94.1,
+                        "y": 131.35
+                    },
+                    "uuid": "456c24e0-c484-4d4c-9144-0722cea81aeb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C305",
+                    "pos": {
+                        "x": 93.35,
+                        "y": 135.5
+                    },
+                    "uuid": "016ac9f7-f5af-4b21-8609-44298a4ae919"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C306",
+                    "pos": {
+                        "x": 92.75,
+                        "y": 140.9
+                    },
+                    "uuid": "0f1aa856-6676-47f3-972c-5d34faca8789"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C307",
+                    "pos": {
+                        "x": 106.4,
+                        "y": 140.35
+                    },
+                    "uuid": "07711a9e-020a-4eae-82ee-441f5e7b961e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C308",
+                    "pos": {
+                        "x": 110.2,
+                        "y": 140.15
+                    },
+                    "uuid": "2475777e-e6ae-444d-8142-55a44cabf612"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C309",
+                    "pos": {
+                        "x": 104.65,
+                        "y": 143.3
+                    },
+                    "uuid": "7ca22de6-83ba-42b4-8115-e52810fd41c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C310",
+                    "pos": {
+                        "x": 110.4,
+                        "y": 145.15
+                    },
+                    "uuid": "110a937d-3076-4851-a957-f1b7c3c9c639"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Generic connector, single row, 01x24, script generated (kicad-library-utils/schlib/autogen/connector/)')",
+            "items": [
+                {
+                    "description": "Footprint J301",
+                    "pos": {
+                        "x": 100.7,
+                        "y": 143.4
+                    },
+                    "uuid": "870e4879-d511-448f-a6b5-5460f93ba4aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Generic connector, single row, 01x24, script generated (kicad-library-utils/schlib/autogen/connector/)')",
+            "items": [
+                {
+                    "description": "Footprint J302",
+                    "pos": {
+                        "x": 100.7,
+                        "y": 88.3
+                    },
+                    "uuid": "a9243095-e3c2-4b9a-9dd9-7186990da741"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R301",
+                    "pos": {
+                        "x": 107.25,
+                        "y": 83.0
+                    },
+                    "uuid": "6a793266-124f-4b39-8c5c-ceb90985826c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R302",
+                    "pos": {
+                        "x": 109.45,
+                        "y": 83.0
+                    },
+                    "uuid": "cd2ced78-ed73-4689-b60c-06c1d29ddc6e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R303",
+                    "pos": {
+                        "x": 112.25,
+                        "y": 83.0
+                    },
+                    "uuid": "c63717e2-97d1-40c8-9497-3932b65aa648"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R304",
+                    "pos": {
+                        "x": 53.15,
+                        "y": 129.7
+                    },
+                    "uuid": "88bcffb6-ac65-4bcb-b136-167765facdc4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R305",
+                    "pos": {
+                        "x": 55.35,
+                        "y": 129.7
+                    },
+                    "uuid": "c8607766-8111-4b2d-b600-ab3d97590ed4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R306",
+                    "pos": {
+                        "x": 104.3,
+                        "y": 125.55
+                    },
+                    "uuid": "c01dd279-0851-48fe-a5f3-3692fd576613"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R307",
+                    "pos": {
+                        "x": 107.35,
+                        "y": 126.3
+                    },
+                    "uuid": "4b25699f-c046-49c4-94e9-6fe06da90ed0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R308",
+                    "pos": {
+                        "x": 107.95,
+                        "y": 137.1
+                    },
+                    "uuid": "50c64407-8332-4108-8056-cfa207c0c56d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R309",
+                    "pos": {
+                        "x": 122.75,
+                        "y": 131.9
+                    },
+                    "uuid": "b6f25ac6-186b-42ef-948c-b50c6620dfeb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R310",
+                    "pos": {
+                        "x": 130.3,
+                        "y": 126.75
+                    },
+                    "uuid": "cb072d29-03db-41fb-9764-97b13ed69e50"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R311",
+                    "pos": {
+                        "x": 137.75,
+                        "y": 129.7
+                    },
+                    "uuid": "20f7adae-f42b-4c02-b6fd-84df134f881c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R312",
+                    "pos": {
+                        "x": 136.9,
+                        "y": 126.75
+                    },
+                    "uuid": "c594d545-5239-4f42-b190-dfdce1bdd426"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R313",
+                    "pos": {
+                        "x": 135.55,
+                        "y": 129.7
+                    },
+                    "uuid": "45dde108-35fd-4c78-8d8e-704b57d4d191"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R314",
+                    "pos": {
+                        "x": 133.35,
+                        "y": 129.7
+                    },
+                    "uuid": "1289d76d-3099-4d9a-a5ca-ce458a0d3821"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Potentiometer')",
+            "items": [
+                {
+                    "description": "Footprint RV301",
+                    "pos": {
+                        "x": 74.2,
+                        "y": 128.0
+                    },
+                    "uuid": "1cc4175c-e56f-496b-af00-95e66b85f824"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Potentiometer')",
+            "items": [
+                {
+                    "description": "Footprint RV302",
+                    "pos": {
+                        "x": 95.7,
+                        "y": 125.5
+                    },
+                    "uuid": "bc46a126-2873-496f-a46e-24999ae0d482"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Potentiometer')",
+            "items": [
+                {
+                    "description": "Footprint RV303",
+                    "pos": {
+                        "x": 119.7,
+                        "y": 125.5
+                    },
+                    "uuid": "22b13a8d-1d95-4d65-a491-6125cd04c772"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Switch, single pole double throw')",
+            "items": [
+                {
+                    "description": "Footprint SW301",
+                    "pos": {
+                        "x": 50.2,
+                        "y": 128.0
+                    },
+                    "uuid": "7c5d4276-855d-4f70-bda9-8f891a49d8c9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Switch, dual pole double throw, separate symbols')",
+            "items": [
+                {
+                    "description": "Footprint SW302",
+                    "pos": {
+                        "x": 143.2,
+                        "y": 128.0
+                    },
+                    "uuid": "10908913-e3bc-4cbd-a09d-eddd2baca577"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'http://www.ti.com/lit/ds/symlink/opa1678.pdf')",
+            "items": [
+                {
+                    "description": "Footprint U301",
+                    "pos": {
+                        "x": 98.0,
+                        "y": 141.55
+                    },
+                    "uuid": "44436ede-d86d-4584-8bab-7f8a8ee3989e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'http://www.ti.com/lit/ds/symlink/opa1678.pdf')",
+            "items": [
+                {
+                    "description": "Footprint U302",
+                    "pos": {
+                        "x": 124.8,
+                        "y": 127.75
+                    },
+                    "uuid": "543610a9-3a93-4551-b2ad-767462d2c749"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C401",
+                    "pos": {
+                        "x": 116.45,
+                        "y": 97.1
+                    },
+                    "uuid": "2e617d5b-0b84-4ff6-b745-f4a08e6062eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C402",
+                    "pos": {
+                        "x": 128.05,
+                        "y": 94.9
+                    },
+                    "uuid": "18657fee-1c18-4b71-b3a2-5897d7a6525c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C403",
+                    "pos": {
+                        "x": 117.85,
+                        "y": 98.3
+                    },
+                    "uuid": "e65864d4-a110-48ce-a2d7-2048b9a4079d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C404",
+                    "pos": {
+                        "x": 125.8,
+                        "y": 99.55
+                    },
+                    "uuid": "14f53f8b-e2a6-4013-a220-6e57f1581136"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C405",
+                    "pos": {
+                        "x": 119.3,
+                        "y": 94.2
+                    },
+                    "uuid": "ae6bfcf0-55a9-4517-ac88-32eb4cdbc4b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C406",
+                    "pos": {
+                        "x": 120.45,
+                        "y": 94.4
+                    },
+                    "uuid": "0028d6ac-955d-42f1-ad77-aec0ac575e38"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C407",
+                    "pos": {
+                        "x": 122.7,
+                        "y": 101.2
+                    },
+                    "uuid": "4bc35743-38c0-4a07-8f66-849a20b58f60"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C408",
+                    "pos": {
+                        "x": 120.45,
+                        "y": 98.2
+                    },
+                    "uuid": "e2afa276-a2b8-4c3e-a6c4-aab69d2259d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C409",
+                    "pos": {
+                        "x": 129.6,
+                        "y": 95.75
+                    },
+                    "uuid": "d3b14e4d-a735-4ff0-8861-1850c50d7a17"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.neutrik.com/en/product/nmj6hcd2')",
+            "items": [
+                {
+                    "description": "Footprint J401",
+                    "pos": {
+                        "x": 151.315,
+                        "y": 101.95
+                    },
+                    "uuid": "531da50c-5481-4d2f-b022-bdee0a687ed9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pub/Collateral/NDS7002A-D.PDF')",
+            "items": [
+                {
+                    "description": "Footprint Q401",
+                    "pos": {
+                        "x": 129.8,
+                        "y": 99.15
+                    },
+                    "uuid": "3ec8d86a-1f5e-4e7a-95ba-9bf105198589"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R401",
+                    "pos": {
+                        "x": 116.45,
+                        "y": 92.3
+                    },
+                    "uuid": "432c4d5e-0076-4e59-8080-02df519cc892"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R402",
+                    "pos": {
+                        "x": 118.65,
+                        "y": 98.1
+                    },
+                    "uuid": "5d1f1011-140a-40c9-9a48-7a841e371b0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R403",
+                    "pos": {
+                        "x": 130.25,
+                        "y": 94.9
+                    },
+                    "uuid": "68136b32-fef1-44de-9cba-b9547030b4dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R404",
+                    "pos": {
+                        "x": 129.6,
+                        "y": 93.55
+                    },
+                    "uuid": "6e41a346-3bfc-4d59-b0d9-279fb551531b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R405",
+                    "pos": {
+                        "x": 132.45,
+                        "y": 96.7
+                    },
+                    "uuid": "3b07790e-a6d1-4b94-b33a-fc683aefdea3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R406",
+                    "pos": {
+                        "x": 117.0,
+                        "y": 95.35
+                    },
+                    "uuid": "11108c9c-435b-4983-ae6a-cc03592390ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R407",
+                    "pos": {
+                        "x": 122.65,
+                        "y": 100.3
+                    },
+                    "uuid": "0911b88a-a467-4f94-9fd0-5626866d9a4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R408",
+                    "pos": {
+                        "x": 125.8,
+                        "y": 101.75
+                    },
+                    "uuid": "d79b0677-0b7f-402e-9370-45269f5490ad"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R409",
+                    "pos": {
+                        "x": 128.6,
+                        "y": 102.55
+                    },
+                    "uuid": "c6a484b3-f39a-4b33-8858-b43a312523b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R410",
+                    "pos": {
+                        "x": 130.6,
+                        "y": 101.75
+                    },
+                    "uuid": "269ebba9-6bbc-4a63-bc55-fe10158241f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R411",
+                    "pos": {
+                        "x": 123.6,
+                        "y": 91.95
+                    },
+                    "uuid": "ff87dfc1-c962-4a2a-900d-94ef46a6b921"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R412",
+                    "pos": {
+                        "x": 128.05,
+                        "y": 87.9
+                    },
+                    "uuid": "0f6a3e46-409d-4211-8a63-1ffeb64a3904"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R413",
+                    "pos": {
+                        "x": 126.8,
+                        "y": 91.15
+                    },
+                    "uuid": "bf901a9c-cc1a-4d0a-b1d6-03dca29f3900"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R414",
+                    "pos": {
+                        "x": 125.65,
+                        "y": 101.1
+                    },
+                    "uuid": "528bf19a-5b30-41be-a446-184903841abd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R415",
+                    "pos": {
+                        "x": 128.85,
+                        "y": 98.7
+                    },
+                    "uuid": "9e30ce2f-5e30-42ae-9ce8-e1e47fc2fa63"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'http://www.ti.com/lit/ds/symlink/opa1622.pdf')",
+            "items": [
+                {
+                    "description": "Footprint U401",
+                    "pos": {
+                        "x": 124.2,
+                        "y": 95.7
+                    },
+                    "uuid": "a76e3778-bbb1-4ee0-8a86-32b14b52b048"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C501",
+                    "pos": {
+                        "x": 54.5,
+                        "y": 64.2
+                    },
+                    "uuid": "30c75fad-484a-479c-8e97-4a3ee1cab628"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C502",
+                    "pos": {
+                        "x": 54.35,
+                        "y": 56.2
+                    },
+                    "uuid": "5bca6774-b0a4-4eaa-9b32-ecaf7f6fb90c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C503",
+                    "pos": {
+                        "x": 55.12,
+                        "y": 62.0
+                    },
+                    "uuid": "a1144409-bcad-401e-9e83-3ed3d05fba5b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C504",
+                    "pos": {
+                        "x": 43.35,
+                        "y": 46.1
+                    },
+                    "uuid": "8d1dbf77-50b8-45cf-8250-1327143e8c92"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C505",
+                    "pos": {
+                        "x": 42.7,
+                        "y": 32.75
+                    },
+                    "uuid": "e1395f8e-c819-4375-a8e2-b979c7f8cdfd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C506",
+                    "pos": {
+                        "x": 49.75,
+                        "y": 38.5
+                    },
+                    "uuid": "248eab41-5b89-478d-8cb7-1e9d0c6a5f84"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C507",
+                    "pos": {
+                        "x": 70.5,
+                        "y": 64.3
+                    },
+                    "uuid": "021523ca-7dca-4e46-a513-2598023eaf89"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C508",
+                    "pos": {
+                        "x": 61.9,
+                        "y": 61.65
+                    },
+                    "uuid": "a96c45cb-9727-4335-b6f2-dd6dc361cbcc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C509",
+                    "pos": {
+                        "x": 58.7,
+                        "y": 54.55
+                    },
+                    "uuid": "8607a803-77a6-4ece-9627-3be8d1d9948c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C510",
+                    "pos": {
+                        "x": 61.3,
+                        "y": 45.35
+                    },
+                    "uuid": "d45cf9ca-a7ba-457b-ae31-05ea9367b7e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C511",
+                    "pos": {
+                        "x": 59.1,
+                        "y": 32.75
+                    },
+                    "uuid": "f1a1b16b-ceb6-4dc1-9c21-60b9660e1cc5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C512",
+                    "pos": {
+                        "x": 63.55,
+                        "y": 36.1
+                    },
+                    "uuid": "8a08f9e7-36a0-4495-8881-ac7f8d27c992"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C513",
+                    "pos": {
+                        "x": 76.5,
+                        "y": 56.65
+                    },
+                    "uuid": "e0576b1d-42bb-4163-b35a-0fdcade1bb5f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C514",
+                    "pos": {
+                        "x": 81.15,
+                        "y": 60.8
+                    },
+                    "uuid": "1bcd67f5-1035-4e6f-87ce-762d7260598b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C515",
+                    "pos": {
+                        "x": 65.0,
+                        "y": 56.9
+                    },
+                    "uuid": "fab6c39c-b451-4b72-a77b-2faea5ac5400"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C516",
+                    "pos": {
+                        "x": 67.9,
+                        "y": 61.3
+                    },
+                    "uuid": "7a7abb9d-43f0-4452-a958-6d6d80cf982f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C517",
+                    "pos": {
+                        "x": 69.85,
+                        "y": 57.4
+                    },
+                    "uuid": "9c8e3faa-15ea-459e-91d3-6dea4d862c38"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C518",
+                    "pos": {
+                        "x": 72.75,
+                        "y": 60.8
+                    },
+                    "uuid": "b485d0e4-8002-486c-8d7f-f7e36647353e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C519",
+                    "pos": {
+                        "x": 75.3,
+                        "y": 51.85
+                    },
+                    "uuid": "c9b608d5-0247-4c5b-8c98-065a9cabb999"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C520",
+                    "pos": {
+                        "x": 75.3,
+                        "y": 32.75
+                    },
+                    "uuid": "7f515263-1be7-476b-9dc7-691cb1a02df0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C521",
+                    "pos": {
+                        "x": 74.7,
+                        "y": 48.65
+                    },
+                    "uuid": "d0440955-339f-44f1-9ab3-ef3cf5cf4fcb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C522",
+                    "pos": {
+                        "x": 80.3,
+                        "y": 56.55
+                    },
+                    "uuid": "31931181-93fa-4a03-8d68-5114ff226f81"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C523",
+                    "pos": {
+                        "x": 93.5,
+                        "y": 56.65
+                    },
+                    "uuid": "7ca1010e-271b-45e7-b9d8-3c041859d8a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C524",
+                    "pos": {
+                        "x": 98.15,
+                        "y": 60.8
+                    },
+                    "uuid": "fb58bd25-a609-4355-9ef1-75958fddda8a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C525",
+                    "pos": {
+                        "x": 94.9,
+                        "y": 61.55
+                    },
+                    "uuid": "8420a0b3-1453-4c21-a288-32256ecf4ad4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C526",
+                    "pos": {
+                        "x": 98.2,
+                        "y": 45.1
+                    },
+                    "uuid": "9278ce66-e65b-4d1e-84bb-a2a83b0ed209"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C527",
+                    "pos": {
+                        "x": 93.75,
+                        "y": 37.1
+                    },
+                    "uuid": "25ca0479-9474-4ab0-839d-13891f6fca1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C528",
+                    "pos": {
+                        "x": 97.95,
+                        "y": 37.5
+                    },
+                    "uuid": "fb17f426-8f1f-4a10-b460-f55ca5a44683"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C529",
+                    "pos": {
+                        "x": 113.75,
+                        "y": 57.7
+                    },
+                    "uuid": "9286834d-5c5a-4671-b11b-52ad3f2a562a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Polarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C530",
+                    "pos": {
+                        "x": 112.7,
+                        "y": 53.0
+                    },
+                    "uuid": "d068730f-fbc0-4055-879b-e95288a3c432"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Polarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C531",
+                    "pos": {
+                        "x": 126.6,
+                        "y": 53.0
+                    },
+                    "uuid": "1984b62c-c2a2-493f-b9c7-c9fb9882adb0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C532",
+                    "pos": {
+                        "x": 115.15,
+                        "y": 40.9
+                    },
+                    "uuid": "ff0bcb87-3173-4b74-abec-e1f90594f1b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C533",
+                    "pos": {
+                        "x": 122.15,
+                        "y": 40.9
+                    },
+                    "uuid": "0ecfc383-b2fb-484a-9871-751a903e1adb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "Footprint C534",
+                    "pos": {
+                        "x": 124.35,
+                        "y": 40.9
+                    },
+                    "uuid": "4e2b01b4-f977-4788-bfac-97d425bbdeec"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Zener diode')",
+            "items": [
+                {
+                    "description": "Footprint D501",
+                    "pos": {
+                        "x": 118.55,
+                        "y": 50.15
+                    },
+                    "uuid": "b25eeaaf-8123-46fd-a4be-55a92072afe1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Zener diode')",
+            "items": [
+                {
+                    "description": "Footprint D502",
+                    "pos": {
+                        "x": 123.95,
+                        "y": 50.15
+                    },
+                    "uuid": "d41027ad-d94f-4f27-b6eb-bc249dea01f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.neutrik.com/en/product/nmj6hcd2')",
+            "items": [
+                {
+                    "description": "Footprint J501",
+                    "pos": {
+                        "x": 49.25,
+                        "y": 24.7
+                    },
+                    "uuid": "196e5ba4-73c2-470a-bacc-bc668b481547"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.neutrik.com/en/product/nmj6hcd2')",
+            "items": [
+                {
+                    "description": "Footprint J502",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 24.7
+                    },
+                    "uuid": "d00c8ab1-4e98-4a5e-ae80-b2ce14f3c7f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.neutrik.com/en/product/nmj6hcd2')",
+            "items": [
+                {
+                    "description": "Footprint J503",
+                    "pos": {
+                        "x": 81.75,
+                        "y": 24.7
+                    },
+                    "uuid": "a059167c-3acf-4479-a507-a30c9ff0d5a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.neutrik.com/en/product/nmj6hcd2')",
+            "items": [
+                {
+                    "description": "Footprint J504",
+                    "pos": {
+                        "x": 98.0,
+                        "y": 24.7
+                    },
+                    "uuid": "303230e3-3cd5-4b9e-8a5c-b27bd1faa4cc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.neutrik.com/en/product/nc3maah')",
+            "items": [
+                {
+                    "description": "Footprint J505",
+                    "pos": {
+                        "x": 122.66,
+                        "y": 45.2
+                    },
+                    "uuid": "695b8ff9-30c5-48ac-b4a9-cd24e704484c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pub/Collateral/MMBFJ113-D.PDF')",
+            "items": [
+                {
+                    "description": "Footprint Q501",
+                    "pos": {
+                        "x": 54.5,
+                        "y": 60.35
+                    },
+                    "uuid": "1ed087a4-1993-4157-8a2b-fd3fd511fa19"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pub/Collateral/BC818-D.pdf')",
+            "items": [
+                {
+                    "description": "Footprint Q502",
+                    "pos": {
+                        "x": 46.35,
+                        "y": 42.1
+                    },
+                    "uuid": "e447804c-8b50-43ac-862b-108a5c5a8de8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pub/Collateral/MMBFJ113-D.PDF')",
+            "items": [
+                {
+                    "description": "Footprint Q503",
+                    "pos": {
+                        "x": 59.7,
+                        "y": 57.95
+                    },
+                    "uuid": "87b2dcf8-0bba-4988-8225-037eebb05be2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pub/Collateral/BC818-D.pdf')",
+            "items": [
+                {
+                    "description": "Footprint Q504",
+                    "pos": {
+                        "x": 62.55,
+                        "y": 42.1
+                    },
+                    "uuid": "e2dcdd18-b948-494b-a33f-3e3f1d288b59"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pub/Collateral/BC818-D.pdf')",
+            "items": [
+                {
+                    "description": "Footprint Q505",
+                    "pos": {
+                        "x": 74.5,
+                        "y": 46.35
+                    },
+                    "uuid": "4a5f6bcc-0301-4f18-820f-80d7eb628c6d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pub/Collateral/BC818-D.pdf')",
+            "items": [
+                {
+                    "description": "Footprint Q506",
+                    "pos": {
+                        "x": 94.7,
+                        "y": 41.15
+                    },
+                    "uuid": "3375cd6e-b137-4705-9bcf-da10d32c58ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pub/Collateral/BC818-D.pdf')",
+            "items": [
+                {
+                    "description": "Footprint Q507",
+                    "pos": {
+                        "x": 116.9,
+                        "y": 53.95
+                    },
+                    "uuid": "ca34c3d4-94e4-48fc-9a63-1099d9590dcf"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R501",
+                    "pos": {
+                        "x": 51.35,
+                        "y": 62.3
+                    },
+                    "uuid": "bf3253d7-825f-42c8-8820-f91b693b8f3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R502",
+                    "pos": {
+                        "x": 49.95,
+                        "y": 60.6
+                    },
+                    "uuid": "a6a9aa04-08a5-43a5-b295-7fdf227b0013"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R503",
+                    "pos": {
+                        "x": 53.5,
+                        "y": 59.05
+                    },
+                    "uuid": "a2e3539b-be92-4a46-a16d-67c7820d6476"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R504",
+                    "pos": {
+                        "x": 52.15,
+                        "y": 62.0
+                    },
+                    "uuid": "ef3efb31-f488-483b-b57e-c34f5a807411"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R505",
+                    "pos": {
+                        "x": 51.35,
+                        "y": 58.7
+                    },
+                    "uuid": "0a616040-cd2b-404c-8e61-30b4f6408cca"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R506",
+                    "pos": {
+                        "x": 45.55,
+                        "y": 46.1
+                    },
+                    "uuid": "6e8cb962-203b-4493-9c46-5d72a5588014"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R507",
+                    "pos": {
+                        "x": 45.9,
+                        "y": 35.75
+                    },
+                    "uuid": "b39b4788-2731-4c33-aa11-384ca2dc80a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R508",
+                    "pos": {
+                        "x": 49.75,
+                        "y": 42.1
+                    },
+                    "uuid": "c804ecba-9923-47b0-b80c-6ddef3ae8da4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R509",
+                    "pos": {
+                        "x": 62.3,
+                        "y": 59.45
+                    },
+                    "uuid": "f85edfec-dfe3-4337-8cfa-cfbd8bc9f84f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R510",
+                    "pos": {
+                        "x": 62.95,
+                        "y": 58.7
+                    },
+                    "uuid": "438b6398-7ad0-4992-9a91-6581d5467cf2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R511",
+                    "pos": {
+                        "x": 58.9,
+                        "y": 61.35
+                    },
+                    "uuid": "d99ed4ca-75b4-44fd-bf77-6ec28fcb491c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R512",
+                    "pos": {
+                        "x": 58.7,
+                        "y": 54.25
+                    },
+                    "uuid": "0dcc4f5f-9338-4588-971a-189c734eaa63"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R513",
+                    "pos": {
+                        "x": 57.95,
+                        "y": 51.7
+                    },
+                    "uuid": "b7b0c99d-ee15-4875-abf0-51bd849f8b9c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R514",
+                    "pos": {
+                        "x": 58.35,
+                        "y": 45.9
+                    },
+                    "uuid": "f079a491-e2a7-44a9-815f-0a6114711ca9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R515",
+                    "pos": {
+                        "x": 59.1,
+                        "y": 38.95
+                    },
+                    "uuid": "d4e6a868-dd01-4299-a9b9-d81898f7195d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R516",
+                    "pos": {
+                        "x": 62.7,
+                        "y": 38.95
+                    },
+                    "uuid": "7d611693-48d8-426a-a656-6815a9b642dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R517",
+                    "pos": {
+                        "x": 78.1,
+                        "y": 61.55
+                    },
+                    "uuid": "9708ba48-4d4c-46d8-a6c0-70eb3141e77e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R518",
+                    "pos": {
+                        "x": 78.1,
+                        "y": 59.35
+                    },
+                    "uuid": "aff05327-3782-4486-acb4-b5bdc364ea9f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R519",
+                    "pos": {
+                        "x": 76.15,
+                        "y": 52.7
+                    },
+                    "uuid": "f035e297-2be1-496d-96ba-20a46918deaa"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        }
+    ],
+    "source": "wD.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'BOOT' on F.Silkscreen",
+                    "pos": {
+                        "x": 112.3,
+                        "y": 66.9
+                    },
+                    "uuid": "19e2f9a6-32da-4918-bc39-fdc4c09f629e"
+                },
+                {
+                    "description": "Polygon of U606 on F.Silkscreen",
+                    "pos": {
+                        "x": 112.96,
+                        "y": 67.6
+                    },
+                    "uuid": "28744bb5-0f4c-4462-8793-6b22ba0386e1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of U606 on F.Silkscreen",
+                    "pos": {
+                        "x": 113.79,
+                        "y": 67.34
+                    },
+                    "uuid": "35168156-1041-47c4-af74-c57ca69cd37e"
+                },
+                {
+                    "description": "PCB text 'GND' on F.Silkscreen",
+                    "pos": {
+                        "x": 114.9,
+                        "y": 66.9
+                    },
+                    "uuid": "92624cbe-6592-4695-a235-b426a043ffb5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB text 'RX' on F.Silkscreen",
+                    "pos": {
+                        "x": 122.85,
+                        "y": 64.35
+                    },
+                    "uuid": "21abb7d5-4eff-41ba-987f-d9525e1598e1"
+                },
+                {
+                    "description": "Circle of TP605 on F.Silkscreen",
+                    "pos": {
+                        "x": 123.85,
+                        "y": 65.65
+                    },
+                    "uuid": "dd4ff766-70d7-4907-bee6-a921a1de41ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of SW301 on F.Silkscreen",
+                    "pos": {
+                        "x": 50.2,
+                        "y": 128.0
+                    },
+                    "uuid": "39941f1e-b604-4167-9cdb-79c44aa3e657"
+                },
+                {
+                    "description": "PTH pad 1 [/mix_monitor/F_BUF] of SW301",
+                    "pos": {
+                        "x": 50.2,
+                        "y": 125.46
+                    },
+                    "uuid": "43267fa4-e2ec-4f61-880d-e064df19afbf"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of SW301 on F.Silkscreen",
+                    "pos": {
+                        "x": 50.2,
+                        "y": 128.0
+                    },
+                    "uuid": "39941f1e-b604-4167-9cdb-79c44aa3e657"
+                },
+                {
+                    "description": "PTH pad 3 [/mix_monitor/F_PADTAP] of SW301",
+                    "pos": {
+                        "x": 50.2,
+                        "y": 130.54
+                    },
+                    "uuid": "15e013f8-2ecc-4ccc-bbe8-cb2cd20f4a0a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'TX' on F.Silkscreen",
+                    "pos": {
+                        "x": 108.3,
+                        "y": 66.9
+                    },
+                    "uuid": "b507017e-68b6-4745-ad73-f2f1d40d85fa"
+                },
+                {
+                    "description": "Pad 1 [MUTE_PWR_C] of R629 on F.Cu",
+                    "pos": {
+                        "x": 108.125,
+                        "y": 67.75
+                    },
+                    "uuid": "001d85a4-912e-4de0-ab98-5430349d5a64"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of SW501 on F.Silkscreen",
+                    "pos": {
+                        "x": 135.19,
+                        "y": 29.15
+                    },
+                    "uuid": "497c0b36-d502-4a9b-ba61-0bbf6b6d37c0"
+                },
+                {
+                    "description": "Pad 2 [GND] of R704 on F.Cu",
+                    "pos": {
+                        "x": 135.325,
+                        "y": 30.85
+                    },
+                    "uuid": "c435c518-44e5-4d85-91d9-c4dc906a3cb2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of SW501 on F.Silkscreen",
+                    "pos": {
+                        "x": 137.2,
+                        "y": 31.8
+                    },
+                    "uuid": "cd7520fe-0667-4c30-8b3f-6d5d54de69d0"
+                },
+                {
+                    "description": "Pad 1 [CC2] of R704 on F.Cu",
+                    "pos": {
+                        "x": 136.975,
+                        "y": 30.85
+                    },
+                    "uuid": "c24b68d1-b27f-45a6-ab50-703174ad812b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of R208 on B.Silkscreen",
+                    "pos": {
+                        "x": 67.062742,
+                        "y": 124.8275
+                    },
+                    "uuid": "82819d1b-3cde-4910-aede-8835463bc982"
+                },
+                {
+                    "description": "PCB text 'bass-(inter)face · prototype v1 · 2026-11-20' on B.Silkscreen",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 124.4
+                    },
+                    "uuid": "f7fb52bc-2de1-49a9-a3e0-7e5a36a52027"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of R209 on B.Silkscreen",
+                    "pos": {
+                        "x": 73.462742,
+                        "y": 124.8275
+                    },
+                    "uuid": "e6104904-18a3-41a9-b5ae-8a8b1580926e"
+                },
+                {
+                    "description": "PCB text 'bass-(inter)face · prototype v1 · 2026-11-20' on B.Silkscreen",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 124.4
+                    },
+                    "uuid": "f7fb52bc-2de1-49a9-a3e0-7e5a36a52027"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'bass-(inter)face · prototype v1 · 2026-11-20' on B.Silkscreen",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 124.4
+                    },
+                    "uuid": "f7fb52bc-2de1-49a9-a3e0-7e5a36a52027"
+                },
+                {
+                    "description": "Pad 1 [/meter/M_DET] of R209 on B.Cu",
+                    "pos": {
+                        "x": 72.875,
+                        "y": 125.35
+                    },
+                    "uuid": "7efead61-f119-4e4a-90de-d7b74a8cf9bb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'bass-(inter)face · prototype v1 · 2026-11-20' on B.Silkscreen",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 124.4
+                    },
+                    "uuid": "f7fb52bc-2de1-49a9-a3e0-7e5a36a52027"
+                },
+                {
+                    "description": "Pad 2 [/meter/M_FB] of R208 on B.Cu",
+                    "pos": {
+                        "x": 68.125,
+                        "y": 125.35
+                    },
+                    "uuid": "5860cc68-d3ab-4827-943b-78b386332b8c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'bass-(inter)face · prototype v1 · 2026-11-20' on B.Silkscreen",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 124.4
+                    },
+                    "uuid": "f7fb52bc-2de1-49a9-a3e0-7e5a36a52027"
+                },
+                {
+                    "description": "Pad 1 [/meter/M_HOLD] of R208 on B.Cu",
+                    "pos": {
+                        "x": 66.475,
+                        "y": 125.35
+                    },
+                    "uuid": "4eebc9b7-36e5-401a-b992-3dfba724b563"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'bass-(inter)face · prototype v1 · 2026-11-20' on B.Silkscreen",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 124.4
+                    },
+                    "uuid": "f7fb52bc-2de1-49a9-a3e0-7e5a36a52027"
+                },
+                {
+                    "description": "PTH pad 1 [/mix_monitor/F_BUF] of SW301",
+                    "pos": {
+                        "x": 50.2,
+                        "y": 125.46
+                    },
+                    "uuid": "43267fa4-e2ec-4f61-880d-e064df19afbf"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'bass-(inter)face · prototype v1 · 2026-11-20' on B.Silkscreen",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 124.4
+                    },
+                    "uuid": "f7fb52bc-2de1-49a9-a3e0-7e5a36a52027"
+                },
+                {
+                    "description": "Pad 2 [/meter/M_DETC] of R209 on B.Cu",
+                    "pos": {
+                        "x": 74.525,
+                        "y": 125.35
+                    },
+                    "uuid": "e78635bd-c8fa-442b-acdd-9f0e48b598cc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Fiducial'",
+            "items": [
+                {
+                    "description": "Footprint FID2",
+                    "pos": {
+                        "x": 131.3,
+                        "y": 109.0
+                    },
+                    "uuid": "79355442-726f-40f3-be7e-2a3360db2349"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Fiducial'",
+            "items": [
+                {
+                    "description": "Footprint FID3",
+                    "pos": {
+                        "x": 42.3,
+                        "y": 78.2
+                    },
+                    "uuid": "8e469572-1207-4227-aea9-c45799d519eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Fiducial'",
+            "items": [
+                {
+                    "description": "Footprint FID1",
+                    "pos": {
+                        "x": 62.3,
+                        "y": 109.0
+                    },
+                    "uuid": "cd3e1350-a9c4-4c32-9a8e-28212df189af"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Fiducial'",
+            "items": [
+                {
+                    "description": "Footprint FID5",
+                    "pos": {
+                        "x": 131.3,
+                        "y": 109.0
+                    },
+                    "uuid": "616ab0a2-0c92-42d3-98c6-4502889b5d7e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Fiducial'",
+            "items": [
+                {
+                    "description": "Footprint FID4",
+                    "pos": {
+                        "x": 62.3,
+                        "y": 109.0
+                    },
+                    "uuid": "c59d81b2-a397-4a27-8ec8-665d985ef956"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Fiducial'",
+            "items": [
+                {
+                    "description": "Footprint FID6",
+                    "pos": {
+                        "x": 42.3,
+                        "y": 78.2
+                    },
+                    "uuid": "d5013f7b-99d9-436d-8ba5-aea9caf4407d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Circle on Edge.Cuts",
+                    "pos": {
+                        "x": 65.3,
+                        "y": 123.65
+                    },
+                    "uuid": "2dfe1412-efdf-435b-a862-fc1f86576dfe"
+                },
+                {
+                    "description": "PCB text 'bass-(inter)face · prototype v1 · 2026-11-20' on B.Silkscreen",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 124.4
+                    },
+                    "uuid": "f7fb52bc-2de1-49a9-a3e0-7e5a36a52027"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 61.7,
+                        "y": 118.4
+                    },
+                    "uuid": "7b906d22-8d00-43c1-8571-487fc9cea12c"
+                },
+                {
+                    "description": "Segment of J101 on F.Silkscreen",
+                    "pos": {
+                        "x": 40.98,
+                        "y": 118.77
+                    },
+                    "uuid": "ff92edd5-6ac5-4787-957c-063e892f8143"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 61.7,
+                        "y": 118.4
+                    },
+                    "uuid": "7b906d22-8d00-43c1-8571-487fc9cea12c"
+                },
+                {
+                    "description": "Segment of J101 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.42,
+                        "y": 118.77
+                    },
+                    "uuid": "531a6e33-a5f3-4a96-9509-2f83e03c4102"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 148.2,
+                        "y": 132.199999
+                    },
+                    "uuid": "89ccc593-ccf3-4dde-aa51-e41a8ef34d36"
+                },
+                {
+                    "description": "Segment of SW302 on F.Silkscreen",
+                    "pos": {
+                        "x": 138.6,
+                        "y": 123.9
+                    },
+                    "uuid": "e081d93f-fda2-4493-9183-b2429d79edfc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 148.2,
+                        "y": 132.199999
+                    },
+                    "uuid": "89ccc593-ccf3-4dde-aa51-e41a8ef34d36"
+                },
+                {
+                    "description": "Segment of SW302 on F.Silkscreen",
+                    "pos": {
+                        "x": 138.6,
+                        "y": 132.1
+                    },
+                    "uuid": "299472f6-99fa-405d-9cfa-3dec6d122d1b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 148.2,
+                        "y": 132.199999
+                    },
+                    "uuid": "89ccc593-ccf3-4dde-aa51-e41a8ef34d36"
+                },
+                {
+                    "description": "Segment of SW302 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.8,
+                        "y": 123.9
+                    },
+                    "uuid": "71633df2-0305-4d6c-bafe-e302b09ae2af"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 148.2,
+                        "y": 132.199999
+                    },
+                    "uuid": "89ccc593-ccf3-4dde-aa51-e41a8ef34d36"
+                },
+                {
+                    "description": "Circle of SW302 on F.Silkscreen",
+                    "pos": {
+                        "x": 138.47,
+                        "y": 132.23
+                    },
+                    "uuid": "4cd71e74-70ac-4fcc-8799-4fb7714ec306"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 25.0
+                    },
+                    "uuid": "7bca7971-5dcf-4257-bf5c-f9d6cc87e3b7"
+                },
+                {
+                    "description": "Segment of J501 on F.Silkscreen",
+                    "pos": {
+                        "x": 55.8,
+                        "y": 24.8
+                    },
+                    "uuid": "e186c030-670c-455a-ba2e-3dee192bc78d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 118.4
+                    },
+                    "uuid": "040fa244-49bb-4d6b-96c6-c3df4c56bc15"
+                },
+                {
+                    "description": "Segment of J501 on F.Silkscreen",
+                    "pos": {
+                        "x": 55.8,
+                        "y": 46.82
+                    },
+                    "uuid": "8a07ad31-f8cf-4742-a968-452552d17771"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 25.0
+                    },
+                    "uuid": "7bca7971-5dcf-4257-bf5c-f9d6cc87e3b7"
+                },
+                {
+                    "description": "Segment of SW501 on F.Silkscreen",
+                    "pos": {
+                        "x": 132.85,
+                        "y": 25.64
+                    },
+                    "uuid": "4552299d-7983-4be8-8f7b-7597ad5476d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 25.0
+                    },
+                    "uuid": "7bca7971-5dcf-4257-bf5c-f9d6cc87e3b7"
+                },
+                {
+                    "description": "Segment of SW501 on F.Silkscreen",
+                    "pos": {
+                        "x": 141.55,
+                        "y": 24.75
+                    },
+                    "uuid": "2881bd42-bbaa-4653-b0bc-10bcca25a2a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 25.0
+                    },
+                    "uuid": "7bca7971-5dcf-4257-bf5c-f9d6cc87e3b7"
+                },
+                {
+                    "description": "Segment of J504 on F.Silkscreen",
+                    "pos": {
+                        "x": 88.56,
+                        "y": 46.82
+                    },
+                    "uuid": "ba6c6cef-3917-46bf-a12f-ff9581a1d4dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 25.0
+                    },
+                    "uuid": "7bca7971-5dcf-4257-bf5c-f9d6cc87e3b7"
+                },
+                {
+                    "description": "Segment of J504 on F.Silkscreen",
+                    "pos": {
+                        "x": 104.55,
+                        "y": 24.8
+                    },
+                    "uuid": "024dba76-4766-49a2-b275-199cc440d43f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 153.4,
+                        "y": 118.4
+                    },
+                    "uuid": "3407d016-b428-4cbf-9b2f-dfcc6f25122c"
+                },
+                {
+                    "description": "Segment of J401 on F.Silkscreen",
+                    "pos": {
+                        "x": 133.98,
+                        "y": 118.77
+                    },
+                    "uuid": "89d443ac-38af-41ca-94c4-03155b7c9a49"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 153.4,
+                        "y": 118.4
+                    },
+                    "uuid": "3407d016-b428-4cbf-9b2f-dfcc6f25122c"
+                },
+                {
+                    "description": "Segment of J401 on F.Silkscreen",
+                    "pos": {
+                        "x": 152.42,
+                        "y": 118.77
+                    },
+                    "uuid": "d764680d-8167-4279-838e-fe38c1f3e7c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 25.0
+                    },
+                    "uuid": "7bca7971-5dcf-4257-bf5c-f9d6cc87e3b7"
+                },
+                {
+                    "description": "Segment of J505 on F.Silkscreen",
+                    "pos": {
+                        "x": 107.73,
+                        "y": 27.3
+                    },
+                    "uuid": "50aaa04b-36f6-4d16-8c21-f16fbd288fdb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 25.0
+                    },
+                    "uuid": "7bca7971-5dcf-4257-bf5c-f9d6cc87e3b7"
+                },
+                {
+                    "description": "Segment of J505 on F.Silkscreen",
+                    "pos": {
+                        "x": 129.97,
+                        "y": 27.3
+                    },
+                    "uuid": "a772f8bb-2748-4c37-a19b-20f333a1a784"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 59.9,
+                        "y": 132.199999
+                    },
+                    "uuid": "9a8983b6-8903-4dd9-a0c7-7df205857d15"
+                },
+                {
+                    "description": "Segment of SW301 on F.Silkscreen",
+                    "pos": {
+                        "x": 47.66,
+                        "y": 132.1
+                    },
+                    "uuid": "54717eb3-b00f-420f-a43f-9c3b0d6fcac4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 59.9,
+                        "y": 132.199999
+                    },
+                    "uuid": "9a8983b6-8903-4dd9-a0c7-7df205857d15"
+                },
+                {
+                    "description": "Segment of SW301 on F.Silkscreen",
+                    "pos": {
+                        "x": 52.74,
+                        "y": 132.1
+                    },
+                    "uuid": "d3429683-c90e-4869-97ea-0dc155bdcb13"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 59.9,
+                        "y": 132.199999
+                    },
+                    "uuid": "9a8983b6-8903-4dd9-a0c7-7df205857d15"
+                },
+                {
+                    "description": "Segment of SW301 on F.Silkscreen",
+                    "pos": {
+                        "x": 52.74,
+                        "y": 132.1
+                    },
+                    "uuid": "92ce0ab5-229c-40d7-8c99-2326f2b8d8da"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 133.5,
+                        "y": 147.4
+                    },
+                    "uuid": "feb5559a-9c74-4e9e-9897-59455ef2e954"
+                },
+                {
+                    "description": "Segment of J301 on F.Silkscreen",
+                    "pos": {
+                        "x": 85.21,
+                        "y": 148.59
+                    },
+                    "uuid": "151ab296-a94e-4618-b294-5b60d303b9d7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 133.5,
+                        "y": 147.4
+                    },
+                    "uuid": "feb5559a-9c74-4e9e-9897-59455ef2e954"
+                },
+                {
+                    "description": "Segment of J301 on F.Silkscreen",
+                    "pos": {
+                        "x": 116.2,
+                        "y": 142.12
+                    },
+                    "uuid": "d0e5fa69-47d8-4687-b38c-167dd883c343"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 25.0
+                    },
+                    "uuid": "7bca7971-5dcf-4257-bf5c-f9d6cc87e3b7"
+                },
+                {
+                    "description": "Segment of J701 on F.Silkscreen",
+                    "pos": {
+                        "x": 143.0,
+                        "y": 25.4
+                    },
+                    "uuid": "988b3db6-aecd-40c4-81e7-f5278086b575"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 25.0
+                    },
+                    "uuid": "7bca7971-5dcf-4257-bf5c-f9d6cc87e3b7"
+                },
+                {
+                    "description": "Segment of J701 on F.Silkscreen",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 25.4
+                    },
+                    "uuid": "cf45aa5b-1760-4149-b640-7bb72d211d65"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 25.0
+                    },
+                    "uuid": "7bca7971-5dcf-4257-bf5c-f9d6cc87e3b7"
+                },
+                {
+                    "description": "Segment of J503 on F.Silkscreen",
+                    "pos": {
+                        "x": 72.31,
+                        "y": 46.82
+                    },
+                    "uuid": "d1c55b27-dfb6-4aa4-9b2f-d840d69145aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 25.0
+                    },
+                    "uuid": "7bca7971-5dcf-4257-bf5c-f9d6cc87e3b7"
+                },
+                {
+                    "description": "Segment of J503 on F.Silkscreen",
+                    "pos": {
+                        "x": 88.3,
+                        "y": 24.8
+                    },
+                    "uuid": "c28b82af-ee52-45b0-8a48-0a2dc056a486"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 25.0
+                    },
+                    "uuid": "7bca7971-5dcf-4257-bf5c-f9d6cc87e3b7"
+                },
+                {
+                    "description": "Segment of J502 on F.Silkscreen",
+                    "pos": {
+                        "x": 56.06,
+                        "y": 46.82
+                    },
+                    "uuid": "2ca0c753-16a5-4da5-be8f-5a9e1d65b5a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 25.0
+                    },
+                    "uuid": "7bca7971-5dcf-4257-bf5c-f9d6cc87e3b7"
+                },
+                {
+                    "description": "Segment of J502 on F.Silkscreen",
+                    "pos": {
+                        "x": 72.05,
+                        "y": 24.8
+                    },
+                    "uuid": "51881301-b456-48d2-8de7-3188d6f11b3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+3V3] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 108.9,
+                        "y": 94.0
+                    },
+                    "uuid": "6b37c88a-8f73-451a-ab6d-f3c6c94503a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [+10V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 116.7,
+                        "y": 117.2
+                    },
+                    "uuid": "7efc62a1-fa8d-46c5-bcfb-f660eb4464dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [+10V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 70.7,
+                        "y": 117.2
+                    },
+                    "uuid": "80533225-e2b9-46dc-af89-093ec86c8eab"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [+10V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 124.7,
+                        "y": 117.2
+                    },
+                    "uuid": "903be146-6907-4a22-a508-a74c7897a776"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [+10V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 94.7,
+                        "y": 117.2
+                    },
+                    "uuid": "a3550eb0-c1b7-47c5-b40d-c0584d95f407"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [+10V] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 82.7,
+                        "y": 117.2
+                    },
+                    "uuid": "a7acfe09-e7a8-4bb1-857d-2dbd54861781"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [BUF_OUT] on F.Cu, length 0.0675 mm",
+                    "pos": {
+                        "x": 68.13,
+                        "y": 103.83
+                    },
+                    "uuid": "f1910be9-532b-4276-bcf4-feafb3d1dc80"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/usb_audio/MCU_XSMT] on B.Cu, length 0.1157 mm",
+                    "pos": {
+                        "x": 116.7677,
+                        "y": 72.4115
+                    },
+                    "uuid": "4e36b5ff-5d02-4df8-96cf-6cefe0ab245c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/usb_audio/MCU_XSMT] on B.Cu, length 0.6914 mm",
+                    "pos": {
+                        "x": 120.4956,
+                        "y": 72.3297
+                    },
+                    "uuid": "ce95db8f-7d6f-4dba-9cae-fa4e5c0e1230"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V_F] on B.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 60.6,
+                        "y": 131.8
+                    },
+                    "uuid": "7580fc04-987b-444c-a1eb-25a21c449201"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/usb_audio/DAC_OL] on B.Cu, length 0.0767 mm",
+                    "pos": {
+                        "x": 101.1551,
+                        "y": 79.524
+                    },
+                    "uuid": "2f6cfb9f-40ce-40e5-bdca-e0dfa95f6b5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        }
+    ]
+}

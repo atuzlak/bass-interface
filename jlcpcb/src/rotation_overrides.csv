@@ -1,0 +1,21 @@
+# bass-(inter)face · prototype v1 - per-part placement rules, found with rotation_check.py --propose (2026-11-20)
+# Rotation: degrees added to the KiCad angle (replaces the pattern rule of cpl_rotations_db.csv for this part); offsets in mm (none needed)
+LCSC,Rotation,Offset X,Offset Y
+C113659,270,0,0
+C15127,180,0,0
+C165948,0,0,0
+C20526,180,0,0
+C2685819,270,0,0
+C27829,180,0,0
+C2876559,270,0,0
+C2895277,0,0,0
+C470448,270,0,0
+C51953411,0,0,0
+C55266,180,0,0
+C8545,180,0,0
+C891686,180,0,0
+C380211,270,0,0
+C470488,270,0,0
+C3113,180,0,0
+C2863133,270,0,0
+C80670,180,0,0

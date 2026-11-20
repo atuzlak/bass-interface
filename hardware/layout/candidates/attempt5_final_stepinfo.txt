@@ -1,0 +1,6 @@
+hardware/bass-interface.step solids 595 bbox x 3.23..116.70 y -25.70..105.00 z -2.40..27.00  size 113.47 x 130.70 x 29.40
+   board body x 3.30..116.70 y -25.70..96.70 z 0.00..1.52
+hardware/step/main.step solids 460 bbox x 3.23..116.70 y 0.05..105.00 z -2.40..27.00  size 113.47 x 104.95 x 29.40
+   board body x 3.30..116.70 y 3.30..96.70 z 0.00..1.52
+hardware/step/front.step solids 136 bbox x 8.50..111.50 y 12.10..36.10 z -2.19..24.23  size 103.00 x 24.00 x 26.42
+   board body x 8.50..111.50 y 12.10..36.10 z 0.00..1.52

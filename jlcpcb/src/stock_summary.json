@@ -1,0 +1,29 @@
+{
+ "checked_at": "2026-11-20",
+ "bom_lines": 109,
+ "library_types": {
+  "Extended": 37,
+  "Basic": 67,
+  "Preferred Extended": 5
+ },
+ "by_assembly": {
+  "Extended / THT, hand-soldered": 9,
+  "Extended / SMT": 28,
+  "Basic / SMT": 67,
+  "Preferred Extended / SMT": 5
+ },
+ "smt_part_types": 100,
+ "tht_part_types": 9,
+ "parts_cost_usd_incl_attrition": 297.57,
+ "parts_cost_usd_fitted_only": 285.75,
+ "short": [],
+ "thin": [
+  "C4991596 ACJS-MHOM stock 66 need 20",
+  "C2685819 TPS7A3901DSCR stock 10 need 5",
+  "C2876559 OPA1622IDRCR stock 192 need 5",
+  "C908283 2MD3T1B1M2QES-5 stock 210 need 5",
+  "C368463 NC3MAAH stock 231 need 5",
+  "C470488 RK09L12D0A1T stock 188 need 5",
+  "C2873295 TLV9304IDR stock 172 need 5"
+ ]
+}

@@ -1,0 +1,50 @@
+* bass-(inter)face prototype v1 - negative raw rail: diode-capacitor inverter on the boost switch node (arch. sim item 9, risk A6)
+* SPEC [19], [21]: one switching converter; the -10 V regulator (TPS7A39, dropout <= 0.35 V at 110 mA, output up to -10.15 V)
+* needs the raw rail beyond -10.50 V; the supervisor mutes at 0.6 V of headroom over the regulated -10 V.
+* Switch node modelled as a 650 kHz rectangular source: low = 0.1 V (switch on), high = boost output + rectifier drop.
+* Worst case: boost output at its minimum 11.60 V, duty cycle for 4.45 V input, capacitors at 50 % of nominal (DC bias, tolerance).
+* Loads per rail: idle worst case 32.7 mA; 110 mA = idle + 77 mA average headphone current (94 mW into 2 x 32 ohm).
+* Limits in limits.json:
+*   headroom_idle_v >= 1.0 V     [19] |raw| - 10.0 V at idle (architecture stack: 1.02 ... 1.26 V)
+*   headroom_110ma_v >= 0.85 V   [19] at 110 mA: >= 0.5 V above the regulator's dropout (arch. sim item 9)
+*   headroom_290ma_v >= 0.70 V   [8, 19] at 290 mA = idle + the 2 x 128 mA peak the budget allows on a 1.5 A / 3 A source (bass is
+*                                mono, both channels in phase): stays above the supervisor's worst-case mute threshold (0.59 + 0.09 V),
+*                                so the limiter and not the headroom comparator defines the available power (review N7)
+*   ripple_idle_mv <= 20 mV      [21] 650 kHz ripple on the raw rail in front of the regulator (PSRR >= 50 dB -> < 60 uV)
+.include models.inc
+.param iload=32.7m vb=11.60 vf=0.40
+Vsw sw 0 pulse(0.1 {vb+vf} 0 20n 20n 566n 1538n)
+C709 sw px 2.35u
+R709 px px2 0.02
+D703 px2 0 DSCH
+D704 vpn px2 DSCH
+C710 0 vpn 5u
+Rfb vpn vrn 0.05
+Lfb vpn vrn 100n
+C711 0 vrn 5u
+C712 crn vrn 470u ic=11
+Rc712 crn 0 0.2
+Il 0 vrn_l dc {iload}
+Vsl vrn_l vrn 0
+.ic v(vrn)=-11 v(vpn)=-11 v(px)=-11
+.control
+tran 20n 12m 0 20n uic
+meas tran v1 avg v(vrn) from=11m to=12m
+meas tran rp pp v(vrn) from=11.9m to=12m
+let headroom_idle_v = -v1 - 10
+let ripple_idle_mv = rp*1000
+print headroom_idle_v ripple_idle_mv
+alterparam iload=110m
+reset
+tran 20n 12m 0 20n uic
+meas tran v2 avg v(vrn) from=11m to=12m
+let headroom_110ma_v = -v2 - 10
+print headroom_110ma_v
+alterparam iload=290m
+reset
+tran 20n 12m 0 20n uic
+meas tran v3 avg v(vrn) from=11m to=12m
+let headroom_290ma_v = -v3 - 10
+print headroom_290ma_v
+.endc
+.end

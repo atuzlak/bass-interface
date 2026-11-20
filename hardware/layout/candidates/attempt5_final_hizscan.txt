@@ -1,0 +1,10 @@
+ 0.15 mm  F.Cu  BUF_OUT                  (68.8, 101.0)  pad U101.1, pad U101.2, track
+ 0.15 mm  F.Cu  -10V                     (70.1, 101.0)  pad Q102.1, pad Q102.2, pad U101.4, track, via
+ 0.33 mm  F.Cu  GND                      (62.1, 100.8)  pad C101.2, pad R101.2, pad R103.2, track, via
+ 0.66 mm  F.Cu  +10V                     (74.4, 103.3)  pad Q101.3, pad U101.8, track, via
+ 1.10 mm  F.Cu  /input/GAIN_C            (69.3, 98.3)  pad R106.2, track
+ 1.50 mm  F.Cu  GAIN_INV                 (70.7, 97.9)  pad R106.1, pad U101.6, track
+ 1.73 mm  B.Cu  /input/IN_SN             (61.5, 103.9)  pad R108.2, track
+ 2.14 mm  B.Cu  GND                      (62.1, 100.8)  via
+ 2.20 mm  F.Cu  PAD_OUT                  (70.1, 96.8)  pad U101.5, track
+ 2.34 mm  F.Cu  BASS                     (68.8, 96.8)  pad U101.7

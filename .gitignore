@@ -1,0 +1,12 @@
+.venv/
+tools/
+out/
+state/.stop_blocks
+state/gate_disabled
+*.kicad_prl
+*-backups/
+fp-info-cache
+state/usage.json
+state/guard_disabled
+__pycache__/
+*.pyc

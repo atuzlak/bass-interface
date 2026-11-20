@@ -1,0 +1,259 @@
+* bass-(inter)face prototype v1 - power-up, power-down, overload and recovery (arch. sim items 5 and 6; review items S4, S5)
+* SPEC [14]: no pops on power-up and power-down.  [19]: stay within the USB budget; defined behaviour on overload.  [8].
+* Behavioural models, worst-case corner of the power budget: 4.5 V source behind 0.15 ohm, TPS2553 as a 262 mA current
+* limiter (543 mA in the second half of limits: param ilim), boost converter as a regulated constant-power stage
+* (efficiency 78 %, 2.2 V lockout, soft start), diode-capacitor inverter with 1.5 ohm output resistance that only works
+* while the converter switches, 470 uF reservoirs, TPS7A39 as a tracking dual regulator with 0.3 V dropout and 0.23 s
+* soft start (1 uF), all small-signal stages = 26.1 mA per rail (worst case), headphone amplifier on the RAW rails (6.6 mA idle + param ihp
+* = average current per rail of an overload, switched off by its EN pin when the mute line is high).
+* The supervisor is the real circuit of sheet "supervisor" (dividers, four comparators, timer, both mute line drivers)
+* and the enable network of the OPA1622 (sheet "headphone").
+* Sequence: plug in at 0 -> run -> overload from 3.0 s to 6.5 s -> normal -> unplug at 9 s.
+* Limits in limits.json:
+*   t_rails_s 0.2 ... 1.5 s          [14] regulator enabled only after the reservoirs are charged
+*   track_err_v <= 0.6 V             [14] |(+10V) + (-10V)| while the rails ramp (tracking keeps DC-coupled outputs at 0 V)
+*   mute_at_enable_v >= 3 V          [14] mute line is high when the regulator is enabled (>= 0.5 mA base drive per shunt) ...
+*   unmute_delay_s, unmute_mon_delay_s 0.3 ... 2.5 s   [14] ... and both mute lines fall below 3 V only after the -10 V rail
+*                                    has reached 99 % (nominal parts)
+*   en_rails_low_v <= 0.65 V         [14] review B1: OPA1622 EN (logic low <= 0.78 V) at any time while the amplifier's supply
+*                                    (raw rails) is below 20 V in total: power-up, overload restart and power-down;
+*                                    2N7002 with its maximum threshold of 2.5 V
+*   en_after_rails_s >= 0.1 s        [14] the amplifier is enabled only after the regulated rails are complete
+*   Corner runs (3 s, power-up only):
+*   unmute_early_s, unmute_mon_early_s >= 0.1 s, en_rails_low_early_v <= 0.65 V   [14] earliest release: AO3401A threshold
+*                                    1.3 V, timing capacitors -20 %, slowest regulator ramp (3 uA), 4.5 V source (review N2)
+*   unmute_late_s <= 3 s, en_rails_low_late_v <= 0.65 V   latest release: threshold 0.5 V, capacitors +20 %, fastest ramp,
+*                                    5.25 V source, typical limiter and efficiency
+*   idle_branch_ma <= 262 mA         [19] analog branch at idle stays below the limiter minimum (worst-case corner)
+*   n10_at_ovl_mute_v <= -9.8 V, p10_at_ovl_mute_v >= 9.8 V   [14] overload: both rails still regulated when the mute engages
+*   ovl_period_s 0.5 ... 4 s         [19] the converter restarts by itself with the regulator off (hiccup, no latch-up):
+*                                    time between the 2nd and 3rd mute event of a sustained overload
+*   n10_after_ovl_v <= -9.8 V, mute_after_ovl_v <= -8 V   [19] normal operation resumes when the overload is removed
+*   port_max_ma <= 500 mA            [19] port current never exceeds default USB power (limiter + 136 mA digital + 18 mA)
+*   n10_at_ovl_mute_hi_v <= -9.8 V, p10_at_ovl_mute_hi_v >= 9.8 V, ovl_period_hi_s 0.5 ... 4 s, n10_after_ovl_hi_v <= -9.8 V,
+*   port_max_hi_ma <= 900 mA         [19] the same with the 543 mA threshold (source offers >= 1500 mA)
+*   mute_lead_pd_ms >= 1 ms          [14] power-down: mute engages before the -10 V rail leaves regulation
+*   t_mute_pd_ms <= 1 ms             [14] power-down: time from VBUS < 4.2 V to mute
+.include models.inc
+.func sg(x) {1/(1+exp(-max(min(x,40),-40)))}
+.param vbus=4.5 ilim=0.262 eta=0.78 ihp=0.25 idig=0.154
+* corners: AO3401A threshold (0.5 ... 1.3 V), 2N7002 threshold (1.0 ... 2.5 V), timing capacitors (x0.8 ... x1.2),
+* TPS7A39 soft-start current (3 ... 6.7 uA)
+.param vthp=0.9 vthn=2.5 cd=1 iss=5.1u
+Vb vsrc 0 pwl(0 0 1m {vbus} 9 {vbus} 9.0005 0)
+Rsrc vsrc v5 0.15
+C5 v5 0 10u
+* digital side and LEDs as a resistor (136 + 18 mA at 4.5 V)
+Rdig v5 0 {4.5/idig}
+* --- TPS2553: current limiter with 7.5 ms FAULT deglitch
+Vls v5 v5l 0
+Blim v5l sw I = min({ilim}, max(0, (v(v5l)-v(sw))/0.1))
+Csw sw 0 20u
+Bcc ccx 0 V = sg((i(Vls) - 0.97*{ilim})/0.002)
+Rcc ccx ccf 7.5k
+Ccc ccf 0 1u
+Bflt fb 0 I = sg((v(ccf)-0.63)/0.02)*10m*tanh(max(v(fb),0)/0.2)
+* --- boost converter (behavioural)
+Bok ok 0 V = sg((v(sw)-2.25)/0.02)
+Rss ok ss 4k
+Css ss 0 1u
+Dss ss ok DIDEAL
+* PI controller equivalent to RCOMP 100k / CCOMP 33 nF (4.6 A/V, 3.3 ms), with reset in lockout
+Bxi 0 xi I = 1400*(11.7 - v(vb))*v(ok) - 2000*v(xi)*(1 - v(ok))
+Cxi xi 0 1
+Dxh xi xh DIDEAL
+Vxh xh 0 1.5
+Dxl 0 xi DIDEAL
+Bctl ictl 0 V = v(ok)*min(1.5*v(ss), max(0, 4.6*(11.7 - v(vb)) + v(xi)))
+Bin sw 0 I = v(ictl)
+Bout 0 vb I = {eta}*max(v(sw),0)*v(ictl)/max(v(vb), 2)
+Rpass sw pp 0.4
+Dpass pp vb DSCH
+Cvb vb 0 8u
+Rfp vb vrp 0.05
+Cresp vrp crp 470u
+Rcrp crp 0 0.2
+* --- inverter on the switch node: follows the boost output only while the converter runs
+Bpump psrc 0 V = -(max(v(vb),0) - 0.45)*v(ok)
+Vpm psrc pm 0
+Rpump pm pd 1.5
+Dpump vrn pd DIDEAL
+Bpl vb 0 I = max(0, -i(Vpm))
+Cresn vrn crn 470u
+Rcrn crn 0 0.2
+* --- headphone amplifier on the raw rails: idle current + overload current, enabled when the mute line is low
+Rhpq vrp vrn 3.5k
+Bhp vrp vrn I = {ihp}*sg((time-3.0)/1m)*sg((6.5-time)/1m)*sg((v(en)-0.8)/0.02)*sg((v(vrp)-v(vrn)-6)/0.5)
+* OPA1622 enable pin (review B1): divider 100k / 33k from the REGULATED +10 V rail, 100 nF, Q401 (2N7002) pulls it low
+* while MUTE_PWR_C is above its gate threshold; EN input current (V - 0.7 V) / 700 kohm
+R413 p10 en 100k
+R414 en 0 33k
+C409 en 0 100n
+Ren en enx 700k
+Venx enx 0 0.7
+Bq401 en 0 I = v(en)/5*sg((v(mute)-{vthn})/0.05)
+* flag: EN voltage while the amplifier's supply (raw rails) is below 20 V in total
+Bbad enbad 0 V = v(en)*sg((20-(v(vrp)-v(vrn)))/0.2)
+* --- TPS7A39 (behavioural): tracking, soft start, dropout 0.3 V, output only sources
+Bssi 0 lss I = {iss}*sg((v(len)-1.5)/0.05)*sg((1.19-v(lss))/0.002)
+Clss lss 0 1u
+Bssd lss 0 I = sg((1.0-v(len))/0.05)*10m*v(lss)
+Bp psrcp 0 V = max(0, min(8.403*v(lss), v(vrp) - 0.3))
+Vsp psrcp psp 0
+Dldp psp p10 DIDEAL
+Bipl vrp 0 I = max(0, i(Vsp))
+Bn nsrcn 0 V = min(0, max(-8.403*v(lss), v(vrn) + 0.3))
+Vsn nsrcn nsn 0
+Dldn n10 nsn DIDEAL
+Binl 0 vrn I = max(0, -i(Vsn))
+Cp10 p10 0 20u
+Cn10 n10 0 20u
+Rlp p10 0 383
+Rln n10 0 383
+.model DIDEAL D(IS=1e-12 N=0.05)
+* --- supervisor (sheet "supervisor")
+B33 v33 0 V = max(0, min(3.3, v(v5) - 0.15))
+Bref vref 0 V = max(0, min(2.495, v(v5) - 0.4))
+D801 v5 holda DSCH
+R840 holda hold 47
+C840 hold 0 470u
+Rvh1 vref vrefh 10k
+Rvh2 vrefh 0 10k
+Rvb1 v5 vbdiv 47k
+Rvb2 vbdiv 0 20k
+C801 vbdiv 0 10n
+R803 v33 hra 18k
+R804 hra vrn 150k
+C802 hra 0 10n
+R805 v33 hrb 18k
+R806 hrb n10 150k
+R807 hrb n10 3meg
+C803 hrb 0 10n
+R808 v33 stref 12k
+R809 stref 0 15k
+XA vbdiv vrefh fb 0 COMP
+XB hrb hra fb 0 COMP
+XC stref hra fb 0 COMP
+R810 hold fb 10k
+C810 fb 0 1n
+R811 v33 t 470k
+C811 t 0 {1u*cd}
+D811 t fb D1N4148
+R812 ren t 3meg
+XD t stref ren 0 COMP
+R813 v5 ren 100k
+C813 ren 0 1n
+R814 ren len 10k
+C814 len 0 470n
+* D_PWR is charged from the regulated +10 V rail and clamped to +5V_HOLD
+R820 p10 dpwr 2.2meg
+C820 dpwr 0 {1u*cd}
+D820 dpwr fb D1N4148
+D821 dpwr hold D1N4148
+* AO3401A as a switch (threshold 0.9 V, 0.1 ohm class -> 20 ohm here)
+Bq hold mute I = (v(hold)-v(mute))*0.05*sg((v(hold)-v(dpwr)-{vthp})/0.03)
+R821 mute n10 47k
+* two 2SC3326 bases (Thru, DI) behind 4.7k
+R822 mute bb 2.35k
+Dbb bb 0 D1N4148
+Cm mute 0 1n
+* monitor mute line: D_MON (220k / 1 uF) is discharged by Q805 (2N7002) while MUTE_PWR_C is high: it releases after the
+* power mute line, never before; three bases (Line L, R, Sub)
+R823 hold dmon 220k
+C823 dmon 0 {1u*cd}
+Bq805 dmon 0 I = v(dmon)/105*sg((v(mute)-{vthn})/0.05)
+Bq2 hold mutem I = (v(hold)-v(mutem))*0.05*sg((v(hold)-v(dmon)-{vthp})/0.03)
+R824 mutem n10 47k
+R825 mutem bm 1.57k
+Dbm bm 0 D1N4148
+Cmm mutem 0 1n
+.options reltol=2e-3 abstol=1e-9 vntol=1e-5 method=gear
+.control
+tran 50u 10 0 50u
+* --- power-up
+meas tran t_rails_s when v(len)=2.2 rise=1
+meas tran mute_at_enable_v find v(mute) when v(len)=2.2 rise=1
+meas tran t99 when v(n10)=-9.9 fall=1
+meas tran tum when v(mute)=3 fall=1
+meas tran tumm when v(mutem)=3 fall=1
+let unmute_delay_s = tum - t99
+let unmute_mon_delay_s = tumm - t99
+print unmute_delay_s unmute_mon_delay_s
+meas tran en_rails_low_v max v(enbad) from=0 to=10
+meas tran t_en_s when v(en)=0.8 rise=1
+let en_after_rails_s = t_en_s - t99
+print en_after_rails_s
+let te = abs(v(p10)+v(n10))
+meas tran track_err_v max te from=0 to=2.9
+meas tran ibr avg i(Vls) from=2.5 to=2.9
+let idle_branch_ma = ibr*1000
+print idle_branch_ma
+meas tran vrn_idle avg v(vrn) from=2.5 to=2.9
+meas tran vrp_idle avg v(vrp) from=2.5 to=2.9
+* --- overload 3.0 ... 6.5 s
+meas tran tov when v(mute)=3 rise=1 from=2.9
+meas tran n10_at_ovl_mute_v find v(n10) when v(mute)=3 rise=1 from=2.9
+meas tran p10_at_ovl_mute_v find v(p10) when v(mute)=3 rise=1 from=2.9
+meas tran tov2 when v(mute)=3 rise=2 from=2.9
+meas tran tov3 when v(mute)=3 rise=3 from=2.9
+let ovl_period_s = tov3 - tov2
+print ovl_period_s
+meas tran n10_after_ovl_v find v(n10) at=8.9
+meas tran mute_after_ovl_v find v(mute) at=8.9
+meas tran imax max i(Vb) from=0.01 to=8.9
+meas tran imin min i(Vb) from=0.01 to=8.9
+let port_max_ma = 1000*max(abs(imax), abs(imin))
+print port_max_ma
+* --- power-down at 9 s
+meas tran tvb when v(v5)=4.2 fall=1 from=8.99
+meas tran tmu when v(mute)=3 rise=1 from=8.99
+meas tran tn when v(n10)=-9.8 rise=1 from=8.99
+let t_mute_pd_ms = (tmu - tvb)*1000
+let mute_lead_pd_ms = (tn - tmu)*1000
+print t_mute_pd_ms mute_lead_pd_ms
+* --- the same overload with the raised limiter threshold (source advertises 1.5 A / 3 A): 543 mA minimum
+alterparam ilim=0.543
+reset
+tran 50u 10 0 50u
+meas tran n10_at_ovl_mute_hi_v find v(n10) when v(mute)=3 rise=1 from=2.9
+meas tran p10_at_ovl_mute_hi_v find v(p10) when v(mute)=3 rise=1 from=2.9
+meas tran thi2 when v(mute)=3 rise=2 from=2.9
+meas tran thi3 when v(mute)=3 rise=3 from=2.9
+let ovl_period_hi_s = thi3 - thi2
+print ovl_period_hi_s
+meas tran n10_after_ovl_hi_v find v(n10) at=8.9
+meas tran ihmax max i(Vb) from=0.01 to=8.9
+meas tran ihmin min i(Vb) from=0.01 to=8.9
+let port_max_hi_ma = 1000*max(abs(ihmax), abs(ihmin))
+print port_max_hi_ma
+* --- corner: earliest un-mute (review N2)
+alterparam ilim=0.262
+alterparam vthp=1.3
+alterparam cd=0.8
+alterparam iss=3u
+reset
+tran 50u 3 0 50u
+meas tran e99 when v(n10)=-9.9 fall=1
+meas tran eum when v(mute)=3 fall=1
+meas tran eumm when v(mutem)=3 fall=1
+let unmute_early_s = eum - e99
+let unmute_mon_early_s = eumm - e99
+print unmute_early_s unmute_mon_early_s
+meas tran en_rails_low_early_v max v(enbad) from=0 to=3
+* --- corner: latest un-mute, 5.25 V source
+alterparam vbus=5.25
+alterparam ilim=0.299
+alterparam eta=0.84
+alterparam vthp=0.5
+alterparam cd=1.2
+alterparam iss=6.7u
+alterparam vthn=1.0
+reset
+tran 50u 6 0 50u
+meas tran l99 when v(n10)=-9.9 fall=1
+meas tran lum when v(mute)=3 fall=1
+let unmute_late_s = lum - l99
+print unmute_late_s
+meas tran en_rails_low_late_v max v(enbad) from=0 to=2.9
+.endc
+.end

@@ -1,0 +1,16 @@
+(version 1)
+# bass-(inter)face - prototype v1 - custom rules on top of the board setup (JLCPCB 4-layer capabilities, JLC04161H-7628)
+(rule "JLC via: 0.3 mm drill / 0.6 mm pad is the only via used"
+  (condition "A.Type == 'Via'")
+  (constraint hole_size (min 0.3mm))
+  (constraint via_diameter (min 0.5mm)))
+(rule "JLC plated hole: annular ring"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint annular_width (min 0.15mm)))
+(rule "USB 90 ohm pair: 0.25 mm / 0.15 mm gap on F.Cu over In1.Cu (JLCPCB impedance calculator, JLC04161H-7628)"
+  (condition "A.NetClass == 'USB90'")
+  (constraint track_width (min 0.2mm) (opt 0.25mm) (max 0.3mm)))
+(rule "In1.Cu is the ground plane: no tracks"
+  (layer "In1.Cu")
+  (condition "A.Type == 'Track'")
+  (constraint track_width (min 10mm)))

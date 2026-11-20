@@ -1,0 +1,85 @@
+* bass-(inter)face prototype v1 - meter: full-wave precision rectifier + peak detector + clip hold (sheet "meter")
+* SPEC [4]: fast peak detection so short slap peaks are shown reliably.  Scale: ADC full scale (3.469 V peak on BASS) -> 2.602 V.
+* Stimulus: a slap transient = one single half-sine pulse, 0.25 ms wide (2 kHz), NEGATIVE polarity, peak = -2 dBFS + 0.5 dB
+* (2.919 V), then silence; later a 100 Hz tone burst at -12 dBFS for the static accuracy.
+* Limits in limits.json:
+*   slap_capture_db  -1 ... +0.5 dB   [4] held peak relative to the true peak of the 0.25 ms pulse
+*   attack_ms <= 0.1 ms               [4] delay from the pulse peak to 90 % of the held value (negative = reached before the peak)
+*   ledmin <= 0.5 V                   [4] the red LED lights for this single pulse (comparator output pulled low; pulse is 0.5 dB over -2 dBFS)
+*   clip_hold_s 0.4 ... 1.2 s         [4] "short peak hold" of the red LED (recharge to the 2.02 V tap of the ladder)
+*   release_s 0.2 ... 0.5 s           time constant of the fall (meter readable, not sluggish)
+*   static_err_db -0.5 ... +0.5 dB    accuracy for a steady 100 Hz tone at -12 dBFS
+*   idle_mv <= 20 mV                  detector output without signal stays below the -36 dBFS threshold (40.3 mV)
+.include models.inc
+.param vos=0.5m
+Vp vp 0 10
+Vn vn 0 -10
+V5 v5 0 5
+* slap: negative half sine 0.25 ms at t = 10 ms ; tone burst 100 Hz from 1.6 s
+B1 bass 0 V = (time>10m && time<10.25m) ? -2.919*sin(2*3.14159265*2000*(time-10m)) : ((time>1.6) ? 0.8714*sin(2*3.14159265*100*(time-1.6)) : 0)
+* half-wave stage
+X1 0 n1 o1 vp vn OPAMP gbw=1e6 sr=3e6 en=33e-9 hr=0.1 ro=200 ilim=40m vos={vos}
+R201 bass n1 100k
+R202 n1 hw 100k
+D201 o1 n1 D1N4148
+D202 hw o1 D1N4148
+* summing stage: abs = 0.75 |bass|
+X2 0 n2 abs vp vn OPAMP gbw=1e6 sr=3e6 en=33e-9 hr=0.1 ro=200 ilim=40m vos={vos}
+R203 bass n2 100k
+R204 hw n2 49.9k
+R205 n2 abs 75k
+C201 n2 abs 100p
+* peak detector
+X3 abs fb o3 vp vn OPAMP gbw=1e6 sr=3e6 en=33e-9 hr=0.1 ro=200 ilim=40m vos={vos}
+Q201 pk o3 o3 MMBT3904
+R206 pk hold 100
+C202 hold 0 100n
+R207 hold 0 3meg
+R208 hold fb 10k
+C203 o3 fb 220p
+X4 hold det det vp vn OPAMP gbw=1e6 sr=3e6 en=33e-9 hr=0.1 ro=200 ilim=40m vos={vos}
+R209 det detc 10k
+* ladder on 2.495 V and the clip comparators
+Vref vref 0 2.495
+R211 vref t5 3.9k
+R212 t5 t4 6.2k
+R213 t4 t3 5.1k
+R214 t3 t2 3.9k
+R215 t2 t1 1k
+R216 t1 0 330
+X5 t5 detc clipn 0 COMP
+R217 clipn ch 100
+C204 ch 0 1u
+R218 v5 ch 1meg
+X6 ch t5 led5k 0 COMP
+* red LED + 2.4k replaced by a resistor to +3 V (LED forward voltage 2 V)
+Vled vled 0 3
+R219 vled led5k 2.4k
+C205 led5k 0 100p
+.control
+tran 5u 2.4 0 5u
+meas tran vheld max v(det) from=10m to=12m
+let slap_capture_db = 20*log10(vheld/(0.75*2.919))
+print slap_capture_db
+meas tran t90 when v(det)=1.9703 rise=1
+let attack_ms = (t90 - 10.125m)*1000
+print attack_ms
+meas tran ledmin min v(led5k) from=10m to=100m
+meas tran ton when v(led5k)=1.5 fall=1
+meas tran toff when v(led5k)=1.5 rise=1
+let clip_hold_s = toff - ton
+print clip_hold_s
+meas tran ta when v(det)=1.5 fall=1
+meas tran tb when v(det)=0.5518 fall=1
+let release_s = tb - ta
+print release_s
+meas tran vstat max v(det) from=2.2 to=2.4
+let static_err_db = 20*log10(vstat/(0.75*0.8714))
+print static_err_db
+meas tran idle find v(det) at=9m
+let idle_mv = abs(idle)*1000
+print idle_mv
+meas tran thr5 find v(t5) at=1m
+meas tran thr1 find v(t1) at=1m
+.endc
+.end

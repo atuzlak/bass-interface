@@ -1,0 +1,845 @@
+{
+ "product": "bass-(inter)face",
+ "version": "prototype v1",
+ "date": "2026-11-20",
+ "units": "mm",
+ "coordinates": "enclosure frame of docs/03_enclosure_concept.md: x from the left edge seen from the front, y from the outer front face, z from the underside of the tray. kicad: main board x = X + 36.7, y = 121.7 - Y (top view); front board x = X + 36.7, y = 159.5 - Z (seen from the panel side)",
+ "envelope": {
+  "w": 120.0,
+  "d": 100.0,
+  "h": 40.0,
+  "panel_t": 3.0,
+  "floor_t": 6.0,
+  "standoff": 3.5,
+  "pcb_t": 1.6,
+  "pcb_top_z": 11.1
+ },
+ "main_board": {
+  "x0": 3.3,
+  "x1": 116.7,
+  "y0": 3.3,
+  "y1": 96.7,
+  "width": 113.4,
+  "depth": 93.4,
+  "top_z": 11.1,
+  "max_part_height_top": 10.5,
+  "max_part_height_bottom": 1.3,
+  "tht_pin_protrusion_bottom": 2.5,
+  "mounting_holes": [
+   {
+    "x": 8.0,
+    "y": 31.0,
+    "d": 3.6,
+    "for": "M3 standoff 3.5 mm, hole not plated"
+   },
+   {
+    "x": 112.0,
+    "y": 31.0,
+    "d": 3.6,
+    "for": "M3 standoff 3.5 mm, hole not plated"
+   },
+   {
+    "x": 8.0,
+    "y": 65.5,
+    "d": 3.6,
+    "for": "M3 standoff 3.5 mm, hole not plated"
+   },
+   {
+    "x": 113.3,
+    "y": 68.8,
+    "d": 3.6,
+    "for": "M3 standoff 3.5 mm, hole not plated"
+   }
+  ],
+  "keep_clear_top": "no part higher than 1 mm for 9.0 < y < 16.4 between the front jacks (front board and FFC)",
+  "mounting_holes_measured_on_board": [
+   {
+    "x": 8.0,
+    "y": 31.0,
+    "d": 3.6
+   },
+   {
+    "x": 8.0,
+    "y": 65.5,
+    "d": 3.6
+   },
+   {
+    "x": 112.0,
+    "y": 31.0,
+    "d": 3.6
+   },
+   {
+    "x": 113.3,
+    "y": 68.8,
+    "d": 3.6
+   }
+  ],
+  "outline_kicad": {
+   "x0": 40.0,
+   "y0": 25.0,
+   "x1": 153.4,
+   "y1": 118.4
+  }
+ },
+ "front_board": {
+  "x0": 8.5,
+  "x1": 111.5,
+  "z0": 12.1,
+  "z1": 36.1,
+  "width": 103.0,
+  "height": 24.0,
+  "notch": {
+   "below_z": 27.3,
+   "x_less_than": 23.2,
+   "x_greater_than": 96.8
+  },
+  "top_face_y": 11.0,
+  "rear_face_y": 12.6,
+  "thickness": 1.6,
+  "held_by": "the two toggle bushings (nuts on the front panel)",
+  "max_part_height_rear_face": 1.8,
+  "tht_pin_protrusion_rear": 2.5,
+  "note": "top face = panel side. top_face_y = inner panel face + 8.0 mm (toggle shoulder). The FFC lets this distance vary by several mm.",
+  "parts_on_panel_face": [
+   "C206",
+   "D203",
+   "D204",
+   "D205",
+   "D206",
+   "D207",
+   "D208",
+   "J301",
+   "R224",
+   "RV301",
+   "RV302",
+   "RV303",
+   "SW301",
+   "SW302"
+  ],
+  "outline_polygon_xz": [
+   [
+    8.5,
+    36.1
+   ],
+   [
+    111.5,
+    36.1
+   ],
+   [
+    111.5,
+    27.3
+   ],
+   [
+    96.8,
+    27.3
+   ],
+   [
+    96.8,
+    12.1
+   ],
+   [
+    23.2,
+    12.1
+   ],
+   [
+    23.2,
+    27.3
+   ],
+   [
+    8.5,
+    27.3
+   ]
+  ],
+  "outline_note": "full width (ears with the toggles) only above z = 27.3; below that the board is 73.6 mm wide so that the bodies of the two front jacks pass under the ears",
+  "mounting_holes": [],
+  "mounting": "no screw holes: held by the bushings of SW301 / SW302 (nuts on the front panel) and guided by the three pot shafts"
+ },
+ "ffc": {
+  "front_connector": "J301",
+  "main_connector": "J302",
+  "x_centre": 64.0,
+  "cable": "24-pin, 1.0 mm pitch, 50 mm, type B (contacts on opposite faces), e.g. LCSC C42434354",
+  "cable_width": 25.0,
+  "front_mouth_z": 12.700000000000001,
+  "main_mouth_y": 30.0,
+  "path": "down from J301, under the lower edge of the front board, in an arc (about 17 mm high) to J302",
+  "J301": {
+   "board": "front",
+   "side": "panel face (F)",
+   "x": 64.0,
+   "z": 16.1,
+   "footprint_extent_x": [
+    48.38,
+    79.7
+   ],
+   "footprint_extent_z": [
+    9.07,
+    18.14
+   ],
+   "kicad_xy": [
+    100.7,
+    143.4
+   ],
+   "kicad_rotation": 180.0,
+   "body_height_above_board": 2.5
+  },
+  "J302": {
+   "board": "main",
+   "side": "top (F)",
+   "x": 64.0,
+   "y": 33.4,
+   "footprint_extent_x": [
+    48.38,
+    79.7
+   ],
+   "footprint_extent_y": [
+    26.38,
+    35.44
+   ],
+   "kicad_xy": [
+    100.7,
+    88.3
+   ],
+   "kicad_rotation": 180.0,
+   "body_height_above_board": 2.5
+  }
+ },
+ "break_off_bridges": {
+  "x": [
+   27.0,
+   68.5,
+   93.0
+  ],
+  "width": 4.0,
+  "note": "the sections are delivered as one piece; cut the three bridges, file the edges flush"
+ },
+ "parts": [
+  {
+   "reference": "J101",
+   "name": "Bass input jack (Neutrik NMJ6HCD2)",
+   "panel": "front",
+   "x": 13.5,
+   "y": 3.0,
+   "z": 18.63,
+   "height_above_board": 7.53,
+   "board": "main",
+   "kicad_xy": [
+    58.315,
+    101.95
+   ],
+   "kicad_rotation": -90.0,
+   "hole_d": 11.4,
+   "body_w": 18.2,
+   "body_h": 15.67,
+   "body_depth": 20.7,
+   "nose_d": 10.0,
+   "nose_len": 3.1,
+   "note": "body shoulder seats on the inner panel face; shoulder position taken from the EasyEDA STEP model (10.4 mm in front of the middle pin row): verify on the part",
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 7.53,
+   "hole": {
+    "shape": "round",
+    "d": 11.4
+   },
+   "seating_plane": "inner face of the front panel, enclosure y = 3.0"
+  },
+  {
+   "reference": "J401",
+   "name": "Headphone jack (Neutrik NMJ6HCD2)",
+   "panel": "front",
+   "x": 106.5,
+   "y": 3.0,
+   "z": 18.63,
+   "height_above_board": 7.53,
+   "board": "main",
+   "kicad_xy": [
+    151.315,
+    101.95
+   ],
+   "kicad_rotation": -90.0,
+   "hole_d": 11.4,
+   "body_w": 18.2,
+   "body_h": 15.67,
+   "body_depth": 20.7,
+   "nose_d": 10.0,
+   "nose_len": 3.1,
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 7.53,
+   "hole": {
+    "shape": "round",
+    "d": 11.4
+   },
+   "seating_plane": "inner face of the front panel, enclosure y = 3.0"
+  },
+  {
+   "reference": "SW301",
+   "name": "PAD toggle (2MS1T1B1M2QES)",
+   "panel": "front",
+   "x": 13.5,
+   "y": 11.0,
+   "z": 31.5,
+   "height_above_board": 8.0,
+   "board": "front",
+   "kicad_xy": [
+    50.2,
+    128.0
+   ],
+   "kicad_rotation": 180.0,
+   "hole_d": 5.2,
+   "body_w": 5.08,
+   "body_h": 8.14,
+   "bushing": "10-48 UNS, 5.0 mm long from the shoulder",
+   "lever_tip": 22.6,
+   "lever_up": "-10 dB pad on (pins 2-3 closed)",
+   "lever_down": "0 dB",
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 20.4,
+   "seating_plane": "panel face (F side) of the front board, enclosure y = 11.0; the part stands 8.0 mm (body) towards the panel",
+   "hole": {
+    "shape": "round",
+    "d": 5.2
+   }
+  },
+  {
+   "reference": "SW302",
+   "name": "PHONES gain toggle (2MD3T1B1M2QES, on-off-on)",
+   "panel": "front",
+   "x": 106.5,
+   "y": 11.0,
+   "z": 31.5,
+   "height_above_board": 8.0,
+   "board": "front",
+   "kicad_xy": [
+    143.2,
+    128.0
+   ],
+   "kicad_rotation": 0.0,
+   "hole_d": 5.2,
+   "body_w": 9.14,
+   "body_h": 8.14,
+   "bushing": "10-48 UNS, 5.0 mm long from the shoulder",
+   "lever_tip": 22.6,
+   "lever_up": "High (pins 2-1 / 5-4 closed)",
+   "lever_centre": "Low",
+   "lever_down": "Low",
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 20.4,
+   "seating_plane": "panel face (F side) of the front board, enclosure y = 11.0; the part stands 8.0 mm (body) towards the panel",
+   "hole": {
+    "shape": "round",
+    "d": 5.2
+   }
+  },
+  {
+   "reference": "RV301",
+   "name": "Gain pot (Alps RK09L1140A2U, single)",
+   "panel": "front",
+   "x": 35.0,
+   "y": 11.0,
+   "z": 24.0,
+   "height_above_board": 6.5,
+   "board": "front",
+   "kicad_xy": [
+    74.2,
+    128.0
+   ],
+   "kicad_rotation": -90.0,
+   "hole_d": 7.5,
+   "shaft_d": 6.0,
+   "shaft_len_from_board": 20.0,
+   "body_w": 9.8,
+   "body_h": 11.4,
+   "bushing": "M9 x 0.75, 5 mm above the body (Alps drawing; body height of the dual types not verified, see docs/11_risks.md P-R2)",
+   "clockwise": "more gain",
+   "pins": "above the shaft",
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 12.9,
+   "seating_plane": "panel face (F side) of the front board, enclosure y = 11.0; the part stands 6.5 mm (body) towards the panel",
+   "hole": {
+    "shape": "round",
+    "d": 7.5
+   }
+  },
+  {
+   "reference": "RV302",
+   "name": "Mix pot (Alps RK09L1240A12, dual)",
+   "panel": "front",
+   "x": 56.5,
+   "y": 11.0,
+   "z": 24.0,
+   "height_above_board": 9.05,
+   "board": "front",
+   "kicad_xy": [
+    95.7,
+    125.5
+   ],
+   "kicad_rotation": -90.0,
+   "hole_d": 7.5,
+   "shaft_d": 6.0,
+   "shaft_len_from_board": 20.0,
+   "body_w": 9.8,
+   "body_h": 11.4,
+   "bushing": "M9 x 0.75, 5 mm above the body (Alps drawing; body height of the dual types not verified, see docs/11_risks.md P-R2)",
+   "clockwise": "towards USB playback",
+   "pins": "above the shaft",
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 12.9,
+   "seating_plane": "panel face (F side) of the front board, enclosure y = 11.0; the part stands 9.1 mm (body) towards the panel",
+   "hole": {
+    "shape": "round",
+    "d": 7.5
+   }
+  },
+  {
+   "reference": "RV303",
+   "name": "Volume pot (Alps RK09L12D0A1T, dual)",
+   "panel": "front",
+   "x": 80.5,
+   "y": 11.0,
+   "z": 24.0,
+   "height_above_board": 9.05,
+   "board": "front",
+   "kicad_xy": [
+    119.7,
+    125.5
+   ],
+   "kicad_rotation": -90.0,
+   "hole_d": 7.5,
+   "shaft_d": 6.0,
+   "shaft_len_from_board": 20.0,
+   "body_w": 9.8,
+   "body_h": 11.4,
+   "bushing": "M9 x 0.75, 5 mm above the body (Alps drawing; body height of the dual types not verified, see docs/11_risks.md P-R2)",
+   "clockwise": "louder",
+   "pins": "above the shaft",
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 12.9,
+   "seating_plane": "panel face (F side) of the front board, enclosure y = 11.0; the part stands 9.1 mm (body) towards the panel",
+   "hole": {
+    "shape": "round",
+    "d": 7.5
+   }
+  },
+  {
+   "reference": "D203",
+   "name": "Meter LED 1 (green), 0603",
+   "panel": "front",
+   "x": 45.5,
+   "y": 11.0,
+   "z": 14.0,
+   "height_above_board": 0.6,
+   "board": "front",
+   "kicad_xy": [
+    82.2,
+    145.5
+   ],
+   "kicad_rotation": 0.0,
+   "light_pipe": true,
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 2.9,
+   "seating_plane": "LED on the panel face of the front board, enclosure y = 11.0; light pipe from there to the panel",
+   "hole": {
+    "shape": "round",
+    "d": null,
+    "note": "diameter = press-fit diameter of the chosen light pipe (enclosure phase); LED emitting area 1.6 x 0.8 mm, 8.0 mm behind the inner panel face"
+   }
+  },
+  {
+   "reference": "D204",
+   "name": "Meter LED 2 (green), 0603",
+   "panel": "front",
+   "x": 45.5,
+   "y": 11.0,
+   "z": 18.5,
+   "height_above_board": 0.6,
+   "board": "front",
+   "kicad_xy": [
+    82.2,
+    141.0
+   ],
+   "kicad_rotation": 0.0,
+   "light_pipe": true,
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 7.4,
+   "seating_plane": "LED on the panel face of the front board, enclosure y = 11.0; light pipe from there to the panel",
+   "hole": {
+    "shape": "round",
+    "d": null,
+    "note": "diameter = press-fit diameter of the chosen light pipe (enclosure phase); LED emitting area 1.6 x 0.8 mm, 8.0 mm behind the inner panel face"
+   }
+  },
+  {
+   "reference": "D205",
+   "name": "Meter LED 3 (green), 0603",
+   "panel": "front",
+   "x": 45.5,
+   "y": 11.0,
+   "z": 23.0,
+   "height_above_board": 0.6,
+   "board": "front",
+   "kicad_xy": [
+    82.2,
+    136.5
+   ],
+   "kicad_rotation": 0.0,
+   "light_pipe": true,
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 11.9,
+   "seating_plane": "LED on the panel face of the front board, enclosure y = 11.0; light pipe from there to the panel",
+   "hole": {
+    "shape": "round",
+    "d": null,
+    "note": "diameter = press-fit diameter of the chosen light pipe (enclosure phase); LED emitting area 1.6 x 0.8 mm, 8.0 mm behind the inner panel face"
+   }
+  },
+  {
+   "reference": "D206",
+   "name": "Meter LED 4 (amber), 0603",
+   "panel": "front",
+   "x": 45.5,
+   "y": 11.0,
+   "z": 27.5,
+   "height_above_board": 0.6,
+   "board": "front",
+   "kicad_xy": [
+    82.2,
+    132.0
+   ],
+   "kicad_rotation": 0.0,
+   "light_pipe": true,
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 16.4,
+   "seating_plane": "LED on the panel face of the front board, enclosure y = 11.0; light pipe from there to the panel",
+   "hole": {
+    "shape": "round",
+    "d": null,
+    "note": "diameter = press-fit diameter of the chosen light pipe (enclosure phase); LED emitting area 1.6 x 0.8 mm, 8.0 mm behind the inner panel face"
+   }
+  },
+  {
+   "reference": "D207",
+   "name": "Meter LED 5 (red (clip)), 0603",
+   "panel": "front",
+   "x": 45.5,
+   "y": 11.0,
+   "z": 32.0,
+   "height_above_board": 0.6,
+   "board": "front",
+   "kicad_xy": [
+    82.2,
+    127.5
+   ],
+   "kicad_rotation": 0.0,
+   "light_pipe": true,
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 20.9,
+   "seating_plane": "LED on the panel face of the front board, enclosure y = 11.0; light pipe from there to the panel",
+   "hole": {
+    "shape": "round",
+    "d": null,
+    "note": "diameter = press-fit diameter of the chosen light pipe (enclosure phase); LED emitting area 1.6 x 0.8 mm, 8.0 mm behind the inner panel face"
+   }
+  },
+  {
+   "reference": "D208",
+   "name": "Instrument-connected LED (white), 0603",
+   "panel": "front",
+   "x": 25.0,
+   "y": 11.0,
+   "z": 18.6,
+   "height_above_board": 0.6,
+   "board": "front",
+   "kicad_xy": [
+    61.7,
+    140.9
+   ],
+   "kicad_rotation": 0.0,
+   "light_pipe": true,
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 7.5,
+   "seating_plane": "LED on the panel face of the front board, enclosure y = 11.0; light pipe from there to the panel",
+   "hole": {
+    "shape": "round",
+    "d": null,
+    "note": "diameter = press-fit diameter of the chosen light pipe (enclosure phase); LED emitting area 1.6 x 0.8 mm, 8.0 mm behind the inner panel face"
+   },
+   "neighbour_on_panel_face": {
+    "reference": "R224",
+    "what": "0603 resistor, 0.45 mm high (not higher than the LED)",
+    "x": 24.6,
+    "z": 21.3,
+    "side": "panel face",
+    "note": "centre 2.7 mm above the LED centre: the light pipe of D208 must end above the board, not sit on it"
+   }
+  },
+  {
+   "reference": "J501",
+   "name": "Line L jack (Amphenol ACJS-MHOM)",
+   "panel": "rear",
+   "x": 12.55,
+   "y": 97.0,
+   "z": 17.6,
+   "height_above_board": 6.5,
+   "board": "main",
+   "kicad_xy": [
+    49.25,
+    24.7
+   ],
+   "kicad_rotation": -90.0,
+   "hole_d": 10.0,
+   "bushing": "3/8-32 UNEF, 8.2 mm long",
+   "body_w": 15.75,
+   "body_h": 12.7,
+   "body_depth": 22.0,
+   "body_offset": "body spans X-9.32 ... X+6.43 (axis is off-centre)",
+   "insulated_from_panel": false,
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 6.5,
+   "hole": {
+    "shape": "round",
+    "d": 10.0
+   },
+   "seating_plane": "inner face of the rear panel, enclosure y = 97.0"
+  },
+  {
+   "reference": "J502",
+   "name": "Line R jack (Amphenol ACJS-MHOM)",
+   "panel": "rear",
+   "x": 28.8,
+   "y": 97.0,
+   "z": 17.6,
+   "height_above_board": 6.5,
+   "board": "main",
+   "kicad_xy": [
+    65.5,
+    24.7
+   ],
+   "kicad_rotation": -90.0,
+   "hole_d": 10.0,
+   "bushing": "3/8-32 UNEF, 8.2 mm long",
+   "body_w": 15.75,
+   "body_h": 12.7,
+   "body_depth": 22.0,
+   "body_offset": "body spans X-9.32 ... X+6.43 (axis is off-centre)",
+   "insulated_from_panel": false,
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 6.5,
+   "hole": {
+    "shape": "round",
+    "d": 10.0
+   },
+   "seating_plane": "inner face of the rear panel, enclosure y = 97.0"
+  },
+  {
+   "reference": "J503",
+   "name": "Sub jack (Amphenol ACJS-MHOM)",
+   "panel": "rear",
+   "x": 45.05,
+   "y": 97.0,
+   "z": 17.6,
+   "height_above_board": 6.5,
+   "board": "main",
+   "kicad_xy": [
+    81.75,
+    24.7
+   ],
+   "kicad_rotation": -90.0,
+   "hole_d": 10.0,
+   "bushing": "3/8-32 UNEF, 8.2 mm long",
+   "body_w": 15.75,
+   "body_h": 12.7,
+   "body_depth": 22.0,
+   "body_offset": "body spans X-9.32 ... X+6.43 (axis is off-centre)",
+   "insulated_from_panel": false,
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 6.5,
+   "hole": {
+    "shape": "round",
+    "d": 10.0
+   },
+   "seating_plane": "inner face of the rear panel, enclosure y = 97.0"
+  },
+  {
+   "reference": "J504",
+   "name": "Thru jack (Amphenol ACJS-MHOM)",
+   "panel": "rear",
+   "x": 61.3,
+   "y": 97.0,
+   "z": 17.6,
+   "height_above_board": 6.5,
+   "board": "main",
+   "kicad_xy": [
+    98.0,
+    24.7
+   ],
+   "kicad_rotation": -90.0,
+   "hole_d": 10.0,
+   "bushing": "3/8-32 UNEF, 8.2 mm long",
+   "body_w": 15.75,
+   "body_h": 12.7,
+   "body_depth": 22.0,
+   "body_offset": "body spans X-9.32 ... X+6.43 (axis is off-centre)",
+   "insulated_from_panel": true,
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 6.5,
+   "hole": {
+    "shape": "round",
+    "d": 10.0
+   },
+   "seating_plane": "inner face of the rear panel, enclosure y = 97.0"
+  },
+  {
+   "reference": "J505",
+   "name": "DI out XLR (Neutrik NC3MAAH)",
+   "panel": "rear",
+   "x": 82.15,
+   "y": 97.0,
+   "z": 20.1,
+   "height_above_board": 9.0,
+   "board": "main",
+   "kicad_xy": [
+    122.66,
+    45.2
+   ],
+   "kicad_rotation": 180.0,
+   "hole_d": 22.0,
+   "flange": 25.3,
+   "note": "flange front taken as 20.5 mm in front of the pin row (KiCad footprint): verify on the part; moved 1.2 mm towards Thru against the concept (83.35 -> 82.15) to clear the lift switch",
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 9.0,
+   "hole": {
+    "shape": "round",
+    "d": 22.0
+   },
+   "seating_plane": "inner face of the rear panel, enclosure y = 97.0"
+  },
+  {
+   "reference": "SW501",
+   "name": "Ground-lift slide switch (SK12D07VG4)",
+   "panel": "rear",
+   "x": 100.5,
+   "y": 97.0,
+   "z": 13.3,
+   "height_above_board": 2.2,
+   "board": "main",
+   "kicad_xy": [
+    137.2,
+    26.95
+   ],
+   "kicad_rotation": 0.0,
+   "slot_w": 5.5,
+   "slot_h": 2.5,
+   "lever_travel": 2.0,
+   "lever_len": 2.6,
+   "body_w": 8.7,
+   "body_h": 4.4,
+   "note": "lever moves along X; body front on the inner panel face",
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 2.2,
+   "hole": {
+    "shape": "slot (rectangle with rounded ends)",
+    "w": 5.5,
+    "h": 2.5
+   },
+   "seating_plane": "body front on the inner face of the rear panel, enclosure y = 97.0"
+  },
+  {
+   "reference": "J701",
+   "name": "USB-C receptacle (HRO TYPE-C-31-M-12)",
+   "panel": "rear",
+   "x": 111.0,
+   "y": 98.0,
+   "z": 12.72,
+   "height_above_board": 1.62,
+   "board": "main",
+   "kicad_xy": [
+    147.7,
+    27.4
+   ],
+   "kicad_rotation": 180.0,
+   "shell_w": 8.94,
+   "shell_h": 3.26,
+   "note": "y = plane of the shell mouth, 1.0 mm inside the 3 mm rear panel; the panel needs a pocket or slot for the plug overmould (about 12.5 x 6.6 mm)",
+   "footprint_origin_deviation_from_plan": 0.0,
+   "axis_height_above_main_board_top": 1.62,
+   "hole": {
+    "shape": "rounded rectangle",
+    "w": 9.4,
+    "h": 3.7,
+    "corner_r": 1.6,
+    "note": "shell 8.94 x 3.26 mm + 0.2 mm all round; plug overmould needs a 12.5 x 6.6 mm pocket from outside"
+   },
+   "seating_plane": "shell mouth 1.0 mm inside the rear panel (enclosure y = 98.0); soldered to the main board, not fixed to the panel"
+  }
+ ],
+ "coordinate_system": {
+  "frame": "enclosure frame, right-handed, mm: X = width from the outer left edge seen from the front (0 ... 120), Y = depth from the outer front face (0 ... 100), Z = height from the underside of the tray (0 ... 40)",
+  "part_fields": "for every part x / z locate the axis (centre of the panel opening) on its panel, y is the plane the part seats on (seating_plane); height_above_board is measured from the component face of the board the part is soldered to",
+  "main_board_in_kicad": "top view (F.Cu up): X = kicad_x - 36.7, Y = 121.7 - kicad_y; top face at Z = 11.1",
+  "front_board_in_kicad": "seen from the panel side (F.Cu towards the front panel): X = kicad_x - 36.7, Z = 159.5 - kicad_y; F.Cu face at Y = 11.0"
+ },
+ "placement_for_enclosure": {
+  "important": "The board is manufactured as ONE flat panel (main board + front board, three break-off bridges). In the product the front board is cut off and stands UPRIGHT behind the front panel, parallel to it, F.Cu (pots, toggles, LEDs, J301) facing the panel. hardware/bass-interface.step shows the flat panel as manufactured and must NOT be placed in the enclosure as it is; use the two section files.",
+  "board_thickness": {
+   "nominal": 1.6,
+   "in_step_files": 1.52,
+   "note": "the STEP board body is the stack-up without solder mask (z = 0 ... 1.52); align the component (F) faces as given below"
+  },
+  "main_section": {
+   "step": "hardware/step/main.step",
+   "step_frame": "x = enclosure X, y = enclosure Y, z = 0 at the bottom (B.Cu) face, F.Cu face at z = 1.52",
+   "transform_to_enclosure": "translate only: (X, Y, Z) = (x, y, z + 9.58)  -> F.Cu face at Z = 11.1",
+   "translation": [
+    0.0,
+    0.0,
+    9.58
+   ],
+   "rotation": "none"
+  },
+  "front_section": {
+   "step": "hardware/step/front.step",
+   "step_frame": "x = enclosure X, y = enclosure Z (height), z = board normal: 0 at the rear (B.Cu) face, F.Cu face at z = 1.52, parts for the panel point to +z",
+   "transform_to_enclosure": "rotate +90 deg about the X axis, then translate: (X, Y, Z) = (x, 12.52 - z, y)  -> F.Cu face at Y = 11.0 (8.0 mm behind the inner face of the front panel), pointing to -Y (towards the front panel)",
+   "rotation": {
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle_deg": 90
+   },
+   "translation_after_rotation": [
+    0.0,
+    12.52,
+    0.0
+   ],
+   "matrix_rows": [
+    [
+     1,
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     0,
+     -1,
+     12.52
+    ],
+    [
+     0,
+     1,
+     0,
+     0.0
+    ]
+   ],
+   "check": "after the transform the lower edge of the front board is at Z = 12.1 (1.0 mm above the main board top face at Z = 11.1), its upper edge at Z = 36.1, and it spans X = 8.5 ... 111.5"
+  },
+  "panel_step": {
+   "step": "hardware/bass-interface.step",
+   "step_frame": "flat panel as manufactured; x = enclosure X, y = enclosure Y for the main section (same frame as main.step); the front section lies flat in front of it at y = Z - 37.8",
+   "use": "manufacturing view and PCB renders only"
+  },
+  "link": "the sections are connected only by the 24-pin FFC between J301 (front board, panel face, mouth downwards) and J302 (main board, top, mouth towards the front); see ffc"
+ }
+}

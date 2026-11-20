@@ -1,0 +1,96 @@
+* bass-(inter)face prototype v1 - DC offset stack-up of the DC-coupled monitor chain (arch. sim item 2, decision D-046)
+* SPEC [5]: no output coupling capacitors (full low end) -> the offsets must be budgeted.  [14]: no pops when pots/switches move.
+* Worst case = every op-amp at its maximum offset with the same sign: OPA1678 2 mV, OPA1692 0.8 mV, OPA1622 0.5 mV and
+* 2 uA bias current; "typ" = 0.5 / 0.25 / 0.1 mV and 1.2 uA, again all with the same sign (pessimistic for a typical unit).
+* Coupling capacitors (100 uF bass -> Mix pot, 100 uF DAC -> Mix pot, 10 uF -> line drivers) are open circuits here.
+* Limits in limits.json (targets of docs/02_architecture.md section 2):
+*   hp_high_worst_mv, hp_low_worst_mv, hp_high_worst_neg_mv, hp_low_worst_neg_mv <= 20 mV ; hp_high_typ_mv <= 5 mV   headphone jack
+*   ("neg" = bias current of the OPA1622 with the opposite sign)
+*   line_worst_mv <= 10 mV ; sub_worst_mv <= 10 mV                             line and sub jacks
+*   volpot_worst_mv <= 5 mV ; mixpot_worst_mv <= 5 mV ; gainpot_worst_mv <= 5 mV   DC across any pot track (no scratching)
+.include models.inc
+.param v1=2m v2=0.8m v3=0.5m ib3=2u low=0
+Vp vp 0 10
+Vn vn 0 -10
+R102 hiz 0 3meg
+X1 hiz buf buf vp vn OPAMP vos={v1}
+R103 buf 0 1meg
+X2 buf inv bass vp vn OPAMP vos={v1}
+R104 bass inv 47k
+Rtop bass w 5k
+Rbot w gb 5k
+Rw w inv 1m
+R105 inv gc 430
+R106 gb gc 100
+C104 gc 0 940u
+* mix pot: both ends capacitor-coupled, wiper at mid position, 1 Mohm references
+C301 bass mixb 100u
+R304 mixb 0 1meg
+Rma mixb mw 5k
+Rmb mw mdl 5k
+C302 mdl dac 100u
+Vdac dac 0 5m
+R305 mw 0 1meg
+X3 mw mon mon vp vn OPAMP vos={v1}
+Rvol mon vw 1k
+Rvol2 vw 0 9k
+R306 vw 0 1meg
+X4 vw vol vol vp vn OPAMP vos={v1}
+* phones switch and headphone amp
+R318 vol hpin {4.7k*low+1m}
+R319 hpin 0 680
+R401 hpin inp 220
+R402 inp 0 47k
+X5 inp hn ho vp vn OPAMP gbw=32e6 sr=10e6 hr=1 ro=4 ilim=145m vos={v3} ib={ib3}
+R403 ho hn 1.2k
+R404 hn 0 390
+R405 ho hp 2.2
+Rhp hp 0 32
+* line driver and sub
+C501 vol lla 10u
+R501 lla llb 4.7k
+R502 llb 0 1meg
+X6 llb lln ldrv vp vn OPAMP vos={v1}
+R503 ldrv lln 4.7k
+R504 lln 0 4.7k
+R505 ldrv line 100
+Rline line 0 10k
+R510 ldrv subsum 5k
+X7 subsum sdrv sdrv vp vn OPAMP gbw=5.1e6 vos={v2} ib=0.5u
+R511 sdrv sub 100
+Rsub sub 0 10k
+.control
+op
+let hp_high_worst_mv = abs(v(hp))*1000
+let line_worst_mv = abs(v(line))*1000
+let sub_worst_mv = abs(v(sub))*1000
+let volpot_worst_mv = abs(v(mon))*1000
+let mixpot_worst_mv = abs(v(mixb)-v(mdl))*1000
+let gainpot_worst_mv = abs(v(bass)-v(gb))*1000
+let bass_worst_mv = abs(v(bass))*1000
+print hp_high_worst_mv line_worst_mv sub_worst_mv volpot_worst_mv mixpot_worst_mv gainpot_worst_mv bass_worst_mv
+alterparam low=1
+reset
+op
+let hp_low_worst_mv = abs(v(hp))*1000
+print hp_low_worst_mv
+alterparam ib3=-2u
+reset
+op
+let hp_low_worst_neg_mv = abs(v(hp))*1000
+print hp_low_worst_neg_mv
+alterparam low=0
+reset
+op
+let hp_high_worst_neg_mv = abs(v(hp))*1000
+print hp_high_worst_neg_mv
+alterparam v1=0.5m
+alterparam v2=0.25m
+alterparam v3=0.1m
+alterparam ib3=1.2u
+reset
+op
+let hp_high_typ_mv = abs(v(hp))*1000
+print hp_high_typ_mv
+.endc
+.end

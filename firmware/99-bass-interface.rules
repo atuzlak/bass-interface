@@ -1,0 +1,13 @@
+# bass-(inter)face · prototype v1 — Linux udev rule (optional)
+#
+# Lets a normal user send the DFU detach request and use the RP2040 boot
+# loader without sudo. Audio works without this file.
+#
+#   sudo cp 99-bass-interface.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+#
+# bass-(inter)face firmware (pid.codes test IDs, see README.md)
+SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="0001", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="0002", TAG+="uaccess"
+# RP2040 ROM boot loader ("RPI-RP2")
+SUBSYSTEM=="usb", ATTR{idVendor}=="2e8a", ATTR{idProduct}=="0003", TAG+="uaccess"

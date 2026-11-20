@@ -1,0 +1,5 @@
+# Downloaded SDKs and compiler (fetched by build.sh, about 1.5 GB)
+.deps/
+# CMake build trees and host test binaries
+build/
+build-*/

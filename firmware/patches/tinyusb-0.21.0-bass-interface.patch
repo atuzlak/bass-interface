@@ -1,0 +1,59 @@
+diff --git a/src/class/audio/audio_device.c b/src/class/audio/audio_device.c
+index 995bf8a..ee03c76 100644
+--- a/src/class/audio/audio_device.c
++++ b/src/class/audio/audio_device.c
+@@ -308,6 +308,14 @@ TU_ATTR_WEAK void tud_audio_feedback_params_cb(uint8_t func_id, uint8_t alt_itf,
+   feedback_param->method = AUDIO_FEEDBACK_METHOD_DISABLED;
+ }
+ 
++// bass-(inter)face patch: optional application hook, see audiod_fb_send()
++TU_ATTR_WEAK uint8_t tud_audio_feedback_format_cb(uint8_t func_id, uint32_t feedback_16_16, uint8_t buf[4]) {
++  (void) func_id;
++  (void) feedback_16_16;
++  (void) buf;
++  return 0;
++}
++
+ TU_ATTR_WEAK TU_ATTR_FAST_FUNC void tud_audio_feedback_interval_isr(uint8_t func_id, uint32_t frame_number, uint8_t interval_shift) {
+   (void) func_id;
+   (void) frame_number;
+@@ -468,7 +476,10 @@ static bool audiod_rx_xfer_isr(uint8_t rhport, audiod_function_t* audio, uint16_
+ 
+   #if !CFG_TUD_EDPT_DEDICATED_HWFIFO
+   // Data currently is in linear buffer, copy into EP OUT FIFO
+-  TU_VERIFY(0 < tu_fifo_write_n(&audio->ep_out_ff, audio->lin_buf_out, n_bytes_received));
++  // bass-(inter)face patch: a zero-length packet must not prevent the endpoint from being re-armed below
++  if (n_bytes_received > 0) {
++    TU_VERIFY(0 < tu_fifo_write_n(&audio->ep_out_ff, audio->lin_buf_out, n_bytes_received));
++  }
+ 
+   // Schedule for next receive
+   TU_VERIFY(usbd_edpt_xfer(rhport, audio->ep_out, audio->lin_buf_out, audio->ep_out_sz, true));
+@@ -604,6 +615,12 @@ static inline bool audiod_fb_send(uint8_t func_id, bool is_isr) {
+     *(fb++) = (audio->feedback.value >> 18) & 0xFF;
+     *fb = 0;
+   } else {
++    // bass-(inter)face patch: let the application choose the packet format (e.g. 10.14 in
++    // 3 bytes for a full-speed UAC2 device on macOS). 0 = keep the default 16.16 in 4 bytes.
++    uint8_t const app_len = tud_audio_feedback_format_cb(func_id, audio->feedback.value, (uint8_t *) audio->fb_buf);
++    if (app_len != 0) {
++      return usbd_edpt_xfer(audio->rhport, audio->ep_fb, (uint8_t *) audio->fb_buf, app_len, is_isr);
++    }
+     *audio->fb_buf = audio->feedback.value;
+   }
+ 
+diff --git a/src/class/audio/audio_device.h b/src/class/audio/audio_device.h
+index 1e0c469..a6165a2 100644
+--- a/src/class/audio/audio_device.h
++++ b/src/class/audio/audio_device.h
+@@ -343,6 +343,10 @@ typedef struct {
+ // Invoked when needed to set feedback parameters
+ void tud_audio_feedback_params_cb(uint8_t func_id, uint8_t alt_itf, audio_feedback_params_t* feedback_param);
+ 
++// bass-(inter)face patch: called for every UAC2 feedback packet. Write the packet into buf (at most
++// 4 bytes) and return its length, or return 0 to send the default (16.16, 4 bytes).
++uint8_t tud_audio_feedback_format_cb(uint8_t func_id, uint32_t feedback_16_16, uint8_t buf[4]);
++
+ // Callback in ISR context, invoked periodically according to feedback endpoint bInterval.
+ // Could be used to compute and update feedback value, should be placed in RAM if possible
+ // frame_number  : current SOF count
