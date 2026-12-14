@@ -1,0 +1,19 @@
+# bass-(inter)face prototype v1, unit A, 2026-12-14: single multimeter readings (Metex M-3650, fixed ranges). Accuracy from the operating manual: DC +-(0.3 % of reading + 1 digit), AC +-(0.8 % of reading + 3 digits), 40-400 Hz, 23 +-5 C, within one year of calibration. Date of the last calibration not known.
+id,quantity,condition,unit,reading,range,digit,percent,digits,design_low,design_high
+line_l_ac,Line output left,"200 Hz, 0 dBFS, volume and mix at maximum, no load",V RMS,2.08,20 V AC,0.01,0.8,3,,
+line_r_ac,Line output right,"200 Hz, 0 dBFS, volume and mix at maximum, no load",V RMS,2.08,20 V AC,0.01,0.8,3,,
+hp_l_ac,Headphone output left,"200 Hz, -20 dBFS, volume and mix at maximum, gain high, no load",V RMS,0.262,2 V AC,0.001,0.8,3,,
+hp_r_ac,Headphone output right,"200 Hz, -20 dBFS, volume and mix at maximum, gain high, no load",V RMS,0.262,2 V AC,0.001,0.8,3,,
+line_l_dc_a,DC at line output left,"lowest reading while the volume control was turned from end to end, digital silence",mV,-0.4,200 mV DC,0.1,0.3,1,-10,10
+line_l_dc_b,DC at line output left,"highest reading while the volume control was turned from end to end, digital silence",mV,0.2,200 mV DC,0.1,0.3,1,-10,10
+line_r_dc_a,DC at line output right,"lowest reading while the volume control was turned from end to end, digital silence",mV,0.2,200 mV DC,0.1,0.3,1,-10,10
+line_r_dc_b,DC at line output right,"highest reading while the volume control was turned from end to end, digital silence",mV,0.8,200 mV DC,0.1,0.3,1,-10,10
+hp_l_dc_min,DC at headphone output left,"volume minimum, digital silence, no load",mV,-0.1,200 mV DC,0.1,0.3,1,-25,25
+hp_r_dc_min,DC at headphone output right,"volume minimum, digital silence, no load",mV,0.5,200 mV DC,0.1,0.3,1,-25,25
+hp_l_dc_max,DC at headphone output left,"volume maximum, digital silence, no load",mV,0.6,200 mV DC,0.1,0.3,1,-25,25
+hp_r_dc_max,DC at headphone output right,"volume maximum, digital silence, no load",mV,1.3,200 mV DC,0.1,0.3,1,-25,25
+v5a,Converter supply,"idle, volume minimum",V,5.05,20 V DC,0.01,0.3,1,4.90,5.10
+v8p,Positive amplifier supply,"idle, volume minimum",V,8.35,20 V DC,0.01,0.3,1,8.1,8.4
+v8n,Negative amplifier supply,"idle, volume minimum",V,-8.08,20 V DC,0.01,0.3,1,-8.0,-7.7
+v3d,Digital supply,"idle, volume minimum",V,3.29,20 V DC,0.01,0.3,1,3.23,3.37
+v3a,Converter supply 3.3 V,"idle, volume minimum",V,3.31,20 V DC,0.01,0.3,1,3.23,3.37

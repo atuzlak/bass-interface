@@ -1,0 +1,10 @@
+(footprint "MountingHole_M3_Pad6mm_Drill3.4mm"
+	(version 20260206)
+	(generator "make_panels.py")
+	(layer "F.Cu")
+	(descr "M3 panel screw: plated 3.4 mm hole, bare 6 mm ring on both faces (panel ground to the screw and through it to the profile)")
+	(attr exclude_from_pos_files exclude_from_bom)
+	(property "Reference" "REF**" (at 0 -4 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+	(property "Value" "M3" (at 0 4 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+	(pad "1" thru_hole circle (at 0 0) (size 6 6) (drill 3.4) (layers "*.Cu" "*.Mask"))
+)

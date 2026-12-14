@@ -1,0 +1,14 @@
+# bass-(inter)face · prototype v1 (cost-first revision) - per-part placement rules (2026-11-23)
+# Rotation: degrees added to the KiCad angle (replaces the pattern rule of cpl_rotations_db.csv for this part); offsets in mm (none needed)
+# "drawing" = checked against the JLCPCB / EasyEDA library drawing cached in ee_footprints/ (rotation_check.py);
+# "analogy" = no drawing available in this run; set like the verified parts of the same package family: check in JLCPCB's placement preview
+LCSC,Rotation,Offset X,Offset Y
+C113659,270,0,0
+C15127,180,0,0
+C165948,0,0,0
+C20526,180,0,0
+C3113,180,0,0
+C2500,180,0,0
+C20917,180,0,0
+C8542,180,0,0
+C5446,180,0,0

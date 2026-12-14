@@ -1,0 +1,42 @@
+number,time_utc,type,text
+1,2026-11-20 12:17,start of a stage,Read CLAUDE.md and SPEC.md. This is the cost-first revision; run the full workflow from START.md.
+2,2026-11-20 12:24,command,/login
+3,2026-11-20 16:05,continue,continue with the run as described in START.md
+4,2026-11-20 18:44,continue,continue with the run as described in START.md. The schematic attempt 2 review may already be written in reviews/schematic.md; check it first.
+5,2026-11-20 22:32,continue,continue with the run as described in START.md
+6,2026-11-20 23:43,continue,continue with the run as described in START.md
+7,2026-11-21 05:50,continue,continue with the run as described in START.md
+8,2026-11-21 22:33,continue,continue with the run as described in START.md
+9,2026-11-22 22:25,continue,continue with the run as described in START.md
+10,2026-11-23 09:05,continue,continue with the run as described in START.md
+11,2026-11-23 10:19,command,/model opus
+12,2026-11-23 10:19,continue,continue with the run as described in START.md
+13,2026-11-23 15:04,continue,continue with the run as described in START.md
+14,2026-11-24 10:25,start of a stage,"Read CLAUDE.md and SPEC.md. The design run is finished (all eight phases done). Now run the round-1 preparation phases from CLAUDE.md (""Round-1 preparation""): pcb_fix and measurement_kit in parallel, then sim_validation, each with checks, reviewer and commit, until `.venv/bin/python scripts/phase.py status` shows everything done."
+15,2026-11-24 10:26,command,/model
+16,2026-11-24 10:26,start of a stage,"Read CLAUDE.md and SPEC.md. The design run is finished (all eight phases done). Now run the round-1 preparation phases from CLAUDE.md (""Round-1 preparation""): pcb_fix and measurement_kit in parallel, then sim_validation, each with checks, reviewer and commit, until `.venv/bin/python scripts/phase.py status` shows everything done."
+17,2026-11-26 17:29,start of a stage,"Round-1 order prep. Follow CLAUDE.md, use the subagents and the reviewer, no new phases. Scope: PCB only. No box, no front panel, no rear panel in round 1.
+
+A. Silkscreen (only change allowed on the board; do not move any part, track, zone or via; nothing on pads; >= 1 mm from holes and board edge; text height >= 1.2 mm, line width >= 0.18 mm unless stated; KiCad stroke font, bottom text mirrored correctly):
+   B.Silkscreen, in a clear area:
+     ""bass-(inter)face · prototype v1""
+     ""designed by Aleksandar Tuzlak""
+     ""power plane made with kicad-splitplane""
+     ""made using Claude""
+     ""If you can read this, the solder mask is working""
+     ""2026-11""
+   B.Silkscreen, next to that block: a Swiss cross, about 4 x 4 mm: filled square as silkscreen polygons with the cross left open so the board shows through, standard proportions (arms 1/6 longer than wide), and next to it ""Designed in Zürich"" (""Zurich"" if ü does not render).
+   F.Silkscreen, hidden easter egg: ""hi :)"" centred inside the courtyard of U101 (OPA1679, SOIC-14) between the two pad rows, text height 1.0 mm, line width 0.15 mm, >= 0.3 mm from every pad. If it does not fit, use U301 and report which one.
+   Then: DRC + ERC with kicad-cli (0 errors), regenerate gerbers.zip, bom.csv, cpl.csv with the existing scripts, run .venv/bin/python scripts/check.py pcb, check.py jlcpcb, check.py pcb_fix. Render the B.Silkscreen gerber and a zoom of the U101 area to PNG and look at them: text readable, not on pads.
+
+B. Order files: remove the front panel PCB and everything box-related from orders/round1/README.md, orders/round1/lcsc_round1.csv and the round-1 steps of jlcpcb/order_settings.md (keep enclosure/ files for later). Round 1 = main PCB, PCBA qty 2, through-hole parts for 1 unit (+ the pots as listed). Recalculate the round-1 cost.
+
+C. Renders: PCB only, no box, no panels, no knobs. With pcb2blender from the updated board, into renders/pcb_v1/: top, bottom (shows the new silkscreen), angled 3/4 front, isometric, low-angle close-up of the RP2040 area. Two lighting sets each: (1) ""studio dark"": dark grey background, soft key + rim light, exposure 1–1.5 stops lower than the current renders, no blown highlights on HASL pads or silkscreen; (2) ""neutral"": light grey background, soft even light, also less bright than now. 2400 px PNG. Look at every image before finishing; redo anything overexposed.
+
+D. Pre-order check: bom.csv vs cpl.csv (358 refs, 76 lines, all LCSC numbers), refresh stock for all 76 LCSC numbers + loose_parts.csv (flag < 2x need or a Basic/Extended change).
+
+E. Reviewer subagent: independent review of A–D, verdict GO / NO-GO with reasons in docs/14_preorder_check.md.
+
+F. git commit everything.
+Do not change the circuit or the layout beyond the silkscreen. If something fails, stop and report it."
+18,2026-11-26 19:52,question about progress,how are the renders coming along?

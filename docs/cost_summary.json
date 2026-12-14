@@ -1,0 +1,26 @@
+{
+ "units": 5,
+ "total_chf": 312.48,
+ "per_unit_chf": 62.5,
+ "items": {
+  "main_pcb_5pcs_4layer (E)": 12.6,
+  "economic_pcba_fees_10_extended (FEE)": 40.68,
+  "smd_parts_assembled (DB)": 52.89,
+  "loose_through_hole_and_panel_parts_lcsc (E)": 75.61,
+  "front_panel_pcb_5pcs (E)": 6.3,
+  "rear_panel_pcb_5pcs (E)": 6.3,
+  "panel_and_xlr_screws_nuts_lcsc (L/E)": 0.84,
+  "shipping_jlcpcb_lcsc_parcel (E)": 21.0,
+  "swiss_vat_jlcpcb_lcsc_parcel": 17.51,
+  "clearance_fee_jlcpcb_lcsc_parcel (E)": 22.49,
+  "vat_on_clearance_fee": 1.82,
+  "box_jlcmc_br9210_5pcs (R)": 12.5,
+  "shipping_jlcmc_parcel (E)": 12.6,
+  "knobs_gain_mix_sifam_299-4907_10pcs (E)": 7.2,
+  "knob_volume_rs_467-6027_5pcs (E)": 4.0,
+  "rs_delivery (E)": 9.0,
+  "vat_on_rs_order": 1.64,
+  "rubber_feet_pack (E)": 4.5,
+  "polyimide_tape_roll (E)": 3.0
+ }
+}

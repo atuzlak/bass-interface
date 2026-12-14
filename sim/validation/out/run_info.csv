@@ -1,0 +1,14 @@
+key,value
+mode,full
+monte_carlo_units,100
+seed,20261124
+runtime_s,2018.3
+cpu_s_per_group,"{""pop"": 2384.9, ""hp"": 5636.9, ""supply"": 2103.4, ""thd31"": 3459.3, ""thd1k"": 2480.3, ""noise"": 24.8, ""ac"": 39.8, ""dc"": 4.4}"
+processes,8
+ngspice,45.2
+setup,"{""rgen"": 100.0, ""cable_pf"": 300.0, ""out_cable_pf"": 300.0, ""rin_ref"": 10000.0, ""cin_ref_pf"": 100.0, ""div_top"": 9100.0, ""div_bot"": 1000.0}"
+groups,"[""pop"", ""hp"", ""supply"", ""thd31"", ""thd1k"", ""noise"", ""ac"", ""dc""]"
+failures,[]
+convergence_retries,"[""pop run 32: pop32: '.option method=gear' after: pop32: ngspice failed (rc 1): doAnalyses: TRAN:  Timestep too small; time = 2.79044, timestep = 1.25e-16: trouble with ao3400a-instance mq501; Error: measure  v"", ""pop run 89: pop89: '.option method=gear' after: pop89: ngspice failed (rc 1): doAnalyses: TRAN:  Timestep too small; time = 2.78182, timestep = 1.25e-16: trouble with ao3400a-instance mq501; Error: measure  v""]"
+metrics,80
+date,2026-11-24 14:31

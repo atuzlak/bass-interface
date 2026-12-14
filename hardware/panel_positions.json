@@ -1,0 +1,272 @@
+{
+ "product": "bass-(inter)face",
+ "version": "prototype v1",
+ "date": "2026-11-21",
+ "board_file": "hardware/bass-interface.kicad_pcb",
+ "units": "mm",
+ "coordinate_system": {
+  "board": "x from the LEFT board edge seen from the front, y from the REAR board edge (0) to the FRONT board edge (100); KiCad coordinates = board + (100.0, 40.0)",
+  "front_panel": "panel_x from the left edge of the 106 mm panel seen from the FRONT = board x + 3.0",
+  "rear_panel": "panel_x from the left edge of the 106 mm panel seen from the REAR = 103.0 - board x",
+  "height": "panel_z = height_above_board + 9.0 mm (top of the board above the lower panel edge: ASSUMED, A41)",
+  "panel_faces": "inner face of the front panel at board y = 100.0, inner face of the rear panel at board y = 0.0 (board flush with the profile ends)"
+ },
+ "board": {
+  "width_x": 100.0,
+  "depth_y": 100.0,
+  "thickness": 1.6,
+  "corner_radius": 0.5,
+  "slot_strips": "x < 2.0 and x > 98.0: no parts, no pads, no outer-layer copper; inner planes end 1.0 mm from these edges",
+  "highest_part": "XLR socket J503, 25.3 mm above the board; electrolytic capacitors 11.5 mm; pots 11.4 mm; jacks 15.6 mm (NMJ6HCD2)"
+ },
+ "assumptions_from_the_unverified_box (A41, risk E1)": {
+  "board_width_100.0": "slot-to-slot width of the profile",
+  "slot_strip_2.0": "depth of the board slots",
+  "pcb_top_z_9.0": "height of the slot",
+  "board_depth_100.0": "profile length; panels sit on the profile ends",
+  "what_moves_if_they_change": "pcb_top_z: every panel_z by the same amount, nothing on the board.  Slot depth below 2.0 mm: the two front jacks may move outwards (config.py JACK_IN_X / JACK_HP_X) and the knob gaps grow; above 2.0 mm or a narrower slot: the board gets narrower and the front row is re-spaced."
+ },
+ "front_panel_knob_spacing": {
+  "plug_body_diameter": 16.0,
+  "free_gaps_with_knobs_11_11_17": {
+   "bass plug - Gain": 5.1,
+   "Gain - Mix": 5.15,
+   "Mix - Volume": 6.95,
+   "Volume - phones plug": 5.1
+  },
+  "free_gaps_with_knobs_12_12_18": {
+   "bass plug - Gain": 4.6,
+   "Gain - Mix": 4.15,
+   "Mix - Volume": 5.95,
+   "Volume - phones plug": 4.6
+  }
+ },
+ "panel_only_parts (not on this board; positions are the enclosure phase's, these are the columns the board suggests)": {
+  "SW901 pad toggle and D906 connected LED": "above J101: panel_x = 14.35",
+  "SW902 headphone gain toggle": "above J401: panel_x = 91.65",
+  "D901 ... D905 meter": "between the Gain and Mix knobs: panel_x about 41.02"
+ },
+ "parts": [
+  {
+   "reference": "J101",
+   "part": "bass input jack, Neutrik NMJ6HCD2",
+   "panel": "front",
+   "x": 11.35,
+   "y": 100.0,
+   "height_above_board": 7.5,
+   "panel_x": 14.35,
+   "panel_z": 16.5,
+   "hole_diameter": 11.4,
+   "plug_body_diameter": 16.0,
+   "seating": "body shoulder on the inner panel face (board edge); chrome ferrule dia 11.2 through the panel, nut outside",
+   "source": "Neutrik NMJ6HCD2 drawing / KiCad footprint: axis 7.5 mm above the board"
+  },
+  {
+   "reference": "RV101",
+   "part": "Gain pot, Alps RK09L12B0A31",
+   "panel": "front",
+   "x": 29.95,
+   "y": 100.0,
+   "height_above_board": 6.5,
+   "panel_x": 32.95,
+   "panel_z": 15.5,
+   "hole_diameter": 9.3,
+   "shaft": "dia 6 flatted, end 15.0 mm before the mounting surface",
+   "bushing": "M9 x 0.75, 5.0 mm long",
+   "seating": "mounting surface on the inner panel face",
+   "knob_diameter_max": 11.0
+  },
+  {
+   "reference": "RV301",
+   "part": "Mix pot, Alps RK09L1220A1B",
+   "panel": "front",
+   "x": 46.1,
+   "y": 100.0,
+   "height_above_board": 6.5,
+   "panel_x": 49.1,
+   "panel_z": 15.5,
+   "hole_diameter": 9.3,
+   "shaft": "dia 6 flatted, 15.0 mm",
+   "bushing": "M9 x 0.75, 5.0 mm long",
+   "seating": "mounting surface on the inner panel face",
+   "knob_diameter_max": 11.0
+  },
+  {
+   "reference": "RV302",
+   "part": "Volume pot, Alps RK09L12B0A31",
+   "panel": "front",
+   "x": 67.05,
+   "y": 100.0,
+   "height_above_board": 6.5,
+   "panel_x": 70.05,
+   "panel_z": 15.5,
+   "hole_diameter": 9.3,
+   "shaft": "dia 6 flatted, 15.0 mm",
+   "bushing": "M9 x 0.75, 5.0 mm long",
+   "seating": "mounting surface on the inner panel face",
+   "knob_diameter_max": 17.0
+  },
+  {
+   "reference": "J401",
+   "part": "headphone jack, Neutrik NMJ6HCD2",
+   "panel": "front",
+   "x": 88.65,
+   "y": 100.0,
+   "height_above_board": 7.5,
+   "panel_x": 91.65,
+   "panel_z": 16.5,
+   "hole_diameter": 11.4,
+   "plug_body_diameter": 16.0,
+   "seating": "body shoulder on the inner panel face (board edge)"
+  },
+  {
+   "reference": "J901",
+   "part": "panel connector, 2 x 7 pin header 1.27 mm, right angle (mates with socket J902 on the inside of the front panel PCB)",
+   "panel": "front",
+   "x": 56.575,
+   "y": 95.0,
+   "height_above_board": 1.9,
+   "panel_x": 59.575,
+   "panel_z": 10.9,
+   "mates_with": "J902",
+   "pin_tips_y": 99.0,
+   "distance_pin_tips_to_inner_panel_face": 1.0,
+   "body_front_face_y": 95.0,
+   "body_length_along_x": 8.89,
+   "pin1_board_xy": [
+    60.385,
+    92.23
+   ],
+   "pin2_board_xy": [
+    60.385,
+    93.5
+   ],
+   "pin13_board_xy": [
+    52.765,
+    92.23
+   ],
+   "pin14_board_xy": [
+    52.765,
+    93.5
+   ],
+   "pin_rows": {
+    "odd pins 1,3,...,13 (solder row farther from the panel, y = 92.23)": "UPPER pin row at the mating face, about 2.5 mm above the board (KiCad model; check the part)",
+    "even pins 2,4,...,14 (solder row nearer to the panel, y = 93.50)": "LOWER pin row at the mating face, about 1.25 mm above the board"
+   },
+   "pin_x_on_front_panel": {
+    "1": 63.385,
+    "2": 63.385,
+    "3": 62.115,
+    "4": 62.115,
+    "5": 60.845,
+    "6": 60.845,
+    "7": 59.575,
+    "8": 59.575,
+    "9": 58.305,
+    "10": 58.305,
+    "11": 57.035,
+    "12": 57.035,
+    "13": 55.765,
+    "14": 55.765
+   },
+   "pin1_position": "seen from the FRONT (through the panel): pin 1 / 2 column at the RIGHT end (panel x = 63.385), pin 13 / 14 column at the LEFT end (panel x = 55.765); J902 on the inside of the panel must have the same pin at the same panel x and the odd row on top",
+   "nets": {
+    "1": "PAD_SW",
+    "2": "GND",
+    "3": "GND",
+    "4": "HPG_SW_L",
+    "5": "HPG_SW_R",
+    "6": "GND",
+    "7": "GND",
+    "8": "+5V",
+    "9": "CONN_LED_K",
+    "10": "LED1_K",
+    "11": "LED2_K",
+    "12": "LED3_K",
+    "13": "LED4_K",
+    "14": "LED5_K"
+   },
+   "clearance_to_pot_bodies": 0.68
+  },
+  {
+   "reference": "J503",
+   "part": "DI output, XLR male, HOOYA DIN-327",
+   "panel": "rear",
+   "x": 15.0,
+   "y": 0.0,
+   "height_above_board": 12.5,
+   "panel_x": 88.0,
+   "panel_z": 21.5,
+   "hole_diameter": 22.0,
+   "fixing_holes": "2 x dia 3.2 at +-9.9 mm from the axis on one diagonal; seen from the REAR of the unit with the board at the bottom: UPPER LEFT and LOWER RIGHT (read from the front view of the HOOYA drawing; confirm on the part).  Flange 25.3 x 25.3 mm, 2.7 mm thick",
+   "fixing_holes_board_x_height": [
+    [
+     24.9,
+     22.4
+    ],
+    [
+     5.1,
+     2.6
+    ]
+   ],
+   "seating": "flange front face on the inner panel face (board edge)",
+   "source": "HOOYA drawing DIN-327, 2016-12-12"
+  },
+  {
+   "reference": "SW501",
+   "part": "ground-lift slide switch, SHOU HAN SK12D07VG4 (side actuator)",
+   "panel": "rear",
+   "x": 34.0,
+   "y": 0.0,
+   "height_above_board": 1.9,
+   "panel_x": 69.0,
+   "panel_z": 10.9,
+   "slot_width": 5.0,
+   "slot_height": 2.8,
+   "lever": "2.0 mm wide, 2.0 mm high, travel 2.0 mm (centre at board x = 34.0 - 1.0 or + 1.0), protrudes 2.6 mm from the body = 1.0 mm beyond a 1.6 mm panel",
+   "seating": "body front face on the inner panel face (board edge)",
+   "source": "3D model of the part (LCSC C393937); not a dimensioned drawing"
+  },
+  {
+   "reference": "J501",
+   "part": "LINE L, HOOYA PJ-611C",
+   "panel": "rear",
+   "x": 49.0,
+   "y": 0.0,
+   "height_above_board": 6.3,
+   "panel_x": 54.0,
+   "panel_z": 15.3,
+   "hole_diameter": 11.4,
+   "thread": "M11, nose 8.7 mm long",
+   "seating": "front shoulder of the body on the inner panel face (board edge); nut outside",
+   "source": "HOOYA drawing PJ-611C, 2017-12-22"
+  },
+  {
+   "reference": "J502",
+   "part": "LINE R, HOOYA PJ-611C",
+   "panel": "rear",
+   "x": 66.0,
+   "y": 0.0,
+   "height_above_board": 6.3,
+   "panel_x": 37.0,
+   "panel_z": 15.3,
+   "hole_diameter": 11.4,
+   "thread": "M11, nose 8.7 mm long",
+   "seating": "front shoulder of the body on the inner panel face (board edge); nut outside"
+  },
+  {
+   "reference": "J701",
+   "part": "USB-C receptacle, HRO TYPE-C-31-M-12",
+   "panel": "rear",
+   "x": 87.0,
+   "y": -1.3,
+   "height_above_board": 1.63,
+   "panel_x": 16.0,
+   "panel_z": 10.63,
+   "slot_width": 9.4,
+   "slot_height": 3.6,
+   "mouth": "shell 8.94 x 3.26 mm; the mouth is 1.3 mm outside the board edge = 0.3 mm behind the outer face of a 1.6 mm panel",
+   "source": "KiCad footprint / HRO drawing"
+  }
+ ]
+}

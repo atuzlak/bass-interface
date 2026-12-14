@@ -1,0 +1,10 @@
+.venv/
+/tools/
+/out/
+state/
+*.kicad_prl
+*-backups/
+fp-info-cache
+__pycache__/
+*.pyc
+paper/build/

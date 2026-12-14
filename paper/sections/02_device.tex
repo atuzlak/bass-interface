@@ -1,0 +1,35 @@
+\section{The device}\label{sec:device}
+\bif{} (\cref{fig:render}) connects a passive or active electric bass to a computer and lets the player hear the instrument and the computer's playback together without latency. \Cref{fig:block} shows its functions, \cref{tab:device} the main data.
+
+Four properties of the circuit follow from the instrument. \emph{Low notes:} the lowest string of a five-string bass sounds at \SI{31}{Hz}; the recording path loses at most \SI{0.2}{dB} at \SI{10}{Hz} and the line and headphone outputs less (simulated), and the headphone amplifier is dimensioned for a sustained tone of \SI{31}{Hz}. \emph{High peaks:} slapped strings and active electronics give short, high peaks; the design assumes up to \SI{4}{V}, the input buffer follows \SI{6.3}{V} (simulated), and a switchable pad lowers the level behind it. \emph{Pickup:} the input impedance of at least \SI{1}{M\ohm} up to \SI{1}{kHz} hardly loads a passive pickup. \emph{One instrument:} the bass is mono and is placed in the middle of the stereo mix; there is no microphone input. Other instruments with a pickup, such as an electric guitar, can be connected as well.
+
+\begin{figure}[tb]\centering
+\includegraphics[width=0.485\linewidth]{img/render_top_dark.jpg}\hfill\includegraphics[width=0.485\linewidth]{img/render_bottom_dark.jpg}
+\caption{\bif{} prototype~v1, rendered from the design data. Left: top side with all parts; the instrument input, the three controls and the headphone jack are at the lower edge, the outputs and USB-C at the upper edge. Right: bottom side. The line ``designed by'' on the board names the author of the specification and of the project.}\label{fig:render}
+\end{figure}
+
+\begin{figure}[tb]\centering\small
+\begin{tikzpicture}[b/.style={draw,rounded corners=1.5pt,minimum height=8mm,align=center,fill=blue!4,inner sep=3pt},
+ d/.style={b,fill=orange!12}, io/.style={align=center}, >={Stealth[length=2mm]}]
+\node[io](in) at (0,0){instrument\\input};\node[b](buf) at (2.6,0){high-impedance\\input buffer};\node[b](g) at (5.3,0){variable\\gain};
+\node[d](adc) at (9.2,0){A/D\\converters};\node[d](mcu) at (12.2,0){microcontroller\\USB audio};\node[io](usb) at (14.8,0){USB-C};
+\node[b](mix) at (5.3,-1.9){analog\\monitor mix};\node[d](dac) at (12.2,-1.9){D/A\\converter};
+\node[io](di) at (2.6,-1.9){balanced\\DI output};\node[b](vol) at (5.3,-3.6){volume};\node[io](out) at (9.2,-3.6){line outputs, headphones};
+\draw[->](in)--(buf);\draw[->](buf)--(g);\draw[->](g)--(adc);\draw[->](adc)--(mcu);\draw[<->](mcu)--(usb);\draw[->](buf)--(di);
+\draw[->](g)--(mix);\draw[->](mcu)--(dac);\draw[->](dac.west)--node[below,font=\scriptsize]{playback}(mix.east);
+\draw[->]([yshift=2.5mm]mix.east)-|node[near start,above,font=\scriptsize]{recorded monitor mix}(adc.south);\draw[->](mix)--(vol);\draw[->](vol)--(out);
+\end{tikzpicture}
+\caption{Functional block diagram. Blue: analog, orange: digital and converters. The monitor path from the instrument to the outputs is entirely analog.}\label{fig:block}
+\end{figure}
+
+\begin{table}[tb]\centering\small
+\caption{Main data of the device as specified and designed.}\label{tab:device}
+\begin{tabularx}{\linewidth}{@{}p{42mm}X@{}}\toprule
+Instrument input & high impedance ($\geq$\,\SI{1}{M\ohm} up to \SI{1}{kHz}), switchable pad, continuously variable gain of 0 to about \SI{40}{dB}\\
+Outputs & two line outputs, headphones (\SIrange{32}{300}{\ohm}), balanced output for a mixing desk (DI output) with ground lift\\
+Monitoring & analog mix of instrument and computer playback, independent of computer and firmware\\
+USB & USB Audio Class~2, no driver needed (tested with Linux), \SI{24}{bit}, \SI{48}{kHz}; two playback channels, four recording channels (instrument after and before the gain control, stereo monitor mix)\\
+Supply & USB bus power only; all analog supplies generated on the board\\
+Board & \SI{100}{mm}\,$\times$\,\SI{100}{mm}, four layers, 377~parts on one side, of which 358 are placed by machine, 19 soldered by hand\\
+Firmware & 2316~lines of source code on a dual-core microcontroller\\\bottomrule
+\end{tabularx}\end{table}

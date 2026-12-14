@@ -1,0 +1,89 @@
+group,quantity,unit,kind,nominal,band_min,band_max,percentile_2_5,percentile_97_5,median_mc,std_mc,limit_low,limit_high,mc_units_within_limit
+Input,Input impedance at 100 Hz,Mohm,band,2.277175,2.262091,2.291725,2.265952,2.289627,2.2772135000000002,0.006214224419097638,2.0,,100
+Input,Input impedance at 1 kHz,Mohm,band,1.21461,1.140921,1.293861,1.145159,1.287263,1.223118,0.04416225261426393,1.0,,100
+Input,Largest input voltage the input buffer follows,V peak,single run,6.270163,,,,,,,6.15,,
+Gain,Gain at the minimum end stop,dB,band,0.01274861,0.01262783,0.01286981,0.012631864999999999,0.012868049999999999,0.012763495,7.290912641158869e-05,-0.1,0.2,100
+Gain,Gain at the maximum end stop,dB,band,40.17889,38.85059,41.28919,38.93488,41.214690000000004,40.190565,0.687433228278187,39.5,41.0,65
+Gain,Gain at half rotation,dB,band,26.70977,25.00668,28.165,25.11242,28.09288,26.725605,0.8974383884456634,20.0,30.0,100
+Gain,Input pad attenuation,dB,band,-9.716125,-9.821189,-9.604195,-9.802107,-9.6388255,-9.710135999999999,0.047811599188789924,-10.5,-9.0,100
+"Frequency response, recording path","Lower -3 dB corner, minimum gain",Hz,band,1.744852,1.647036,1.859243,1.669171,1.839048,1.7582244999999999,0.04808803281238642,,,
+"Frequency response, recording path","Lower -3 dB corner, maximum gain",Hz,band,2.225188,2.076983,2.387397,2.0956865000000002,2.361929,2.2378125,0.07418604989987379,,,
+"Frequency response, recording path","Upper -3 dB corner, maximum gain (analog part)",kHz,band,62.86799,52.70201,77.28000999999999,53.917465,74.3862,63.405415000000005,5.772497961130966,,,
+"Frequency response, recording path","Response at 10 Hz re 1 kHz, minimum gain",dB,band,-0.1052879,-0.1201516,-0.09372377,-0.1175239,-0.09596247,-0.1066796,0.006161178879731886,-1.0,,100
+"Frequency response, recording path","Response at 10 Hz re 1 kHz, maximum gain",dB,band,-0.1629575,-0.189227,-0.1419745,-0.1842626,-0.14404735,-0.16458765,0.011250789034150699,-1.0,,100
+"Frequency response, recording path","Response at 20 Hz re 1 kHz, minimum gain",dB,band,-0.02641624,-0.03016775,-0.02350351,-0.029505675000000002,-0.024065040000000003,-0.026765285,0.0015549115088037855,,,
+"Frequency response, recording path","Response at 20 Hz re 1 kHz, maximum gain",dB,band,-0.04013079,-0.04675333,-0.0350209,-0.045648245,-0.03544545,-0.040580279999999996,0.0028259518662837905,,,
+"Frequency response, recording path","Response at 20 kHz re 1 kHz, minimum gain",dB,band,-0.0001550863,-0.0001693587,-0.0001427929,-0.0001683309,-0.0001432826,-0.0001536985,7.794649194278708e-06,,,
+"Frequency response, recording path","Response at 20 kHz re 1 kHz, maximum gain",dB,band,-0.4159731,-0.5806955,-0.2796223,-0.5565457,-0.3011292,-0.40923285,0.07107238753111282,,,
+"Frequency response, recording path","Largest deviation 20 Hz to 20 kHz re 1 kHz, minimum gain",dB,band,-0.02641624,-0.03016775,-0.02350351,-0.029505675000000002,-0.024065040000000003,-0.026765285,0.0015549115088037855,,,
+"Frequency response, recording path","Largest deviation 20 Hz to 20 kHz re 1 kHz, maximum gain",dB,band,-0.4159731,-0.5806955,-0.2796223,-0.5565457,-0.3011292,-0.40923285,0.07107238753111282,,,
+"Frequency response, recording path","Response at 10 Hz re 1 kHz, recording channel taken before the gain stage",dB,band,-0.1031244,-0.1178245,-0.09325904,-0.1153804,-0.094264005,-0.10615825000000001,0.0063019102365423525,-1.0,,100
+"Frequency response, outputs","Line output at 10 Hz re 1 kHz, minimum gain",dB,band,-0.01217433,-0.01500351,-0.009997178,-0.014814895,-0.01020683,-0.012608475000000001,0.001402865424505516,-1.0,,100
+"Frequency response, outputs","Line output at 10 Hz re 1 kHz, maximum gain",dB,band,-0.07002446,-0.1006302,-0.05265995,-0.090626825,-0.0555878,-0.07201115,0.009815232685292262,-1.0,,100
+"Frequency response, outputs","Line output at 20 kHz re 1 kHz, minimum gain",dB,band,-0.02004211,-0.02063047,-0.01955745,-0.020532145,-0.01958236,-0.02002509,0.00024478525604275934,-0.5,,100
+"Frequency response, outputs","Line output at 20 kHz re 1 kHz, maximum gain",dB,band,-0.4357347,-0.6003469,-0.2995529,-0.5760037,-0.3206177,-0.42905234999999997,0.07105566247096592,-0.5,,83
+"Frequency response, outputs","Headphone output at 10 Hz re 1 kHz (300 ohm, high gain)",dB,band,-0.01230337,-0.01513726,-0.01011129,-0.014942480000000001,-0.010337545,-0.012728985,0.0014028636700483103,-1.0,,100
+"Frequency response, outputs","Headphone output at 20 kHz re 1 kHz (300 ohm, high gain)",dB,band,-0.03240307,-0.03931742,-0.02665773,-0.03849229,-0.02672601,-0.03214071,0.0035042446958177265,-0.2,,100
+"Frequency response, outputs","Headphone output at 10 Hz re 1 kHz (32 ohm, low gain)",dB,band,0.008956562,0.0003232648,0.02263714,0.002248287,0.02007435,0.0089496875,0.0053955679225631105,-1.0,,100
+"Frequency response, outputs",Balanced DI output at 30 Hz re 1 kHz into 1.2 kohm,dB,band,-0.09140226,-0.1370058,-0.06412216,-0.13471895,-0.06527326,-0.09296401,0.019465908554432393,-0.5,,100
+Noise (20 Hz to 20 kHz),"Equivalent input noise, input shorted, maximum gain",dBu,band,-116.7393,-116.7393,-115.2728,-116.52244999999999,-115.36885,-115.93459999999999,0.28568301862431866,,-115.0,100
+Noise (20 Hz to 20 kHz),"The same, A-weighted",dBu(A),band,-118.8133,-118.8133,-117.4934,-118.62135,-117.57335,-118.08815,0.2602499791362218,,,
+Noise (20 Hz to 20 kHz),"Equivalent input noise with a 10 kohm source, maximum gain",dBu,band,-111.2725,-111.2725,-110.7768,-111.2097,-110.82595,-111.03545,0.09369610879882083,,-109.6,100
+Noise (20 Hz to 20 kHz),"Input-referred noise of the recording path, input shorted, maximum gain (frequency-resolved referral)",dBu,band,-116.6038,-116.6038,-115.1706,-116.39525,-115.26235,-115.811,0.2836746359953088,,,
+Noise (20 Hz to 20 kHz),"Input-referred noise density at 100 Hz, maximum gain",nV/sqrt(Hz),band,16.84034,16.84034,28.32476,18.705085,27.586655,23.376165,2.2407897013882128,,,
+Noise (20 Hz to 20 kHz),"Input-referred noise density at 1 kHz, maximum gain",nV/sqrt(Hz),band,8.96082,8.96082,11.80536,9.3691695,11.61027,10.50475,0.564178312985809,,,
+Noise (20 Hz to 20 kHz),"Input-referred noise density at 10 kHz, maximum gain",nV/sqrt(Hz),band,7.751929,7.751929,8.556003,7.855902,8.5028145,8.176659,0.1605183682731693,,,
+Noise (20 Hz to 20 kHz),"Line output noise, input shorted, minimum gain",dBu,band,-115.0263,-115.0263,-113.4642,-114.5248,-113.55445,-114.0574,0.2510636089145783,,-100.0,100
+Noise (20 Hz to 20 kHz),Dynamic range of the analog path (maximum clean output over noise),dB,band,129.6621,127.9419,129.6621,128.12565,129.20105,128.67555,0.2813647730152784,110.0,,100
+Noise (20 Hz to 20 kHz),"Headphone output noise (32 ohm, low gain)",uV,band,2.437398,2.433259,2.460698,2.43668,2.4560915000000003,2.4450515,0.005404769854947517,,5.0,100
+Headroom and maximum level,"Headroom above converter full scale, 1 kHz (THD 0.1 %)",dB,band,5.59238,5.408443,5.797234,5.428765,5.775976,5.5619605,0.09714975658650551,4.9,,100
+Headroom and maximum level,"Headroom above converter full scale, 31 Hz (THD 0.1 %)",dB,band,5.591132,5.38765,5.795902,5.4274685,5.7552395,5.5509465,0.09706001533353399,4.9,,100
+Headroom and maximum level,"Maximum clean line output level (THD 0.1 %), 1 kHz",dBu,band,14.63576,14.4497,14.83813,14.470685,14.818985,14.605699999999999,0.09695243346084612,14.6,,51
+Headroom and maximum level,"Maximum clean line output level (THD 0.1 %), 31 Hz",dBu,band,14.63474,14.4293,14.83702,14.469255,14.798794999999998,14.59605,0.09686686886754432,14.6,,43
+Headroom and maximum level,"Line output level at THD 1 %, 1 kHz",dBu,band,14.86497,14.68573,15.06021,14.705995,15.04118,14.836760000000002,0.09310974288955803,,,
+Headroom and maximum level,Clean peak voltage at the gain stage output (THD 0.1 %),V peak,band,6.313597,6.181303,6.464271,6.1957815,6.44847,6.291528,0.07055975358292244,5.85,,100
+Headroom and maximum level,"THD+N at +4 dBu line output, 1 kHz (model floor, lower bound)",%,lower bound,0.001225674,0.001179634,0.001267194,0.001191725,0.0012633765,0.001232947,1.950626242564633e-05,,0.01,100
+Output levels,Line output level into 10 kohm re internal level,dB,band,-0.5716362,-0.5771535,-0.5661258,-0.57648755,-0.56626175,-0.57160305,0.003286163880004539,-0.8,0.0,100
+Output levels,"Headphone gain, high setting (300 ohm)",dB,band,1.804861,1.773363,1.831105,1.7846185,1.8283459999999998,1.8066485,0.012308941883661382,1.5,2.3,100
+Output levels,"Headphone gain, low setting (300 ohm)",dB,band,-10.37267,-10.48521,-10.25334,-10.47222,-10.262795,-10.360575,0.056004147853601714,-10.8,-9.8,100
+Output levels,"Headphone level at digital full scale, 300 ohm, high",V RMS,band,2.58639,2.577036,2.594214,2.5803905,2.5933905,2.586923,0.0036620492659386354,2.5,2.7,100
+Output levels,"Headphone level at digital full scale, 32 ohm, low",V RMS,band,0.5598281,0.552055,0.5675621,0.55372855,0.5669360999999999,0.56079305,0.0036529842737318685,0.5,0.6,100
+Output levels,"Headphone power per channel at THD 1 %, 32 ohm",mW,band,40.81987,36.12589,41.73183,36.66611,41.392984999999996,38.852105,1.2802773264764342,30.0,,100
+Output levels,"Headphone power per channel at THD 1 %, 150 ohm",mW,band,56.7276,49.77213,57.97333,50.723485,57.600455,53.93388,1.8532812758071928,,,
+Output levels,"Headphone power per channel at THD 1 %, 300 ohm",mW,band,44.27417,38.85275,45.23551,39.623055,44.95825000000001,42.214295,1.4170403400970681,30.0,,100
+Output levels,Balanced DI output level re input buffer (unloaded),dB,band,-20.84377,-20.96792,-20.72036,-20.942974999999997,-20.73725,-20.8418,0.06040037043593326,-22.0,-19.5,100
+Output levels,Balanced DI output source impedance per leg,ohm,single run,183.0592,,,,,,,120,220,
+Output levels,DC offset at the headphone output (magnitude),mV,band,0.0256302,0.0256302,4.235346,0.047786435,3.0649414999999998,0.70895,0.820086887118488,,25.0,100
+Output levels,DC offset at the line output (magnitude),mV,band,0.0209772,0.0209772,3.105134,0.036163515,2.3362435,0.5480695,0.608866922721747,,10.0,100
+Supply rails and start-up,Positive analog rail at idle,V,band,8.249736,8.093176,8.405504,8.117244,8.393572500000001,8.223367499999998,0.07659695233677664,8.1,8.4,97
+Supply rails and start-up,Negative analog rail at idle,V,band,-7.82206,-8.009342,-7.672418,-7.9730355,-7.6788935,-7.7919625,0.07900704973237604,-8.0,-7.7,92
+Supply rails and start-up,Peak input current during start-up (5.0 V),mA,band,384.5981,349.1163,444.5239,368.51135,439.6748,401.73045,18.581854402606638,,500.0,100
+Supply rails and start-up,Rails within 2 % of their final value after plug-in,s,band,0.6576227,0.5913278,0.7285504,0.60585645,0.72507365,0.684887,0.036044289804048835,,1.0,100
+Supply rails and start-up,Idle input current at 5.0 V,mA,band,254.8981,238.6941,316.3263,245.8831,306.24305000000004,269.42485,16.258867505883355,,382.0,100
+Supply rails and start-up,Idle input current at 4.5 V,mA,band,275.4778,258.0343,341.6703,265.4114,330.5177,290.9785,17.593716752968827,,382.0,100
+Supply rails and start-up,Idle input power at 5.0 V,W,band,1.27449,1.19347,1.581631,1.229415,1.5312155,1.3471245,0.08129436492157324,,,
+Supply rails and start-up,"Input current, headphones 32 ohm at digital full scale (4.5 V)",mA,band,352.5444,332.9129,423.6509,342.5547,408.9388,368.42525,18.202790121227284,,500.0,100
+Supply rails and start-up,"Input current, headphones 150 ohm driven into clipping (4.5 V)",mA,band,379.2219,355.8033,452.1026,367.3258,432.7183,393.70405,18.328941717458317,,,
+Supply rails and start-up,Charge drawn above 100 mA at plug-in,uC,single run,31.84667,,,,,,,,50,
+Supply rails and start-up,Largest current while the input switch ramps up,mA,single run,59.19234,,,,,,,,100,
+Supply rails and start-up,Ripple rejection of the positive rail filter at 1 kHz,dB,single run,56.00879,,,,,,,50,,
+Supply rails and start-up,Ripple rejection of the positive rail filter at 100 Hz,dB,single run,36.25365,,,,,,,30,,
+Supply rails and start-up,Ripple rejection of the positive rail filter at the switching frequency,dB,single run,138.9216,,,,,,,40,,
+Supply rails and start-up,Switching ripple on the unfiltered negative rail (peak to peak),mV,single run,0.0325245,,,,,,,,10,
+Supply rails and start-up,"Supply supervisor threshold at the connector, falling",V,band,3.95419,3.908614,4.03362,3.9177039999999996,4.019339499999999,3.9645615000000003,0.029790598803703668,3.93,4.02,85
+Supply rails and start-up,"Supply supervisor threshold at the connector, rising",V,band,4.192431,4.141172,4.268801,4.1516725,4.255998,4.200331,0.030519277870527727,4.18,4.27,75
+Muting and switching transients,Un-mute delay after power-up,s,band,1.02393,0.9094108,1.129784,0.9216283000000001,1.1128445,1.028405,0.05872757407922174,0.7,1.5,100
+Muting and switching transients,Headphone output transient at plug-in (upper bound),mV,upper bound,10.55795,10.45406,10.68409,10.47603,10.670825,10.560089999999999,0.05718957287668962,,30.0,100
+Muting and switching transients,Line output transient at plug-in (upper bound),mV,upper bound,13.18491,12.02607,14.37213,12.085025,14.27026,13.246355,0.6702601554228588,,30.0,100
+Muting and switching transients,Headphone output transient at power loss (upper bound),mV,upper bound,10.0253,9.97138,10.08196,9.986042,10.07811,10.04327,0.02524325605243683,,30.0,100
+Muting and switching transients,Line output transient at power loss (upper bound),mV,upper bound,0.07391507,0.07299594,0.09720178,0.07336217,0.092642565,0.07784694,0.005100620891586303,,0.3,100
+Muting and switching transients,Line mute closes after headphone insertion,ms,band,2.447,2.346,2.747,2.346,2.6475,2.4524999999999997,0.11339818599015848,,5.0,100
+Muting and switching transients,Line mute opens after headphone removal,ms,band,92.299,82.682,101.005,84.90100000000001,100.2565,92.8775,4.490216423390846,20.0,200.0,100
+Muting and switching transients,Mute closes after the supply falls below its threshold,ms,band,0.298,0.26,0.354,0.2625,0.3515,0.347,0.02719942067119233,,1.0,100
+Muting and switching transients,Attenuation of the closed line mute,dB,single run,-82.1611,,,,,,,,-70,
+Muting and switching transients,Line channel crosstalk through the open mute at 1 kHz,dB,single run,-144.752,,,,,,,,-90,
+Muting and switching transients,"THD added by the open mute at 20 kHz, 6 V peak (model)",%,single run,0.02414392,,,,,,,,0.05,
+Peak-level meter,Held peak of a single 0.25 ms half-sine pulse re its true peak,dB,single run,0.08897318,,,,,,,-1,0.5,
+Peak-level meter,Delay from the pulse peak to 90 % of the held value,ms,single run,-0.03484,,,,,,,,0.1,
+Peak-level meter,Static error for a 100 Hz tone at -12 dB re full scale,dB,single run,0.3072166,,,,,,,-0.5,0.5,
+Peak-level meter,Release time constant,s,single run,0.3015702,,,,,,,0.2,0.5,

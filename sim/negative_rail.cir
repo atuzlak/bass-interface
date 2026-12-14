@@ -1,0 +1,42 @@
+* bass-(inter)face prototype v1 - negative raw rail: diode-capacitor inverter on the boost switch node                   2026-11-20
+* SPEC [19], [21]: one switching converter for both rails.  Open item O14: the low end of the negative rail.
+* Switch node modelled as a 1.2 MHz rectangular source: low = 0.1 V (switch on), high = boost output + rectifier drop (0.35 V).
+* Duty cycle for 5.0 V input (switch on 47 % of the period).  Capacitors at 50 % of nominal (DC bias, tolerance):
+* flying capacitor 2.35 uF, 5 uF at the pump output, ferrite (0.2 ohm, 1 uH), 10 uF behind it.
+* Loads on the negative raw rail: 30 mA typical idle (multiplier 21 mA + headphone amplifier 9 mA);
+* 100 mA = worst case inside the 500 mA envelope (multiplier 45 mA + headphone stage 55 mA average).
+* Limits in limits.json:
+*   vrawn_typ_v <= -8.5             architecture: about -8.6 V under load (nominal boost 9.047 V, 30 mA)
+*   vrawn_low_v <= -8.25            O14: boost at its minimum 8.83 V, 100 mA: the value the low corner of rails.cir uses
+*   ripple_typ_mv <= 10             [21] 1.2 MHz ripple on the raw rail in front of the multiplier and the headphone supply resistor
+*   isw_extra_pk_ma <= 600          peak current the inverter adds to the converter's switch at 100 mA load (switch limit 2 A min)
+.include models.inc
+.param iload=30m vb=9.047 vf=0.35
+Vsw sw 0 pulse(0.1 {vb+vf} 0 15n 15n 420n 833.3n)
+Rsw sw swr 0.15
+C713 swr px 2.35u
+D703 px 0 DSCH
+D704 vpn px DSCH
+C714 0 vpn 5u
+Rfb vpn fbm 0.2
+Lfb fbm vrn 1u
+C715 0 vrn 10u
+Il 0 vrn dc {iload}
+.ic v(vrn)=-8.6 v(vpn)=-8.6 v(px)=-8.6
+.control
+tran 10n 4m 0 10n uic
+meas tran vrawn_typ_v avg v(vrn) from=3.5m to=4m
+meas tran rp pp v(vrn) from=3.9m to=4m
+let ripple_typ_mv = rp*1000
+print ripple_typ_mv
+alterparam iload=100m
+alterparam vb=8.83
+reset
+tran 10n 4m 0 10n uic
+meas tran vrawn_low_v avg v(vrn) from=3.5m to=4m
+let isw = -i(vsw)
+meas tran ipk max isw from=3.9m to=4m
+let isw_extra_pk_ma = ipk*1000
+print isw_extra_pk_ma
+.endc
+.end

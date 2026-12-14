@@ -1,0 +1,130 @@
+* bass-(inter)face prototype v1 - mute switches: back-to-back AO3400A shunts on line L/R and headphone L/R (open item O4)   2026-11-20
+* SPEC [9]: headphones plugged in -> line outputs muted.  [14]: pop suppression at power-up / power-down.
+* Four pairs; each: two AO3400A with joined sources and joined gates from the line to ground, 1 Mohm || 10 nF gate-source,
+* 100 kohm from the source node to -7V8, one 1N4148W from its driver line (MUTE_LINE: line pairs, MUTE_HP: headphone pairs).
+* (Tried and rejected: 10 nF from the source node to ground.  It puts the nonlinear gate-drain capacitance straight across the line:
+*  0.12 % THD at 20 kHz instead of 0.02 %.  Without the bias resistor and the 10 nF gate-source capacitor: 1.7 %.)
+* OPEN:   driver line pulled to -7V8 through 1 Mohm (here -7.4 V, the low end of the rail = least margin).  The source node sits
+*         at -7V8 too, so both body diodes stay reverse-biased over the whole swing (small, nearly constant capacitance) and the
+*         gate follows the source.  Simulated with the LOW-THRESHOLD corner (VGS(th) = 0.65 V), +/-6 V on the line.
+* CLOSED: driver line at V_HOLD - VCE(sat) = 8.3 V.
+* Limits in limits.json:
+*   thd_open_1k_pct <= 0.01, thd_open_20k_pct <= 0.05      [14], O4: no conduction, no distortion with +/-6 V on the line output
+*   loss_open_db >= -0.01                                  O4: level error caused by the open switch (re ideal 680 ohm / 10 kohm divider)
+*   vgs_open_1k_v <= 0.3, vgs_open_20k_v <= 0.3            O4: gate-source voltage stays below the lowest threshold (0.65 V)
+*   xtalk_line_1k_db <= -90, xtalk_line_20k_db <= -70      O4: line L -> line R through the common driver line
+*   xtalk_hp_20k_db <= -70                                 O4: headphone L (6 V peak into 32 ohm) -> headphone R through MUTE_HP
+*   mute_line_db <= -70, mute_hp_db <= -30                 [9, 14]: attenuation when closed (behind 680 ohm / behind 5 ohm)
+*   iq_hold_ua <= 74                                       R-M5: hold-up drain of the four gates and two driver pull-downs when closed.  Derivation:
+*                                                          V_HOLD may fall from 7.7 V to 5.7 V (gate 5.1 V) in 5 s on 470 uF - 20 %: 150 uA in total;
+*                                                          the two driver base resistors take 76 uA of it, 74 uA remain for this measurement
+.include models.inc
+.param vdl=-7.4 rdl=1meg vdh=-7.4 rdh=1meg al=6 ah=0 f0=1k
+Vn vn 0 -7.4
+Vl vl 0 dc 0 ac 0 sin(0 {al} {f0})
+Vh vh 0 dc 0 ac 0 sin(0 {ah} {f0})
+Vdl dls 0 {vdl}
+Rdl dls drvl {rdl}
+Vdh dhs 0 {vdh}
+Rdh dhs drvh {rdh}
+Cdl drvl 0 20p
+Cdh drvh 0 20p
+* line L (driven)
+R501 vl ll 680
+M1 ll gll sll AO3400ALO
+M2 0 gll sll AO3400ALO
+R502 gll sll 1meg
+Cg502 gll sll 10n
+Rs502 sll vn 100k
+D1 drvl gll D1N4148
+Rll ll 0 10k
+C501 ll 0 100p
+* line R (quiet)
+R505 0 lr 680
+M3 lr glr slr AO3400ALO
+M4 0 glr slr AO3400ALO
+R506 glr slr 1meg
+Cg506 glr slr 10n
+Rs506 slr vn 100k
+D2 drvl glr D1N4148
+Rlr lr 0 10k
+C502 lr 0 100p
+* headphone L
+R404 vh hl 5
+M5 hl ghl shl AO3400ALO
+M6 0 ghl shl AO3400ALO
+R405 ghl shl 1meg
+Cg405 ghl shl 10n
+Rs405 shl vn 100k
+D3 drvh ghl D1N4148
+Rhl hl 0 32
+* headphone R (quiet)
+R409 0 hr 5
+M7 hr ghr shr AO3400ALO
+M8 0 ghr shr AO3400ALO
+R410 ghr shr 1meg
+Cg410 ghr shr 10n
+Rs410 shr vn 100k
+D4 drvh ghr D1N4148
+Rhr hr 0 32
+.control
+set specwindow=none
+* --- open, line L driven with 6 V peak at 1 kHz
+tran 1.953125u 9.998046875m 2m 1.953125u
+let vgs = abs(v(gll)-v(sll))
+meas tran vgs_open_1k_v max vgs
+meas tran vll rms v(ll)
+meas tran vlr rms v(lr)
+let loss_open_db = 20*log10(vll/(6/sqrt(2)*10000/10680))
+let xtalk_line_1k_db = 20*log10(vlr/vll + 1e-12)
+print loss_open_db xtalk_line_1k_db
+linearize v(ll)
+fft v(ll)
+let m = mag(v(ll))
+let thd_open_1k_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_open_1k_pct
+* --- the same at 20 kHz (8 periods in 4096 points)
+alterparam f0=20k
+reset
+tran 0.09765625u 0.49990234375m 0.1m 0.09765625u
+let vgs = abs(v(gll)-v(sll))
+meas tran vgs_open_20k_v max vgs
+meas tran vll rms v(ll)
+meas tran vlr rms v(lr)
+let xtalk_line_20k_db = 20*log10(vlr/vll + 1e-12)
+print xtalk_line_20k_db
+linearize v(ll)
+fft v(ll)
+let m = mag(v(ll))
+let thd_open_20k_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_open_20k_pct
+* --- headphone L driven with 6 V peak at 20 kHz into 32 ohm: crosstalk into headphone R
+alterparam al=0
+alterparam ah=6
+reset
+tran 0.09765625u 0.49990234375m 0.1m 0.09765625u
+meas tran vhl rms v(hl)
+meas tran vhr rms v(hr)
+let xtalk_hp_20k_db = 20*log10(vhr/vhl + 1e-12)
+print xtalk_hp_20k_db
+* --- closed: attenuation (small-signal at the closed operating point) and hold-up drain
+alterparam ah=0
+alterparam vdl=8.3
+alterparam rdl=1k
+alterparam vdh=8.3
+alterparam rdh=1k
+reset
+alter vl ac=1
+ac lin 1 1k 1k
+let mute_line_db = vdb(ll) - 20*log10(10000/10680)
+print mute_line_db
+alter vl ac=0
+alter vh ac=1
+ac lin 1 1k 1k
+let mute_hp_db = vdb(hl) - 20*log10(32/37)
+print mute_hp_db
+op
+let iq_hold_ua = (-i(vdl) - i(vdh))*1e6 + 2*(8.3+7.8)/1meg*1e6
+print iq_hold_ua
+.endc
+.end

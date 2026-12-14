@@ -1,0 +1,76 @@
+key,label,unit,device,external,synthetic,value,text,origin
+price,Street price,CHF,bass-(inter)face · prototype v1 · unit 00,False,True,62.5,62.50,manual.csv
+price,Street price,CHF,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,119.0,119,manual.csv
+price,Street price,CHF,"Synthetic interface B · invented, external review",True,True,179.0,179,manual.csv
+input_z,"Instrument input impedance, 1 kHz",MΩ,bass-(inter)face · prototype v1 · unit 00,False,True,1.9,1.9,A1-1kHz (manual)
+input_z,"Instrument input impedance, 1 kHz",MΩ,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,1.0,1.0,A1-1kHz (manual)
+input_z,"Instrument input impedance, 1 kHz",MΩ,"Synthetic interface B · invented, external review",True,True,,,
+gain_max,Maximum gain (instrument input),dB,bass-(inter)face · prototype v1 · unit 00,False,True,40.2,40.2,A2-max (manual)
+gain_max,Maximum gain (instrument input),dB,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,46.0,46,A2-max (manual)
+gain_max,Maximum gain (instrument input),dB,"Synthetic interface B · invented, external review",True,True,,,
+max_input,Maximum input level before clipping (gain minimum),dBu,bass-(inter)face · prototype v1 · unit 00,False,True,14.6,14.6,manual.csv
+max_input,Maximum input level before clipping (gain minimum),dBu,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,12.0,12.0,manual.csv
+max_input,Maximum input level before clipping (gain minimum),dBu,"Synthetic interface B · invented, external review",True,True,,,
+ein,"EIN, input shorted, gain max, 20 Hz – 20 kHz unweighted",dBu,bass-(inter)face · prototype v1 · unit 00,False,True,-116.61483729365969,-116.6,A4 (auto (ein))
+ein,"EIN, input shorted, gain max, 20 Hz – 20 kHz unweighted",dBu,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,-111.99681149218748,-112,A4 (auto (ein))
+ein,"EIN, input shorted, gain max, 20 Hz – 20 kHz unweighted",dBu,"Synthetic interface B · invented, external review",True,True,-121.0,-121,A4 (manual)
+fr10,"Monitor / line out, 10 Hz re 1 kHz",dB,bass-(inter)face · prototype v1 · unit 00,False,True,-0.01940219314034408,-0.0194,A7-10Hz (auto (fr_rel@10))
+fr10,"Monitor / line out, 10 Hz re 1 kHz",dB,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,-6.986909065433409,-6.987,A7-10Hz (auto (fr_rel@10))
+fr10,"Monitor / line out, 10 Hz re 1 kHz",dB,"Synthetic interface B · invented, external review",True,True,,,
+fr30,"Monitor / line out, 30 Hz re 1 kHz",dB,bass-(inter)face · prototype v1 · unit 00,False,True,9.999999999999996e-05,0.0001,A7-30Hz (auto (fr_rel@30))
+fr30,"Monitor / line out, 30 Hz re 1 kHz",dB,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,-1.594213122179518,-1.594,A7-30Hz (auto (fr_rel@30))
+fr30,"Monitor / line out, 30 Hz re 1 kHz",dB,"Synthetic interface B · invented, external review",True,True,,,
+thdn_analog,"THD+N instrument in → monitor out, 1 kHz, +4 dBu",%,bass-(inter)face · prototype v1 · unit 00,False,True,0.0015164165762275971,0.001516,A10-1kHz (auto (thdn_pct@1000))
+thdn_analog,"THD+N instrument in → monitor out, 1 kHz, +4 dBu",%,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,0.0030493974801043913,0.003049,A10-1kHz (auto (thdn_pct@1000))
+thdn_analog,"THD+N instrument in → monitor out, 1 kHz, +4 dBu",%,"Synthetic interface B · invented, external review",True,True,,,
+noise_out,"Monitor / line-out noise, gain minimum, input shorted",dBu,bass-(inter)face · prototype v1 · unit 00,False,True,-104.52362851201441,-104.5,A12-noise (auto (noise_dbu))
+noise_out,"Monitor / line-out noise, gain minimum, input shorted",dBu,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,-98.99601051591387,-99,A12-noise (auto (noise_dbu))
+noise_out,"Monitor / line-out noise, gain minimum, input shorted",dBu,"Synthetic interface B · invented, external review",True,True,,,
+dr_rec,"Recording dynamic range, instrument input",dB(A),bass-(inter)face · prototype v1 · unit 00,False,True,98.4,98.4,A13-DR (auto (rmaa:dynamic_range_dba))
+dr_rec,"Recording dynamic range, instrument input",dB(A),Synthetic interface A · invented 2-in/2-out · unit 1,False,True,,,
+dr_rec,"Recording dynamic range, instrument input",dB(A),"Synthetic interface B · invented, external review",True,True,,,
+thdn_rec,"Recording THD+N, −1 dBFS",dB,bass-(inter)face · prototype v1 · unit 00,False,True,-88.1,-88.1,A13-THDN (auto (rmaa:thdn_dba))
+thdn_rec,"Recording THD+N, −1 dBFS",dB,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,,,
+thdn_rec,"Recording THD+N, −1 dBFS",dB,"Synthetic interface B · invented, external review",True,True,,,
+hp32,"Headphone power, 32 Ω, THD ≤ 1 %",mW,bass-(inter)face · prototype v1 · unit 00,False,True,41.0,41,A16-32 (manual)
+hp32,"Headphone power, 32 Ω, THD ≤ 1 %",mW,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,12.0,12,A16-32 (manual)
+hp32,"Headphone power, 32 Ω, THD ≤ 1 %",mW,"Synthetic interface B · invented, external review",True,True,35.0,35,A16-32 (manual)
+hp300,"Headphone power, 300 Ω, THD ≤ 1 %",mW,bass-(inter)face · prototype v1 · unit 00,False,True,39.0,39,A16-300 (manual)
+hp300,"Headphone power, 300 Ω, THD ≤ 1 %",mW,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,2.1,2.1,A16-300 (manual)
+hp300,"Headphone power, 300 Ω, THD ≤ 1 %",mW,"Synthetic interface B · invented, external review",True,True,,,
+hp_noise,"Headphone noise, 20 Hz – 20 kHz",µV,bass-(inter)face · prototype v1 · unit 00,False,True,3.140130529633636,3.14,A17 (auto (noise_uv))
+hp_noise,"Headphone noise, 20 Hz – 20 kHz",µV,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,,,
+hp_noise,"Headphone noise, 20 Hz – 20 kHz",µV,"Synthetic interface B · invented, external review",True,True,,,
+idle_power,Idle power from USB,W,bass-(inter)face · prototype v1 · unit 00,False,True,1.25,1.25,5.4-idle-power (manual)
+idle_power,Idle power from USB,W,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,0.9,0.9,5.4-idle-power (manual)
+idle_power,Idle power from USB,W,"Synthetic interface B · invented, external review",True,True,,,
+latency,"Round-trip latency, 48 kHz, smallest stable buffer",ms,bass-(inter)face · prototype v1 · unit 00,False,True,10.5,10.5,manual.csv
+latency,"Round-trip latency, 48 kHz, smallest stable buffer",ms,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,7.8,7.8,manual.csv
+latency,"Round-trip latency, 48 kHz, smallest stable buffer",ms,"Synthetic interface B · invented, external review",True,True,,,
+direct_monitor,Zero-latency analog monitoring without a computer,,bass-(inter)face · prototype v1 · unit 00,False,True,,"yes (analog, no computer needed)",manual.csv
+direct_monitor,Zero-latency analog monitoring without a computer,,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,,"yes (DSP mixer, needs the driver panel)",manual.csv
+direct_monitor,Zero-latency analog monitoring without a computer,,"Synthetic interface B · invented, external review",True,True,,,
+powerbank,Runs from a power bank for 1 h without switch-off,,bass-(inter)face · prototype v1 · unit 00,False,True,,"yes, two banks, 1 h",5.4-powerbank (manual)
+powerbank,Runs from a power bank for 1 h without switch-off,,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,,,
+powerbank,Runs from a power bank for 1 h without switch-off,,"Synthetic interface B · invented, external review",True,True,,,
+rmaa_fr,RMAA loopback: frequency response deviation,dB,bass-(inter)face · prototype v1 · unit 00,False,True,0.05,0.05,RMAA__loopback__24-48__rmaa.htm
+rmaa_fr,RMAA loopback: frequency response deviation,dB,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,0.4,0.4,RMAA__loopback__24-48__rmaa.htm
+rmaa_fr,RMAA loopback: frequency response deviation,dB,"Synthetic interface B · invented, external review",True,True,,,
+rmaa_noise,RMAA loopback: noise level,dB(A),bass-(inter)face · prototype v1 · unit 00,False,True,-98.6,-98.6,RMAA__loopback__24-48__rmaa.htm
+rmaa_noise,RMAA loopback: noise level,dB(A),Synthetic interface A · invented 2-in/2-out · unit 1,False,True,-103.9,-103.9,RMAA__loopback__24-48__rmaa.htm
+rmaa_noise,RMAA loopback: noise level,dB(A),"Synthetic interface B · invented, external review",True,True,,,
+rmaa_dr,RMAA loopback: dynamic range,dB(A),bass-(inter)face · prototype v1 · unit 00,False,True,98.4,98.4,RMAA__loopback__24-48__rmaa.htm
+rmaa_dr,RMAA loopback: dynamic range,dB(A),Synthetic interface A · invented 2-in/2-out · unit 1,False,True,103.8,103.8,RMAA__loopback__24-48__rmaa.htm
+rmaa_dr,RMAA loopback: dynamic range,dB(A),"Synthetic interface B · invented, external review",True,True,112.0,112,manual.csv
+rmaa_thd,RMAA loopback: THD,%,bass-(inter)face · prototype v1 · unit 00,False,True,0.0021,0.0021,RMAA__loopback__24-48__rmaa.htm
+rmaa_thd,RMAA loopback: THD,%,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,0.0012,0.0012,RMAA__loopback__24-48__rmaa.htm
+rmaa_thd,RMAA loopback: THD,%,"Synthetic interface B · invented, external review",True,True,,,
+rmaa_thdn,RMAA loopback: THD + noise,dB(A),bass-(inter)face · prototype v1 · unit 00,False,True,-88.1,-88.1,RMAA__loopback__24-48__rmaa.htm
+rmaa_thdn,RMAA loopback: THD + noise,dB(A),Synthetic interface A · invented 2-in/2-out · unit 1,False,True,-94.7,-94.7,RMAA__loopback__24-48__rmaa.htm
+rmaa_thdn,RMAA loopback: THD + noise,dB(A),"Synthetic interface B · invented, external review",True,True,-101.0,-101,manual.csv
+rmaa_imd,RMAA loopback: IMD + noise,%,bass-(inter)face · prototype v1 · unit 00,False,True,0.0064,0.0064,RMAA__loopback__24-48__rmaa.htm
+rmaa_imd,RMAA loopback: IMD + noise,%,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,0.004,0.004,RMAA__loopback__24-48__rmaa.htm
+rmaa_imd,RMAA loopback: IMD + noise,%,"Synthetic interface B · invented, external review",True,True,,,
+rmaa_xtalk,RMAA loopback: stereo crosstalk,dB,bass-(inter)face · prototype v1 · unit 00,False,True,-91.5,-91.5,RMAA__loopback__24-48__rmaa.htm
+rmaa_xtalk,RMAA loopback: stereo crosstalk,dB,Synthetic interface A · invented 2-in/2-out · unit 1,False,True,-96.0,-96,RMAA__loopback__24-48__rmaa.htm
+rmaa_xtalk,RMAA loopback: stereo crosstalk,dB,"Synthetic interface B · invented, external review",True,True,,,

@@ -1,0 +1,115 @@
+* bass-(inter)face prototype v1 - meter: full-wave rectifier (U101C/D OPA1679) + peak hold (U201 TL072) + clip hold (U204), sheets "input" / "meter"   2026-11-20
+* SPEC [4]: fast peak detection so short slap peaks are shown reliably.  Scale: ADC full scale (3.316 V peak on BASS) -> 2.487 V.
+* Thresholds from a ladder on +5VA (ratiometric with the ADC full scale): -1 / -6 / -12 / -24 / -36 dBFS (A17).
+* Stimulus: a slap transient = one single half-sine pulse, 0.25 ms wide (2 kHz), NEGATIVE polarity, peak = -0.5 dBFS (3.130 V),
+* then silence; later a 100 Hz tone burst at -12 dBFS for the static accuracy.  Rails at their low end (+7.9 / -7.4 V).
+* Limits in limits.json:
+*   slap_capture_db  -1 ... +0.5 dB   [4] held peak relative to the true peak of the 0.25 ms pulse
+*   attack_ms <= 0.1 ms               [4] delay from the pulse peak to 90 % of the held value (negative = reached before the peak)
+*   ledmin <= 0.5 V                   [4] the red LED comparator pulls low for this single pulse (0.5 dB over the -1 dBFS threshold)
+*   iled_ma 1.2 ... 2.0               [21] LED current (from +5V, not from an analog rail)
+*   led_rise_ms >= 0.2                [21] 10-90 % edge of the LED line that crosses the panel connector (no clicks)
+*   led_step_v <= 1.0                 [21] voltage step on that line (LED on / off)
+*   clip_hold_s 0.5 ... 1.0 s         [4] "short peak hold" of the red LED (A17: about 0.7 s)
+*   release_s 0.2 ... 0.5 s           time constant of the fall (meter readable, not sluggish)
+*   static_err_db -0.5 ... +0.5 dB    accuracy for a steady 100 Hz tone at -12 dBFS
+*   idle_mv <= 20 mV                  detector output without signal stays below the -36 dBFS threshold (39 mV), offsets 0.5 mV / 3 mV
+*   thr5_dbfs -1.3 ... -0.7, thr4_dbfs -6.6 ... -5.6, thr3_dbfs -12.6 ... -11.6, thr2_dbfs -24.6 ... -23.4, thr1_dbfs -36.8 ... -35.4   [4], A17
+.include models.inc
+.param vos=0.5m vost=3m
+Vp vp 0 7.9
+Vn vn 0 -7.4
+V5 v5 0 5
+V5a v5a 0 5
+* slap: negative half sine 0.25 ms at t = 10 ms ; tone burst 100 Hz from 1.6 s (-12 dBFS = 0.8329 V peak)
+B1 bass 0 V = (time>10m && time<10.25m) ? -3.130*sin(2*3.14159265*2000*(time-10m)) : ((time>1.6) ? 0.8329*sin(2*3.14159265*100*(time-1.6)) : 0)
+* half-wave stage (U101C)
+X1 0 n1 o1 vp vn OPAMP vos={vos}
+R201 bass n1 100k
+R202 n1 hw 100k
+D201a hw o1 DBAV99
+D201b o1 n1 DBAV99
+* summing stage (U101D): abs = 0.75 |bass|
+X2 0 n2 abs vp vn OPAMP vos={vos}
+R203 bass n2 100k
+R204 hw n2 49.9k
+R205 n2 abs 75k
+C201 n2 abs 22p
+* peak detector (U201A) and buffer (U201B)
+X3 abs fb o3 vp vn TL072 vos={vost}
+Q201 pk o3 o3 MMBT3904
+R206 pk hold 100
+C204 hold 0 100n
+R207 hold 0 3meg
+R210 hold fb 10k
+C205 o3 fb 220p
+X4 hold det det vp vn TL072 vos={vost}
+R211 det detc 10k
+* ladder on +5VA
+R212 v5a ta 22k
+R213 ta t5 1.5k
+R214 t5 tb 6.8k
+R215 tb t4 1.5k
+R216 t4 t3 5.1k
+R217 t3 t2 3.9k
+R218 t2 t1 1k
+R219 t1 0 330
+C206 t5 0 100n
+* clip comparators (U204) and the red LED line
+X5 t5 detc clipn 0 COMP
+R220 clipn ch 100
+C211 ch 0 1u
+R221 v5a cha 1meg
+R222 cha ch 220k
+X6 ch t5 led5o 0 COMP
+R227 led5o led5k 2.2k
+C216 led5k 0 470n
+Dled v5 led5k DLEDR
+.control
+tran 5u 2.4 0 5u
+meas tran vheld max v(det) from=10m to=12m
+let slap_capture_db = 20*log10(vheld/(0.75*3.130))
+print slap_capture_db
+meas tran t90 when v(det)=2.1128 rise=1
+let attack_ms = (t90 - 10.125m)*1000
+print attack_ms
+meas tran ledmin min v(led5o) from=10m to=100m
+let iled = -i(v5)
+meas tran iledpk max iled from=10m to=300m
+let iled_ma = iledpk*1000
+print iled_ma
+meas tran vk_off find v(led5k) at=9m
+meas tran vk_on find v(led5k) at=200m
+let xk = (v(led5k) - vk_on)/(vk_off - vk_on)
+meas tran tl1 when xk=0.9 fall=1
+meas tran tl2 when xk=0.1 fall=1
+let led_rise_ms = (tl2 - tl1)*1000
+let led_step_v = vk_off - vk_on
+print led_rise_ms led_step_v
+meas tran ton when v(led5o)=1.5 fall=1
+meas tran toff when v(led5o)=1.5 rise=1
+let clip_hold_s = toff - ton
+print clip_hold_s
+meas tran ta when v(det)=1.5 fall=1
+meas tran tb when v(det)=0.5518 fall=1
+let release_s = tb - ta
+print release_s
+meas tran vstat max v(det) from=2.2 to=2.4
+let static_err_db = 20*log10(vstat/(0.75*0.8329))
+print static_err_db
+meas tran idle find v(det) at=9m
+let idle_mv = abs(idle)*1000
+print idle_mv
+meas tran v5t find v(t5) at=1m
+meas tran v4t find v(t4) at=1m
+meas tran v3t find v(t3) at=1m
+meas tran v2t find v(t2) at=1m
+meas tran v1t find v(t1) at=1m
+let thr5_dbfs = 20*log10(v5t/(0.75*3.316))
+let thr4_dbfs = 20*log10(v4t/(0.75*3.316))
+let thr3_dbfs = 20*log10(v3t/(0.75*3.316))
+let thr2_dbfs = 20*log10(v2t/(0.75*3.316))
+let thr1_dbfs = 20*log10(v1t/(0.75*3.316))
+print thr5_dbfs thr4_dbfs thr3_dbfs thr2_dbfs thr1_dbfs
+.endc
+.end

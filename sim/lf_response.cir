@@ -1,0 +1,164 @@
+* bass-(inter)face prototype v1 - overall low-frequency response of every signal path (small signal)        2026-11-20
+* SPEC [1]: flat down to ~10 Hz (A16: -1 dB at 10 Hz or better, any gain).  [5]: outputs deliver the full low end (~30 Hz).  [12]: DI.
+* Chain: jack -> input network -> buffer -> pad resistor -> gain stage -> Mix pot (fully "bass") -> mix follower -> Volume (full) ->
+* volume follower -> (a) line output into 10 kohm, (b) headphone divider + amplifier into 32 ohm, HIGH and LOW;
+* ADC pins behind their dividers and 2.2 uF; the PCM1808's digital high-pass (0.91 Hz at 48 kHz) is added as an ideal RC.
+* DI output into a 1.2 kohm microphone input (balanced: 600 ohm per leg to the virtual centre).
+* Limits in limits.json (dB relative to 1 kHz unless a level):
+*   hp_10hz_db, line_10hz_db, adc1_10hz_db, adc2_10hz_db >= -1.0     [1], A16  (Gain at minimum)
+*   hp_10hz_maxgain_db, adc1_10hz_maxgain_db >= -1.0                 [1], A16  (Gain at +40 dB, gain-leg capacitors at 60 %)
+*   hp_30hz_db, line_30hz_db, hp_low_30hz_db >= -0.25                [5]
+*   hp_low_10hz_db -1.0 ... +0.5                                     [5] LOW: shelf of the 100 uF in the divider's shunt leg
+*   di_30hz_db >= -0.5, di_level_db -22 ... -19.5                    [12], A23: DI into 1.2 kohm; level unloaded re buffer
+*   di_zout_ohm 120 ... 220                                          A23: source impedance per leg
+*   line_level_db -0.8 ... 0                                         [10] loss of the 680 ohm build-out into 10 kohm
+*   mix_leak_31hz_db <= -55                                          Mix fully "computer": bass leaking through (47 ohm DAC filter resistor / 100 kohm pot)
+*   mix_leak_dacoff_db <= -20                                        the same while the DAC has no clocks and its output is taken as open: 10 kohm / 110 kohm (M-7)
+.include models.inc
+.param a=0 cg=200u rswl=1g mixb=1 rdil=600 rdoff=1m
+Vp vp 0 8.27
+Vn vn 0 -7.87
+Vin tip 0 dc 0 ac 1
+R101 tip 0 10meg
+R102 tip ina 150
+C101 ina 0 100p
+C102 ina hiz 100n
+R103 hiz 0 3meg
+X1 hiz buf buf vp vn OPAMP
+R106 buf pad 680
+X2 pad inv bass vp vn OPAMP
+Rpot inv bass {a*100k+1}
+R108 inv bass 220k
+C103 inv bass 22p
+R109 inv gc 680
+C104 gc 0 {cg}
+* Mix pot (100 kohm linear): mixb = 1 fully "bass", 0 fully "computer"; DAC modelled as 0 V behind its 47 ohm; 10 kohm to ground at the pot end
+Rm1 bass mixw {(1-mixb)*100k+20}
+Rm2 mixw dacl {mixb*100k+20}
+Rdac dacl dacs 47
+Rdacoff dacs 0 {rdoff}
+R618 dacl 0 10k
+R301 mixw 0 1meg
+X3 mixw mixl mixl vp vn OPAMP
+* Volume fully up
+Rv1 mixl volw 20
+Rv2 volw 0 50k
+R305 volw 0 1meg
+X4 volw vol vol vp vn OPAMP
+* line output into 10 kohm
+R501 vol line 680
+Rll line 0 10k
+* headphone divider and amplifier into 32 ohm
+Vhp vhp 0 8.1
+Vhn vhn 0 -7.7
+R309 vol hpg 6.8k
+R310 hpg hpgc 2.2k
+C303 hpgc hpsw 100u
+R311 hpsw 0 1meg
+Rsw hpsw 0 {rswl}
+X5 hpg nl ol vhp vhn NJM4556
+R401 ol nl 8.6k
+R403 nl 0 33k
+C402 ol nl 22p
+R404 ol hp 5
+Rlh hp 0 32
+* ADC channel 1 (BASS) and 2 (buffer): divider, 2.2 uF, 60 kohm, digital high-pass 0.91 Hz
+R603 bass ad1 6.2k
+R604 ad1 0 5.6k
+C601 ad1 p1 2.2u
+Rp1 p1 0 60k
+E1 d1 0 p1 0 1
+Ch1 d1 q1 1u
+Rh1 q1 0 174.9k
+R607 buf ad2 15k
+R608 ad2 0 5.6k
+C603 ad2 p2 2.2u
+Rp2 p2 0 60k
+E2 d2 0 p2 0 1
+Ch2 d2 q2 1u
+Rh2 q2 0 174.9k
+* DI output, hot leg, into half of a 1.2 kohm microphone input
+R511 buf dix 1.5k
+R512 dix 0 150
+R514 dix dihx 47
+C503 dihot dihx 47u
+R515 dihot 0 100k
+Rdil dihot 0 {rdil}
+* DI cold leg (the same impedances to ground); a 1 A AC source reads its impedance = source impedance per leg
+R516 diy 0 1.5k
+R517 diy 0 150
+R519 diy dicx 47
+C505 dicold dicx 47u
+R520 dicold 0 100k
+Iz 0 dicold dc 0 ac 1
+.control
+* --- minimum gain
+ac dec 50 1 100k
+meas ac hp_1k find vdb(hp) at=1k
+meas ac hp_10 find vdb(hp) at=10
+meas ac hp_30 find vdb(hp) at=30
+let hp_10hz_db = hp_10 - hp_1k
+let hp_30hz_db = hp_30 - hp_1k
+meas ac l1k find vdb(line) at=1k
+meas ac l10 find vdb(line) at=10
+meas ac l30 find vdb(line) at=30
+meas ac v1k find vdb(vol) at=1k
+let line_10hz_db = l10 - l1k
+let line_30hz_db = l30 - l1k
+let line_level_db = l1k - v1k
+meas ac a1k find vdb(q1) at=1k
+meas ac a10 find vdb(q1) at=10
+let adc1_10hz_db = a10 - a1k
+meas ac b1k find vdb(q2) at=1k
+meas ac b10 find vdb(q2) at=10
+let adc2_10hz_db = b10 - b1k
+meas ac d1k find vdb(dihot) at=1k
+meas ac d30 find vdb(dihot) at=30
+let di_30hz_db = d30 - d1k
+print hp_10hz_db hp_30hz_db line_10hz_db line_30hz_db line_level_db adc1_10hz_db adc2_10hz_db di_30hz_db
+* --- DI unloaded: level; source impedance per leg
+alterparam rdil=1g
+reset
+ac dec 50 1 100k
+meas ac di_level_db find vdb(dihot) at=1k
+let zc = mag(v(dicold))
+meas ac di_zout_ohm find zc at=1k
+alterparam rdil=600
+* --- headphones LOW
+alterparam rswl=1m
+reset
+ac dec 50 1 100k
+meas ac d1kl find vdb(dihot) at=1k
+meas ac hl1k find vdb(hp) at=1k
+meas ac hl10 find vdb(hp) at=10
+meas ac hl30 find vdb(hp) at=30
+let hp_low_10hz_db = hl10 - hl1k
+let hp_low_30hz_db = hl30 - hl1k
+print hp_low_10hz_db hp_low_30hz_db
+* --- maximum gain, gain-leg capacitors at 60 %
+alterparam rswl=1g
+alterparam a=1
+alterparam cg=120u
+reset
+ac dec 50 1 100k
+meas ac hm1k find vdb(hp) at=1k
+meas ac hm10 find vdb(hp) at=10
+meas ac am1k find vdb(q1) at=1k
+meas ac am10 find vdb(q1) at=10
+let hp_10hz_maxgain_db = hm10 - hm1k
+let adc1_10hz_maxgain_db = am10 - am1k
+print hp_10hz_maxgain_db adc1_10hz_maxgain_db
+* --- Mix fully "computer": how much bass still arrives on the mix bus
+alterparam a=0
+alterparam cg=200u
+alterparam mixb=0
+reset
+ac dec 50 1 100k
+meas ac mix_leak_31hz_db find vdb(mixl) at=31
+* --- the same with the DAC without clocks, its output taken as open: only the 10 kohm (R618) holds the pot end (review M-7)
+alterparam rdoff=1g
+reset
+ac dec 50 1 100k
+meas ac mix_leak_dacoff_db find vdb(mixl) at=31
+.endc
+.end

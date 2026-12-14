@@ -1,0 +1,80 @@
+* bass-(inter)face prototype v1 - start-up of the supply tree: input current and rail settling (open items O1, O6)      2026-11-20
+* SPEC [19]: stay within default USB power (500 mA), also while the reservoirs charge.  [14]: rails settled before the mute opens.
+* What limits the start-up current:
+*   1. Q701 ramps +5V in about 0.1 s (sim/inrush.cir); here +5V is a ramp from 0.11 s to 0.20 s after plug-in.
+*   2. The boost converter (running above +5V = 2.4 V) has an OUTPUT-VOLTAGE soft start: 82 kohm + 470 nF across the upper feedback
+*      resistor.  With the feedback node held at 1.238 V this gives VBOOST(t) = 5.14 V + Vc/2, Vc -> 7.81 V with tau = 2 x 82k x 470n
+*      = 77 ms (final value 9.05 V).  The four 470 uF reservoirs behind their resistors follow this ramp instead of a step.
+* Behavioural: the converter is an ideal source with that law and 78 % efficiency (worst case); the inverter delivers
+* -(VBOOST - 0.45 V) behind 2 ohm.  Real: all RC branches, capacitance multipliers, worst-case quiescent loads
+* (op-amps 25 mA per rail, +5VA branch 28 mA, headphone amplifier 12 mA, 3.3 V and LED loads 108 mA straight from +5V).
+* Limits in limits.json:
+*   iin_peak_ma <= 500           [19], O1: largest input current during the whole start (worst-case loads, 78 % efficiency)
+*   iin_idle_ma <= 380           [19]: settled idle current of this worst-case set (5.0 V, 78 %; the budget's 382 mA is for 4.5 V at the connector)
+*   t_rails_s <= 1.0             [14]: +8V2 and -7V8 within 2 % of their final values, counted from plug-in (the mute opens at about 1.2 s)
+*   vpos_final_v 8.0 ... 8.5, vneg_final_v -8.2 ... -7.6      O14: rails with worst-case load, nominal boost voltage
+.include models.inc
+V5 v5 0 pwl(0 0 0.11 0 0.20 5 5 5)
+Bon bon 0 V = v(v5) > 2.4 ? 1 : 0
+* the 1 uF soft-start capacitor ramps the converter's current limit (0 -> 2.6 A in about 50 ms); here: 10 ms time constant on its start
+Ron bon bond 10k
+Con bond 0 1u
+* output-voltage soft start: Vc
+Bcs cs 0 V = 7.81*v(bond)
+Rcs cs vc 164k
+Ccs vc 0 470n
+Bvb vbs 0 V = max(v(v5)-0.4, v(bond)*(5.143 + v(vc)/2))
+Rvb vbs vboost 0.05
+C709 vboost 0 20u
+Rfb1 vboost vrawp 0.2
+C711 vrawp 0 20u
+Bvn vns 0 V = -v(bond)*(5.143 + v(vc)/2 - 0.45)
+Rvn vns vrawn 2
+C715 0 vrawn 20u
+Rdn vrawn 0 100k
+* branches
+R720 vrawp cmbp 220
+C721 cmbp 0 470u
+Q701 vrawp cmbp vp MMBT3904
+C722 vp 0 20u
+Rlp vp 0 330
+R722 vrawn cmbn 220
+C724 0 cmbn 470u
+Q702 vrawn cmbn vn SS8550
+C725 0 vn 20u
+Rln vn 0 320
+R724 vrawp v5ain 33
+C727 v5ain 0 10u
+B5a v5ain 0 I = 0.028*min(max(v(v5ain)/5, 0), 1)
+R411 vrawp vhpp 100
+C407 vhpp 0 470u
+R415 vrawn vhpn 100
+C409 0 vhpn 470u
+Ramp vhpp vhpn 1.3k
+D701 vrawp vhold D1N4148
+R725 vhold vholdc 1k
+C730 vholdc 0 470u
+* loads straight from +5V
+B5l v5 0 I = 0.108*min(max((v(v5)-2.5)/1.0, 0), 1)
+.control
+tran 100u 2.5 0 100u
+* converter input current = output power / efficiency / +5V (direct, efficiency 1, while it only passes +5V through)
+let pout = v(vbs)*(-i(bvb)) + (-v(vns))*(i(bvn))
+let iconv = v(bond)*pout/0.78/(v(v5)+1m) + (1-v(bond))*(-i(bvb))
+let x5 = v(v5) - 2.5
+let i5l = 0.108*((x5 + abs(x5))/2 - (x5 - 1 + abs(x5 - 1))/2)
+let iin = (iconv + i5l)*1000
+meas tran iin_peak_ma max iin from=0 to=2.5
+meas tran iin_idle_ma find iin at=2.49
+meas tran vpos_final_v find v(vp) at=2.49
+meas tran vneg_final_v find v(vn) at=2.49
+let xp = v(vp)/vpos_final_v
+let xn = v(vn)/vneg_final_v
+meas tran tp when xp=0.98 rise=1
+meas tran tn when xn=0.98 rise=1
+let t_rails_s = max(tp, tn)
+print t_rails_s
+meas tran vboost_final find v(vboost) at=2.49
+meas tran vrawn_final find v(vrawn) at=2.49
+.endc
+.end

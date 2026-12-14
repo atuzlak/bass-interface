@@ -1,0 +1,24 @@
+sim/validation: 8 groups x 101 units (nominal + 100 Monte Carlo) = 808 jobs on 8 processes, ngspice 45.2, output sim/validation/out
+  40/808 jobs, 135 s
+  80/808 jobs, 253 s
+  120/808 jobs, 461 s
+  160/808 jobs, 740 s
+  200/808 jobs, 1002 s
+  240/808 jobs, 1110 s
+  280/808 jobs, 1216 s
+  320/808 jobs, 1368 s
+  360/808 jobs, 1535 s
+  400/808 jobs, 1700 s
+  440/808 jobs, 1822 s
+  480/808 jobs, 1945 s
+  520/808 jobs, 2001 s
+  560/808 jobs, 2006 s
+  600/808 jobs, 2009 s
+  640/808 jobs, 2012 s
+  680/808 jobs, 2015 s
+  720/808 jobs, 2017 s
+  760/808 jobs, 2017 s
+  800/808 jobs, 2017 s
+  808/808 jobs, 2018 s
+done in 2018 s: 80 compared metrics, 30 curve files, 0 failed jobs, 2 deck runs repeated with Gear integration -> sim/validation/out
+exit 0

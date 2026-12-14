@@ -1,0 +1,215 @@
+* bass-(inter)face prototype v1 - headphone amplifier NJM4556AD with 100 ohm / 470 uF in each supply rail (sheet "headphone")   2026-11-20
+* SPEC [5]: full low end (~30 Hz) without loss or distortion, even at high volume.  [8]: 32 - 300 ohm loudly and cleanly, low / high gain.
+* [33]: no part outside its rating with a shorted output.  Open items O2 / R-M1: datasheet output swing, sustained 31 Hz tone on the
+* supply networks, thermal bound (NJM4556AD DIP-8: 700 mW at 25 C -> 525 mW at 50 C in the box; supply resistors <= 60 % of 1 W).
+* Both channels are simulated and driven in phase (the bass is mono), sharing the two supply networks.
+* Corner "worst": raw rails at their low end (8.80 / -8.35 V), quiescent current maximum (12 mA) -> least clean output.
+* Corner "hot":  raw rails at their high end (9.27 / -8.90 V), typical quiescent current, source that does not sag -> most dissipation.
+* VOL = volume follower output; digital full scale with Volume fully up = 2.1 Vrms = 2.970 V peak.
+* Limits in limits.json:
+*   gain_high_db 1.5 ... 2.3, gain_low_db -10.8 ... -9.8      [8] A21: +2 dB / -10 dB re mix bus (300 ohm load, behind the 5 ohm)
+*   lf_30hz_db >= -0.1, lf_10hz_db >= -0.3                    [5] small-signal response re 1 kHz (HIGH); the LOW shelf is in lf_response.cir
+*   hf_20khz_db >= -0.2, peak_db <= 1.0                       flat; no peaking with 2.2 nF of cable
+*   v300_fs_rms 2.5 ... 2.7, thd_300_fs_31hz_pct <= 0.1       [5, 8] HIGH, 300 ohm, digital full scale, 31 Hz sustained, worst corner
+*   v32_low_fs_rms 0.50 ... 0.60, thd_32_low_fs_31hz_pct <= 0.1  [5, 8] LOW, 32 ohm, digital full scale, 31 Hz sustained, worst corner
+*   p32_sust_mw >= 30, thd_32_sust_31hz_pct <= 1.0            [5, 8] 32 ohm: 30 mW per ear sustained at 31 Hz (113 dB SPL at 99 dB/mW), worst corner
+*   thd_32_sust_1khz_pct <= 1.0                               [5] the same level at 1 kHz: the low end is not the limit
+*   p300_sust_mw >= 30, thd_300_sust_31hz_pct <= 1.0          [8] 300 ohm: 30 mW per ear sustained (3.0 Vrms), worst corner
+*   pamp_idle_mw, pamp_32_low_fs_mw, pamp_32_clip_mw, pamp_short_mw, pamp_mono_mw <= 525   O2 thermal criterion (hot corner)
+*   pres_short_mw <= 600                                      O2: dissipation of one 100 ohm / 1 W supply network, both outputs shorted
+*   pin_short_mw <= 420                                       O2: power entering the stage with both outputs shorted (bound V^2/4R = 205 + 198 mW at the high rail end)
+*   noise_low_uv <= 5                                         [21] output noise LOW, 20 Hz - 20 kHz (1 uV = 0 dB SPL with 120 dB/V in-ears)
+.include models.inc
+.param vrp=8.80 vrn=-8.35 iqa=6m amp=2.970 f0=31.25 rl=300 rr=300 rswl=1g cl=1p
+Vrp rawp 0 {vrp}
+Vrn rawn 0 {vrn}
+* supply networks: 100 ohm (4 x 100 ohm 1206) and 470 uF per rail
+R411 rawp vhpp 100
+R415 rawn vhpn 100
+C407 vhpp 0 470u
+C409 0 vhpn 470u
+C408 vhpp 0 100n
+C410 0 vhpn 100n
+* drive: sine (amp = 6 V asks for more than the stage can give: hard clipping)
+Vin vol 0 dc 0 ac 1 sin(0 {amp} {f0})
+* left channel
+R309 vol hpgl 6.8k
+R310 hpgl hpgcl 2.2k
+C303 hpgcl hpswl 100u
+R311 hpswl 0 1meg
+Rswl hpswl 0 {rswl}
+C401 hpgl 0 100p
+X1 hpgl nl oll vhpp vhpn NJM4556 iq={iqa}
+R401 oll fl 6.8k
+R402 fl nl 1.8k
+R403 nl 0 33k
+C402 oll nl 22p
+R404 oll hpl 5
+Rll hpl 0 {rl}
+Cll hpl 0 {cl}
+* right channel
+R312 vol hpgr 6.8k
+R313 hpgr hpgcr 2.2k
+C304 hpgcr hpswr 100u
+R314 hpswr 0 1meg
+Rswr hpswr 0 {rswl}
+C403 hpgr 0 100p
+X2 hpgr nr orr vhpp vhpn NJM4556 iq={iqa}
+R406 orr fr 6.8k
+R407 fr nr 1.8k
+R408 nr 0 33k
+C404 orr nr 22p
+R409 orr hpr 5
+Rlr hpr 0 {rr}
+.control
+set specwindow=none
+* ---------- small signal
+ac dec 20 1 10meg
+meas ac gain_high_db find vdb(hpl) at=1k
+meas ac g30 find vdb(hpl) at=30
+meas ac g10 find vdb(hpl) at=10
+meas ac g20k find vdb(hpl) at=20k
+let lf_30hz_db = g30 - gain_high_db
+let lf_10hz_db = g10 - gain_high_db
+let hf_20khz_db = g20k - gain_high_db
+print lf_30hz_db lf_10hz_db hf_20khz_db
+alterparam cl=2.2n
+reset
+ac dec 40 100 10meg
+meas ac gmax max vdb(hpl)
+meas ac gref find vdb(hpl) at=1k
+let peak_db = gmax - gref
+print peak_db
+alterparam cl=1p
+alterparam rswl=1m
+reset
+ac dec 20 1 10meg
+meas ac gain_low_db find vdb(hpl) at=1k
+alterparam rl=32
+alterparam rr=32
+reset
+noise v(hpl) vin dec 30 20 20k
+let noise_low_uv = onoise_total*1e6
+print noise_low_uv
+* ---------- LOW, 32 ohm, digital full scale, 31.25 Hz (8 periods analysed after 0.5 s; harmonic k = bin 8k)
+tran 62.5u 0.7559375 0.5 62.5u
+meas tran v32_low_fs_rms rms v(hpl) from=0.5 to=0.7559
+linearize v(hpl)
+fft v(hpl)
+let m = mag(v(hpl))
+let thd_32_low_fs_31hz_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_32_low_fs_31hz_pct
+* ---------- HIGH, 300 ohm, digital full scale, 31.25 Hz
+alterparam rswl=1g
+alterparam rl=300
+alterparam rr=300
+reset
+tran 62.5u 0.7559375 0.5 62.5u
+meas tran v300_fs_rms rms v(hpl) from=0.5 to=0.7559
+meas tran vhpn_300 max v(vhpn) from=0.5 to=0.7559
+linearize v(hpl)
+fft v(hpl)
+let m = mag(v(hpl))
+let thd_300_fs_31hz_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_300_fs_31hz_pct
+* ---------- HIGH, 300 ohm, sustained 30 mW per ear (3.0 Vrms at the load; gain to the jack 1.240: VOL = 3.47 V peak)
+alterparam amp=3.47
+reset
+tran 62.5u 0.7559375 0.5 62.5u
+meas tran v300s rms v(hpl) from=0.5 to=0.7559
+let p300_sust_mw = v300s*v300s/300*1000
+print p300_sust_mw
+linearize v(hpl)
+fft v(hpl)
+let m = mag(v(hpl))
+let thd_300_sust_31hz_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_300_sust_31hz_pct
+* ---------- HIGH, 32 ohm, sustained 30 mW per ear (0.980 Vrms at the load; gain to the jack 1.090: VOL = 1.29 V peak)
+alterparam rl=32
+alterparam rr=32
+alterparam amp=1.29
+reset
+tran 62.5u 0.7559375 0.5 62.5u
+meas tran v32s rms v(hpl) from=0.5 to=0.7559
+meas tran vhpn_32 max v(vhpn) from=0.5 to=0.7559
+meas tran vhpn_32min min v(vhpn) from=0.5 to=0.7559
+let p32_sust_mw = v32s*v32s/32*1000
+print p32_sust_mw
+linearize v(hpl)
+fft v(hpl)
+let m = mag(v(hpl))
+let thd_32_sust_31hz_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_32_sust_31hz_pct
+alterparam f0=1k
+reset
+tran 1.953125u 0.507998046875 0.5 1.953125u
+linearize v(hpl)
+fft v(hpl)
+let m = mag(v(hpl))
+let thd_32_sust_1khz_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_32_sust_1khz_pct
+* ================= thermal cases: hot corner (raw rails high, typical quiescent current, stiff source), 31.25 Hz
+alterparam f0=31.25
+alterparam vrp=9.27
+alterparam vrn=-8.90
+alterparam iqa=4.5m
+* ---------- idle
+alterparam amp=0
+alterparam rl=32
+alterparam rr=32
+reset
+tran 62.5u 0.7559375 0.5 62.5u
+let praw = -v(rawp)*i(vrp) - v(rawn)*i(vrn)
+let pres = (v(rawp)-v(vhpp))^2/100 + (v(rawn)-v(vhpn))^2/100
+let pld = (v(oll)-v(hpl))^2/5 + v(hpl)^2/32 + (v(orr)-v(hpr))^2/5 + v(hpr)^2/32
+let pa = (praw - pres - pld)*1000
+meas tran pamp_idle_mw avg pa from=0.5 to=0.7559
+meas tran vhpp_idle avg v(vhpp) from=0.5 to=0.7559
+meas tran vhpn_idle avg v(vhpn) from=0.5 to=0.7559
+* ---------- LOW, 32 ohm, digital full scale
+alterparam amp=2.970
+alterparam rswl=1m
+reset
+tran 62.5u 0.7559375 0.5 62.5u
+let praw = -v(rawp)*i(vrp) - v(rawn)*i(vrn)
+let pres = (v(rawp)-v(vhpp))^2/100 + (v(rawn)-v(vhpn))^2/100
+let pld = (v(oll)-v(hpl))^2/5 + v(hpl)^2/32 + (v(orr)-v(hpr))^2/5 + v(hpr)^2/32
+let pa = (praw - pres - pld)*1000
+meas tran pamp_32_low_fs_mw avg pa from=0.5 to=0.7559
+* ---------- HIGH, 32 ohm, overdriven hard (6 V peak asked)
+alterparam rswl=1g
+alterparam amp=6
+reset
+tran 62.5u 0.7559375 0.5 62.5u
+let praw = -v(rawp)*i(vrp) - v(rawn)*i(vrn)
+let pres = (v(rawp)-v(vhpp))^2/100 + (v(rawn)-v(vhpn))^2/100
+let pld = (v(oll)-v(hpl))^2/5 + v(hpl)^2/32 + (v(orr)-v(hpr))^2/5 + v(hpr)^2/32
+let pa = (praw - pres - pld)*1000
+meas tran pamp_32_clip_mw avg pa from=0.5 to=0.7559
+* ---------- both outputs shorted to ground at the jack, overdriven
+alterparam rl=1m
+alterparam rr=1m
+reset
+tran 62.5u 0.7559375 0.5 62.5u
+let praw = -v(rawp)*i(vrp) - v(rawn)*i(vrn)
+let presp = (v(rawp)-v(vhpp))^2/100*1000
+let presn = (v(rawn)-v(vhpn))^2/100*1000
+let pld = (v(oll)-v(hpl))^2/5 + (v(orr)-v(hpr))^2/5
+let pa = praw*1000 - presp - presn - pld*1000
+let pin = praw*1000 - presp - presn
+meas tran pamp_short_mw avg pa from=0.5 to=0.7559
+meas tran pin_short_mw avg pin from=0.5 to=0.7559
+meas tran pres_short_mw avg presp from=0.5 to=0.7559
+meas tran pres_short_n_mw avg presn from=0.5 to=0.7559
+meas tran ishort_ma avg i(vrn) from=0.5 to=0.7559
+* ---------- mono TS plug: ring shorted, tip into 32 ohm, overdriven
+alterparam rl=32
+reset
+tran 62.5u 0.7559375 0.5 62.5u
+let praw = -v(rawp)*i(vrp) - v(rawn)*i(vrn)
+let pres = (v(rawp)-v(vhpp))^2/100 + (v(rawn)-v(vhpn))^2/100
+let pld = (v(oll)-v(hpl))^2/5 + v(hpl)^2/32 + (v(orr)-v(hpr))^2/5
+let pa = (praw - pres - pld)*1000
+meas tran pamp_mono_mw avg pa from=0.5 to=0.7559
+.endc
+.end

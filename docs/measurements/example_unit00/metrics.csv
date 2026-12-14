@@ -1,0 +1,164 @@
+id,section,quantity,condition,target,lo,hi,unit,auto,files,scope,compare,source,measured,value,status,via,notes
+1.1,§1.1,Visual check of the 35 rule-set placements,"loupe, unpowered","all 35 orientations correct; no bridges on U604, U603, U601, U602, U704",,,,,,all,,10 §1.1,,,OPEN,,
+1.2,§1.2,Rail and output resistances to GND,"unpowered, both polarities, value after ~3 s",no reading below 10 Ω; boards agree within ~20 %; HP_L / HP_R / IN_SN written down,,,Ω,,,all,,10 §1.2,,,OPEN,,
+1.3,§1.3,Front panel toggles and LEDs,"panel plugged on, M diode test",PAD_SW and HPG_SW as in the table; every LED glows in its window,,,,,,all,,10 §1.3,,,OPEN,,
+2.1,§2,First power-up at 100 mA limit,"PS 5.0 V, limit 100 mA",no short (VBUS not below 1 V at the limit); nothing warm within 10 s,,,,,,all,,10 §2.1,,,OPEN,,
+2.2-peak,§2,Start-up input current peak,"PS 5.0 V, limit 450 mA",≤ 500 mA (sim 371 mA),,500.0,mA,,,all,,startup.cir iin_peak_ma,,,OPEN,,
+2.2-rails,§2,Rails settled within 2 %,PS 5.0 V,≤ 1.0 s,,1.0,s,,,all,,startup.cir t_rails_s,,,OPEN,,
+2.2-idle,§2,Idle input current after start-up,"PS 5.0 V, nothing plugged",≤ 380 mA (typ. 243 mA),,380.0,mA,,,all,,startup.cir iin_idle_ma,,,OPEN,,
+2.3-peak,§2,Inrush peak during the soft-switch ramp,"0.1 Ω shunt in VBUS, single shot",≤ 100 mA,,100.0,mA,,,all,,inrush.cir i_ramp_peak_ma,,,OPEN,,
+2.3-charge,§2,Charge above 100 mA in the first 400 ms,same capture,≤ 50 µC,,50.0,µC,,,all,,inrush.cir q_excess_uc,,,OPEN,,
+2.4,§2,Boost converter stability,"PS 5.0 V, scope on VRAW+","stable, no low-frequency bursts, no restarts; L701 not hot",,,,,,all,,10 §2.4,,,OPEN,,
+3.1-5VA,§3.1,+5VA (TP705),"5.0 V in, idle",4.90 … 5.10 V,4.9,5.1,V,,,all,,UTC 78L05 DS ± 2 %,4.97,4.97,PASS,manual,SYNTHETIC
+3.1-5V,§3.1,+5V (TP708),"5.0 V in, idle",4.85 … 5.00 V,4.85,5.0,V,,,all,,04 §9.5,,,OPEN,,
+3.1-VRAWP,§3.1,VRAW+ (TP701),"5.0 V in, idle",8.83 … 9.27 V,8.83,9.27,V,,,all,,boost 9.047 V ± 2.4 %,,,OPEN,,
+3.1-VRAWN,§3.1,VRAW− (TP702),"5.0 V in, idle",−8.90 … −8.25 V,-8.9,-8.25,V,,,all,,negative_rail.cir,,,OPEN,,
+3.1-8V2,§3.1,+8V2 (TP703),"5.0 V in, idle",8.1 … 8.4 V,8.1,8.4,V,,,all,,rails.cir vpos_typ_v,8.26,8.26,PASS,manual,SYNTHETIC
+3.1-7V8N,§3.1,−7V8 (TP704),"5.0 V in, idle",−8.0 … −7.7 V,-8.0,-7.7,V,,,all,,rails.cir vneg_typ_v,-7.83,-7.83,PASS,manual,SYNTHETIC
+3.1-3V3,§3.1,+3V3 (TP706),"5.0 V in, idle",3.23 … 3.37 V,3.23,3.37,V,,,all,,XC6206 DS ± 2 %,,,OPEN,,
+3.1-3V3A,§3.1,+3V3A (TP707),"5.0 V in, idle",3.23 … 3.37 V,3.23,3.37,V,,,all,,XC6206 DS ± 2 %,,,OPEN,,
+3.1-1V1,§3.1,+1V1 RP2040 core (C641),"5.0 V in, idle",1.05 … 1.15 V,1.05,1.15,V,,,all,,RP2040 DS,,,OPEN,,
+3.1-8V2-4V5,§3.1,+8V2 at low input,"4.5 V in, LOW, 32 Ω, digital full scale",≥ 7.9 V,7.9,,V,,,all,,rails.cir vpos_low_v,,,OPEN,,
+3.1-7V8N-4V5,§3.1,−7V8 at low input,"4.5 V in, LOW, 32 Ω, digital full scale",≤ −7.4 V,,-7.4,V,,,all,,rails.cir vneg_low_v,,,OPEN,,
+3.2-U101,§3.2,Ripple at U101 pin 4 (+8V2),"idle and LOW 32 Ω full scale, 20 MHz BW",≤ 2 mV pp; no audio-band component,,2.0,mV pp,,,unit1,,TP,,,OPEN,,
+3.2-U601,§3.2,Ripple at U601 pin 3 (+5VA),"idle and LOW 32 Ω full scale, 20 MHz BW",≤ 2 mV pp,,2.0,mV pp,,,unit1,,TP,,,OPEN,,
+3.2-U702,§3.2,Ripple at U702 pin 3 (+3V3 regulator input),"idle and LOW 32 Ω full scale, 20 MHz BW",≤ 30 mV pp,,30.0,mV pp,,,unit1,,TP,,,OPEN,,
+3.2-U703,§3.2,Ripple at U703 pin 3 (+3V3A regulator input),"idle and LOW 32 Ω full scale, 20 MHz BW",≤ 10 mV pp,,10.0,mV pp,,,unit1,,TP,,,OPEN,,
+3.2-VRAW,§3.2,Ripple at VRAW+ / VRAW− (TP701 / TP702),"idle and LOW 32 Ω full scale, 20 MHz BW",≤ 10 mV pp,,10.0,mV pp,,,unit1,,negative_rail.cir ripple_typ_mv,,,OPEN,,
+3.3-1V1,§3.3,+1V1 ripple at C641 / C642 / C643,USB audio streaming 4 in / 2 out,≤ 30 mV pp,,30.0,mV pp,,,unit1,,TP,,,OPEN,,
+3.3-cold,§3.3,Cold starts that enumerate as the audio device,"off ≥ 5 s, on, wait 3 s, lsusb",100 of 100 (20 of 20 by hand),100.0,100.0,%,,,unit1,,10 §3.3,,,OPEN,,
+3.4-MCLK,§3.4,MCLK duty cycle (12.288 MHz),R623 / U601 pin 6,"12.288 MHz, duty 45 … 55 %",45.0,55.0,%,,,unit1,,10 §3.4,,,OPEN,,
+3.4-BCK,§3.4,BCK frequency,R624,3.072 MHz,,,MHz,,,unit1,,10 §3.4,,,OPEN,,
+3.4-LRCK,§3.4,LRCK frequency,R625,48 000 Hz ± 100 ppm,47995.2,48004.8,Hz,,,all,,TP,48001.2,48001.2,PASS,manual,SYNTHETIC
+3.4-XSMT,§3.4,DAC_XSMT level,R616 / R617,"0 V without playback stream, ≈ 3.2 V while playing",,,,,,unit1,,10 §3.4,,,OPEN,,
+3.5-fall,§3.5,Supervisor mute threshold (falling),"connector voltage, 32 Ω load, tone playing",3.93 … 4.02 V,3.93,4.02,V,,,unit1,,power_sequence.cir vth_fall_v,,,OPEN,,
+3.5-rise,§3.5,Supervisor un-mute threshold (rising),"connector voltage, after the 1 s delay",4.18 … 4.27 V,4.18,4.27,V,,,unit1,,power_sequence.cir vth_rise_v,,,OPEN,,
+3.5-chatter,§3.5,No chattering between the thresholds,0.05 V steps,no chattering (0.25 V hysteresis),,,,,,unit1,,10 §3.5,,,OPEN,,
+4.1,§4,Blank board shows the RPI-RP2 drive,data cable to the computer,RPI-RP2 appears,,,,,,all,,10 §4,,,OPEN,,
+4.2,§4,Enumeration after flashing,lsusb,"""bass-(inter)face prototype v1"", 1209:0001, UAC2, 2 out / 4 in, 24 bit, 48 kHz",,,,,,all,,10 §4,"enumerated, 1209:0001, UAC2 2 out / 4 in",,PASS,manual,SYNTHETIC
+4.3,§4,UART start-up log,"115 200 Bd, TP606","firmware 2.0.0, clocks 12.288 / 3.072 MHz / 48 kHz, usb: configured; no i2s: error",,,,,,all,,10 §4,,,OPEN,,
+4.4,§4,"Hub, USB 3 port, bus reset during playback",each operating system,works in all three cases,,,,,,unit1,,FO-7,,,OPEN,,
+4.5,§4,USB serial number differs between two units,lsusb -v,different,,,,,,unit1,,FW7,,,OPEN,,
+4.6,§4,DFU update with the case closed,dfu-util -e then UF2,audio device returns; on each OS,,,,,,unit1,,FW14,,,OPEN,,
+A1-100Hz,§5.1,Input impedance at 100 Hz,1 MΩ series resistor method,≥ 2 MΩ (design 2.3 MΩ ∥ 110 pF),2.0,,MΩ,,,unit1,,input_buffer.cir zin_100hz,,,OPEN,,
+A1-1kHz,§5.1,Input impedance at 1 kHz,1 MΩ series resistor method,≥ 1 MΩ,1.0,,MΩ,,,unit1,y,"[1], input_buffer.cir zin_1khz",1.9,1.9,PASS,manual,SYNTHETIC
+A2-min,§5.1,Gain at the 0 dB end,ch1 − ch2 − 5.0 dB,−0.1 … +0.2 dB,-0.1,0.2,dB,,,all,,gain_stage.cir gain_min_db,,,OPEN,,
+A2-max,§5.1,Maximum gain,ch1 − ch2 − 5.0 dB,39.5 … 41 dB,39.5,41.0,dB,,,all,y,"[1], gain_stage.cir gain_max_db",40.2,40.2,PASS,manual,SYNTHETIC
+A2-half,§5.1,Gain at 50 % rotation,ch1 − ch2 − 5.0 dB,20 … 30 dB,20.0,30.0,dB,,,unit1,,gain_stage.cir gain_half_db,,,OPEN,,
+A3,§5.1,Pad attenuation,ch1 pad on − pad off,−10.5 … −9.0 dB (design −9.7),-10.5,-9.0,dB,,,unit1,,gain_stage.cir pad_db,,,OPEN,,
+A4,§5.1,"EIN, input shorted, Gain max","20 Hz – 20 kHz unweighted, line out noise − gain",≤ −115 dBu (design −116.6),,-115.0,dBu,ein,A4,all,y,"[1, 21], input_noise.cir ein_short_dbu",-116.6,-116.61483729365969,PASS,auto (ein),A4__line-l__short-gain-max__spectrum.txt: -116.6 (largest line -109.3 dBu at 429 Hz)
+A5,§5.1,"EIN, 10 kΩ source, Gain max","20 Hz – 20 kHz unweighted, line out noise − gain",≤ −109.6 dBu,,-109.6,dBu,ein,A5,unit1,,input_noise.cir ein_10k_dbu,-111.1,-111.10791646244783,PASS,auto (ein),A5__line-l__10k-gain-max__spectrum.txt: -111.1 (largest line -103.8 dBu at 9765 Hz)
+A6,§5.1,Headroom above ADC full scale,"Gain 0 dB, 1 kHz (repeat 31 Hz, 4.5 V)",≥ 4.9 dB,4.9,,dB,,,unit1,y,"[3], gain_stage.cir headroom_db",,,OPEN,,
+A6-swing,§5.1,Clean swing at the buffer,"Gain 0 dB, 4.5 V supply",≥ 5.85 V peak (+14.6 dBu),5.85,,V peak,,,unit1,,gain_stage.cir vpk_lowrail,,,OPEN,,
+A7-10Hz,§5.1,"Frequency response, line out, 10 Hz re 1 kHz","sweep into bass input, Gain 0 and max",≥ −1 dB,-1.0,,dB,fr_rel@10,A7,unit1,y,"[1, 5], lf_response.cir line_10hz_db",-0.0194,-0.01940219314034408,PASS,auto (fr_rel@10),worst of 3: A7__line-l__gain-0__fr.txt: -0.01665; A7__line-l__gain-max__fr.txt: -0.0194; A7__line-r__gain-max__fr.txt: -0.0194
+A7-30Hz,§5.1,"Frequency response, line out, 30 Hz re 1 kHz","sweep into bass input, Gain 0 and max",≥ −0.25 dB,-0.25,,dB,fr_rel@30,A7,unit1,y,"[1, 5], lf_response.cir line_30hz_db",0.0001,9.999999999999996e-05,PASS,auto (fr_rel@30),worst of 3: A7__line-l__gain-0__fr.txt: 0.0001; A7__line-l__gain-max__fr.txt: 0.00015; A7__line-r__gain-max__fr.txt: 0.00015
+A7-20kHz,§5.1,"Frequency response, line out, 20 kHz re 1 kHz","sweep into bass input, Gain max",≥ −0.5 dB,-0.5,,dB,fr_rel@20000,A7,unit1,y,gain_stage.cir hf_20khz_max_db,-0.17,-0.16998893224035783,PASS,auto (fr_rel@20000),worst of 3: A7__line-l__gain-0__fr.txt: -0.1187; A7__line-l__gain-max__fr.txt: -0.17; A7__line-r__gain-max__fr.txt: -0.17
+A8-10Hz,§5.1,"Frequency response, headphones, 10 Hz re 1 kHz",32 Ω LOW and 300 Ω HIGH,≥ −1 dB,-1.0,,dB,fr_rel@10,A8,unit1,,lf_response.cir hp_*,-0.1089,-0.10894892434925688,PASS,auto (fr_rel@10),worst of 2: A8__hp-l__300r-high__fr.txt: -0.1089; A8__hp-l__32r-low__fr.txt: -0.1084
+A8-30Hz,§5.1,"Frequency response, headphones, 30 Hz re 1 kHz",32 Ω LOW and 300 Ω HIGH,≥ −0.25 dB,-0.25,,dB,fr_rel@30,A8,unit1,y,"[5], lf_response.cir hp_*",-0.00045,-0.00044692518699356336,PASS,auto (fr_rel@30),worst of 2: A8__hp-l__300r-high__fr.txt: -0.00045; A8__hp-l__32r-low__fr.txt: 0.000089
+A8-20kHz,§5.1,"Frequency response, headphones, 20 kHz re 1 kHz",32 Ω LOW and 300 Ω HIGH,≥ −0.2 dB,-0.2,,dB,fr_rel@20000,A8,unit1,,headphone_amp.cir hf_20khz_db,-0.5379,-0.5379120515765413,FAIL,auto (fr_rel@20000),worst of 2: A8__hp-l__300r-high__fr.txt: -0.3399; A8__hp-l__32r-low__fr.txt: -0.5379
+A8-peak,§5.1,Headphone response peaking above the 1 kHz level,"with 2.2 nF of cable, 20 Hz – 24 kHz",≤ 1 dB,,1.0,dB,fr_peak,A8,unit1,,headphone_amp.cir peak_db,0.001436,0.0014357645662213122,PASS,auto (fr_peak),worst of 2: A8__hp-l__300r-high__fr.txt: 0.0009; A8__hp-l__32r-low__fr.txt: 0.001436
+A9-ch1,§5.1,"Frequency response, recording ch1, 10 Hz re 1 kHz",sweep into bass input,≥ −1 dB,-1.0,,dB,fr_rel@10,A9:rec-ch1,unit1,,lf_response.cir adc1_10hz_db,-0.002109,-0.002109489661881171,PASS,auto (fr_rel@10),A9__rec-ch1__sweep__fr.txt: -0.002109
+A9-ch2,§5.1,"Frequency response, recording ch2, 10 Hz re 1 kHz",sweep into bass input,≥ −1 dB,-1.0,,dB,fr_rel@10,A9:rec-ch2,unit1,,lf_response.cir adc2_10hz_db,-0.0008,-0.0007999999999999999,PASS,auto (fr_rel@10),A9__rec-ch2__sweep__fr.txt: -0.0008
+A10-1kHz,§5.1,"THD+N, analog monitor path, 1 kHz","+4 dBu at line out, Gain 0 and +20 dB",≤ 0.01 %,,0.01,%,thdn_pct@1000,A10,unit1,y,"[3, 5], mute.cir thd_open_1k_pct",0.001516,0.0015164165762275971,PASS,auto (thdn_pct@1000),A10__line-l__1khz-p4dbu__spectrum.txt: 0.001516 | not used: A10__line-l__31hz-p4dbu__spectrum.txt (no test tone found near 1000 Hz)
+A10-31Hz,§5.1,"THD+N, analog monitor path, 31 Hz","+4 dBu at line out, Gain 0 and +20 dB",≤ 0.03 %,,0.03,%,thdn_pct@31,A10,unit1,,TP,0.008573,0.00857267588567806,PASS,auto (thdn_pct@31),A10__line-l__31hz-p4dbu__spectrum.txt: 0.008573 | not used: A10__line-l__1khz-p4dbu__spectrum.txt (no test tone found near 31 Hz)
+A11-line,§5.1,"THD at 31 Hz, line out, full level",4 V RMS at line out,≤ 0.03 %,,0.03,%,thd_pct@31,A11:line,unit1,,TP (N-21),0.01122,0.011220247612950976,PASS,auto (thd_pct@31),A11__line-l__31hz-4vrms__spectrum.txt: 0.01122
+A11-ch1,§5.1,"THD at 31 Hz, recording ch1",−1 dBFS,≤ −85 dB,,-85.0,dB,thd_db@31,A11:rec-ch1,unit1,,TP (N-21),-90.24,-90.23706689345352,PASS,auto (thd_db@31),A11__rec-ch1__31hz-m1dbfs__spectrum.txt: -90.24
+A12-noise,§5.1,"Line-out noise, analog path","Gain 0, input shorted, 20 Hz – 20 kHz unweighted",≤ −100 dBu,,-100.0,dBu,noise_dbu,A12,unit1,y,TP,-104.5,-104.52362851201441,PASS,auto (noise_dbu),A12__line-l__short-gain-0__spectrum.txt: -104.5 (largest line -138 dBu at 16393 Hz)
+A12-maxout,§5.1,Maximum clean line output (for A12-DR),"THD+N 0.1 %, 1 kHz",≥ +14.6 dBu,14.6,,dBu,,,unit1,,"[3], 10 §5.1 A12",,,OPEN,,
+A12-DR,§5.1,"Dynamic range, analog path",max clean output (≥ +14.6 dBu) − noise,≥ 110 dB,110.0,,dB,,,unit1,y,TP,,,OPEN,,
+A13-DR,§5.1,"Dynamic range, recording ch1 (PCM1808)",−60 dBFS method (or RMAA),≥ 95 dB(A),95.0,,dB(A),rmaa:dynamic_range_dba,A13,unit1,y,DS + allowance,98.4,98.4,PASS,auto (rmaa:dynamic_range_dba),A13__rec-ch1__ref-to-inst__rmaa.htm: 98.4 (A-weighted RMAA value)
+A13-THDN,§5.1,"THD+N, recording ch1","−1 dBFS 1 kHz, REW spectrum (RMAA value is A-weighted: fallback only)",≤ −85 dB,,-85.0,dB,thdn_db@1000|rmaa:thdn_dba,A13,unit1,y,DS + allowance,-88.1,-88.1,PASS,auto (rmaa:thdn_dba),A13__rec-ch1__ref-to-inst__rmaa.htm: -88.1 (A-weighted RMAA value)
+A14-THDN,§5.1,"THD+N, playback path to line out",−1 dBFS digital 1 kHz,≤ 0.01 %,,0.01,%,thdn_pct@1000,A14::tone,unit1,,DS + allowance,0.001234,0.0012341470793704981,PASS,auto (thdn_pct@1000),A14__line-l__1khz-m1dbfs-tone__spectrum.txt: 0.001234
+A14-noise,§5.1,"Line-out noise, digital silence",20 Hz – 20 kHz unweighted,≤ −95 dBu,,-95.0,dBu,noise_dbu,A14::silence,unit1,,DS + allowance,-101,-100.97850968478451,PASS,auto (noise_dbu),A14__line-l__silence__spectrum.txt: -101 (largest line -134.5 dBu at 9858 Hz)
+A15-HIGH,§5.1,"Headphone gain, HIGH",into 300 Ω,+1.5 … +2.3 dB,1.5,2.3,dB,,,unit1,,headphone_amp.cir gain_high_db,,,OPEN,,
+A15-LOW,§5.1,"Headphone gain, LOW",into 300 Ω,−10.8 … −9.8 dB,-10.8,-9.8,dB,,,unit1,,headphone_amp.cir gain_low_db,,,OPEN,,
+A15-300HIGH,§5.1,"Headphone level, 300 Ω, HIGH","digital full scale, Mix at USB, Volume max",2.5 … 2.7 V RMS,2.5,2.7,V RMS,,,all,,headphone_amp.cir v300_fs_rms,,,OPEN,,
+A15-32LOW,§5.1,"Headphone level, 32 Ω, LOW","digital full scale, Mix at USB, Volume max",0.5 … 0.6 V RMS,0.5,0.6,V RMS,,,all,,headphone_amp.cir v32_low_fs_rms,,,OPEN,,
+A15-THD31,§5.1,"Headphone THD at 31 Hz, digital full scale",32 Ω LOW and 300 Ω HIGH,≤ 0.1 %,,0.1,%,thd_pct@31,A15,unit1,,headphone_amp.cir thd_*_fs_31hz_pct,0.02335,0.02334659901654463,PASS,auto (thd_pct@31),A15__hp-l__32r-low-fs__dist.txt: 0.02335
+A16-32,§5.1,"Headphone output power, 32 Ω","both channels driven, THD ≤ 1 % at 31 Hz and 1 kHz",≥ 30 mW per ear (design 44),30.0,,mW,,,unit1,y,"[5, 8], headphone_amp.cir p32_sust_mw",41,41.0,PASS,manual,SYNTHETIC
+A16-300,§5.1,"Headphone output power, 300 Ω","both channels driven, THD ≤ 1 % at 31 Hz and 1 kHz",≥ 30 mW per ear (design 42),30.0,,mW,,,unit1,y,"[5, 8], headphone_amp.cir p300_sust_mw",39,39.0,PASS,manual,SYNTHETIC
+A16-150,§5.1,"Headphone output power, 150 Ω, HIGH","both channels driven, THD ≤ 1 %",record (design 55 mW),,,mW,,,unit1,,headphone_amp.cir,,,OPEN,,
+A17,§5.1,"Headphone noise, LOW","input shorted, Volume max, 32 Ω, 20 Hz – 20 kHz",≤ 5 µV,,5.0,µV,noise_uv,A17,unit1,y,headphone_amp.cir noise_low_uv,3.14,3.140130529633636,PASS,auto (noise_uv),A17__hp-l__32r-low-short__spectrum.txt: 3.14 (largest line -141.6 dBu at 18984 Hz)
+A18-HP,§5.1,DC offset at the headphone jack (magnitude),M on 200 mV,≤ 25 mV (typ. ≤ 4 mV),,25.0,mV,,,unit1,,dc_offset.cir,,,OPEN,,
+A18-step,§5.1,Offset step when HIGH / LOW is switched,M on 200 mV,≤ 0.5 mV,,0.5,mV,,,unit1,,dc_offset.cir,,,OPEN,,
+A18-line,§5.1,DC offset at the line outputs (magnitude),M on 200 mV,≤ 10 mV,,10.0,mV,,,unit1,,dc_offset.cir,,,OPEN,,
+A19,§5.1,Line output level into 10 kΩ,open circuit vs 10 kΩ,−0.8 … 0 dB (design −0.57),-0.8,0.0,dB,,,unit1,,"[10], lf_response.cir line_level_db",,,OPEN,,
+A20-level,§5.1,DI output level re buffer,XLR into 1.2 kΩ,−22 … −19.5 dB (design −20.8),-22.0,-19.5,dB,,,unit1,,"[12], lf_response.cir di_*",,,OPEN,,
+A20-Zout,§5.1,DI source impedance per leg,1.2 kΩ load vs open,120 … 220 Ω,120.0,220.0,Ω,,,unit1,,lf_response.cir di_*,,,OPEN,,
+A20-30Hz,§5.1,"DI frequency response, 30 Hz re 1 kHz",into 1.2 kΩ,≥ −0.5 dB,-0.5,,dB,fr_rel@30,A20,unit1,,lf_response.cir di_*,-0.02171,-0.021710027430916323,PASS,auto (fr_rel@30),A20__xlr__1k2-load__fr.txt: -0.02171
+A21,§5.1,DI with 48 V phantom power,"highest input level, with and without phantom",THD recorded both ways; clamp reservoir halves share 48 V within ± 5 V,,,,,,unit1,,04 §5 (R2-7),,,OPEN,,
+A22,§5.1,"Mono centring, L vs R",1 kHz at headphones and line outputs,|L − R| ≤ 0.5 dB,,0.5,dB,,,unit1,,[2],0.1,0.1,PASS,manual,SYNTHETIC
+A23-USB,§5.1,"Mix leakage, Mix fully at USB",31 Hz into the bass input,≤ −55 dB (design −63.5),,-55.0,dB,,,unit1,,lf_response.cir mix_leak_31hz_db,,,OPEN,,
+A23-DACoff,§5.1,"Mix leakage, DAC stopped",computer end of Mix,≤ −20 dB (design −20.9),,-20.0,dB,,,unit1,,lf_response.cir mix_leak_dacoff_db,,,OPEN,,
+A24,§5.1,Line mute by the headphone jack,"1 kHz, headphone plug inserted",≥ 70 dB attenuation,70.0,,dB,,,all,,"[9], mute.cir mute_line_db",,,OPEN,,
+A25-36,§5.1,Meter LED 1 threshold,"steady 100 Hz, level on ch1",−36.8 … −35.4 dBFS,-36.8,-35.4,dBFS,,,unit1,,meter_detector.cir thr1_dbfs,,,OPEN,,
+A25-24,§5.1,Meter LED 2 threshold,"steady 100 Hz, level on ch1",−24.6 … −23.4 dBFS,-24.6,-23.4,dBFS,,,unit1,,meter_detector.cir thr2_dbfs,,,OPEN,,
+A25-12,§5.1,Meter LED 3 threshold,"steady 100 Hz, level on ch1",−12.6 … −11.6 dBFS,-12.6,-11.6,dBFS,,,unit1,,meter_detector.cir thr3_dbfs,,,OPEN,,
+A25-6,§5.1,Meter LED 4 (amber) threshold,"steady 100 Hz, level on ch1",−6.6 … −5.6 dBFS,-6.6,-5.6,dBFS,,,unit1,,meter_detector.cir thr4_dbfs,,,OPEN,,
+A25-1,§5.1,Meter LED 5 (clip) threshold,"steady 100 Hz, level on ch1",−1.3 … −0.7 dBFS,-1.3,-0.7,dBFS,,,unit1,,meter_detector.cir thr5_dbfs,,,OPEN,,
+A25-hold,§5.1,Clip LED hold time,tone burst,0.5 … 1.0 s,0.5,1.0,s,,,unit1,,meter_detector.cir clip_hold_s,,,OPEN,,
+A25-release,§5.1,Meter release time,tone burst,0.2 … 0.5 s,0.2,0.5,s,,,unit1,,meter_detector.cir release_s,,,OPEN,,
+A25-slap,§5.1,Single 0.25 ms half-sine slap peak shown,capture error,−1 … +0.5 dB,-1.0,0.5,dB,,,unit1,,"[4], meter_detector.cir slap_capture_db",,,OPEN,,
+A26,§5.1,Loopback channels 3 / 4,"tone + bass, Mix at centre",what is heard is recorded; DAC full scale reads −0.96 dBFS on ch3 / 4,,,dBFS,,,unit1,,"[16], 04 §2",,,OPEN,,
+N1-spur,§5.2,Idle tones on ch1 / ch2,"input shorted, 64 k FFT, with and without a −1 dBFS playback tone",no spur above −110 dBFS,,-110.0,dBFS,spur_dbfs,N1:rec,unit1,,TP (pcb A2-3),-123.9,-123.856,PASS,auto (spur_dbfs),N1__rec-ch1__short__spectrum.txt: -123.9 (at 1000 Hz)
+N1-floor,§5.2,Noise floor change ch1 / ch2 when the other converter carries a tone,64 k FFT,< 1 dB,,1.0,dB,,,unit1,,TP,,,OPEN,,
+N2,§5.2,Meter-into-monitor crosstalk,"Mix at USB, Volume max, 31 Hz cycling all LEDs",no LED-switching artefacts above −100 dBu beyond the tone leakage,,-100.0,dBu,,,unit1,,TP (L6),,,OPEN,,
+N3,§5.2,ADC clock jitter: floor rise with a −1 dBFS 10 kHz tone,"ch1, 20 Hz – 5 kHz",< 3 dB,,3.0,dB,,,unit1,,TP (FW1),,,OPEN,,
+N4,§5.2,DAC-side spurs at the line output,digital silence and −1 dBFS 10 kHz,no 1 kHz or 48 kHz-related tone above −100 dBu (stimulus and its harmonics excluded),,-100.0,dBu,spur_dbu+stim,N4,unit1,,TP (FO-6),-112.2,-112.24600000000001,PASS,auto (spur_dbu+stim),N4__line-l__10khz-m1dbfs-tone__spectrum.txt: -112.2 (at 1000 Hz; stimulus 10000 Hz and harmonics excluded)
+N5,§5.2,USB whine and switching tones,"line out and 32 Ω LOW, Volume max, input shorted, streaming",no spur above −105 dBu; nothing audible,,-105.0,dBu,spur_dbu,N5,unit1,,TP [21],-114.2,-114.20400000000001,PASS,auto (spur_dbu),N5__line-l__short-streaming__spectrum.txt: -114.2 (at 1000 Hz)
+N6,§5.2,Ground loop hum,earthed PC and earthed monitors on TS cables,hum below −90 dBu (or set-up documented),,-90.0,dBu,spur_dbu,N6,unit1,,TP (P7),-96.03,-96.035,PASS,auto (spur_dbu),N6__line-l__earthed-monitors__spectrum.txt: -96.03 (at 50 Hz)
+N7,§5.2,DI ground lift,DI into a mixer that also sees the PC ground,GND / LIFT quiet or LIFT removes the hum,,,,,,unit1,,10 §5.2,,,OPEN,,
+5.3-plugin-hp,§5.3,"Pop at USB plug-in, headphones",32 Ω,≤ 30 mV,,30.0,mV,,,all,,power_sequence.cir pop_up_mv,,,OPEN,,
+5.3-plugin-line,§5.3,"Pop at USB plug-in, line out",10 kΩ,≤ 30 mV,,30.0,mV,,,all,,power_sequence.cir pop_line_up_mv,,,OPEN,,
+5.3-unmute,§5.3,Un-mute delay after +5V is up,scope single shot,0.7 … 1.5 s,0.7,1.5,s,,,all,,power_sequence.cir t_unmute_s,,,OPEN,,
+5.3-pull-mute,§5.3,Mute after +5V falls below 3.9 V,USB pulled,≤ 1 ms,,1.0,ms,,,unit1,,power_sequence.cir t_mute_ms,,,OPEN,,
+5.3-pull-hp,§5.3,"Pop at USB pull, headphones",32 Ω,≤ 30 mV,,30.0,mV,,,unit1,,power_sequence.cir pop_down_mv,,,OPEN,,
+5.3-pull-line,§5.3,"Pop at USB pull, line out",10 kΩ,≤ 0.3 mV,,0.3,mV,,,unit1,,power_sequence.cir pop_line_down_mv,,,OPEN,,
+5.3-hp-mute,§5.3,Line mute closes after headphone insertion,scope single shot,≤ 5 ms,,5.0,ms,,,all,,power_sequence.cir t_line_mute_ms,,,OPEN,,
+5.3-hp-unmute,§5.3,Line mute opens after headphone removal,scope single shot,20 … 200 ms,20.0,200.0,ms,,,all,,power_sequence.cir t_line_unmute_ms,,,OPEN,,
+5.3-bass,§5.3,Bass plug in / out,listen and scope,no thump,,,,,,unit1,,[14],,,OPEN,,
+5.3-stream,§5.3,Playback stream open / close,"Mix at centre, bass playing",no click; bass level step ≤ 0.5 dB,,0.5,dB,,,unit1,,firmware review M-8,,,OPEN,,
+5.3-dfu,§5.3,"DFU detach, watchdog reset, suspend / resume",during playback,no click; DAC_XSMT low before the clocks stop,,,,,,unit1,,FW6,,,OPEN,,
+5.3-supervisor,§5.3,Supervisor mute during playback,PS ramp below 3.9 V,no click,,,,,,unit1,,FW6,,,OPEN,,
+5.4-idle,§5.4,"Idle current, no headphones",4.5 V and 5.0 V at the connector,≤ 382 mA (typ. 243 mA),,382.0,mA,,,all,,[18],251,251.0,PASS,manual,SYNTHETIC
+5.4-idle-power,§5.4,Idle power,5.0 V at the connector,record (design 1.21 W),,,W,,,all,y,[18],1.25,1.25,RECORDED,manual,SYNTHETIC
+5.4-low32,§5.4,"Current, LOW, 32 Ω, digital full scale",4.5 V,≤ 500 mA,,500.0,mA,,,unit1,,[19],,,OPEN,,
+5.4-high150,§5.4,"Current, HIGH, 150 Ω, digital full scale",4.5 V,≤ 500 mA,,500.0,mA,,,unit1,,[19],,,OPEN,,
+5.4-high300clip,§5.4,"Current, HIGH, 300 Ω, hard clipping",4.5 V,≤ 500 mA,,500.0,mA,,,unit1,,[19],,,OPEN,,
+5.4-high150clip,§5.4,"Current, HIGH, 150 Ω, hard clipping",4.5 V,record (known up to 536 mA worst case; S1),,,mA,,,unit1,,"[19], S1",,,OPEN,,
+5.4-pad,§5.4,"Extra current, pad on, input at the buffer limit",4.5 V,record (≈ +13 mA),,,mA,,,unit1,,R2-2,,,OPEN,,
+5.4-short-temp,§5.4,"Temperature, both HP outputs shorted, 10 min","2 A charger, NJM4556AD and 100 Ω resistors",≤ 85 °C; no damage,,85.0,°C,,,unit1,,P1,,,OPEN,,
+5.4-box-temp,§5.4,Box surface temperature,same test at ~25 °C room,≤ 43 °C,,43.0,°C,,,unit1,,TP (EN IEC 62368-1),,,OPEN,,
+5.4-suspend,§5.4,USB suspend current,computer asleep,record (≈ 0.24 A; known deviation),,,mA,,,unit1,,FO-4b,,,OPEN,,
+5.4-powerbank,§5.4,"Power banks, 1 hour idle",two common banks,bank does not switch off,,,,,,unit1,y,[20],"yes, two banks, 1 h",,PASS,manual,SYNTHETIC
+5.4-standalone,§5.4,"Standalone, charger only",bass into headphones and line,bass audible; DAC_XSMT 0 V,,,,,,unit1,y,[7],,,OPEN,,
+6.1,§6.1,Six joints over the slot ledge,"before boxing, closed box, plugs pressed, after final screws",every reading within 10 % of the first; none below 1 Ω,,,,,,all,,08 §3.2,,,OPEN,,
+6.2-panels,§6.2,Bonding front screw – profile – rear screw,M 200 Ω,< 1 Ω,,1.0,Ω,,,all,,[33],,,OPEN,,
+6.2-sleeves,§6.2,Jack sleeves and USB-C shell to the box,M 200 Ω,< 1 Ω each,,1.0,Ω,,,all,,[33],,,OPEN,,
+6.2-xlr,§6.2,XLR pin 1 to box,GND / LIFT switch,< 1 Ω at GND; open at LIFT,,,,,,all,,[12],,,OPEN,,
+6.3-J902,§6.3,J902 socket fit,before soldering,socket entered the 0.70 mm holes (or reamed),,,,,,all,,enclosure review n8,,,OPEN,,
+6.3-seat,§6.3,Board seat,assembly guide §7.3,panel flush; paper slides above and below the board,,,,,,all,,09 §7.3,,,OPEN,,
+6.3-usbc,§6.3,USB-C plug latching through the slot,five different cables,all latch and hold a light pull,,,,,,all,,08 §5,,,OPEN,,
+6.3-jacks,§6.3,Bass cable retention and tipping,cable pulled down,holds firmly; unit does not tip,,,,,,all,,[22],,,OPEN,,
+6.3-knobs,§6.3,Knobs,turning,turn freely; no rubbing,,,,,,all,,CE §2,,,OPEN,,
+6.3-leds,§6.3,LED visibility,daylight at a desk,all six clearly visible,,,,,,all,,R2-4,,,OPEN,,
+6.3-toggles,§6.3,Toggle orientation,lever up,up = −10 dB / HIGH as printed,,,,,,all,,C-E06,,,OPEN,,
+6.3-edges,§6.3,Edges,hand check,no sharp panel edge or profile burr,,,,,,all,,[33],,,OPEN,,
+6.3-feet,§6.3,Feet,cable pulled sideways,box does not slide,,,,,,all,,SPEC Compact,,,OPEN,,
+FW1,§7,ADC noise with a 10 kHz tone (= N3),ch1,floor rise < 3 dB,,3.0,dB,,,unit1,,FW1,,,OPEN,,
+FW2,§7,MCLK / BCK / LRCK (§3.4),scope,"frequencies correct, duty 45 – 55 %",,,,,,unit1,,FW2,,,OPEN,,
+FW3,§7,Playback feedback format per host,10 min playback,"wMaxPacketSize 3 on macOS, 4 on Linux / Windows; no clicks",,,,,,unit1,,FW3,,,OPEN,,
+FW4,§7,4-channel capture accepted by class drivers,Windows and macOS,device without warning sign,,,,,,unit1,,FW4,,,OPEN,,
+FW5,§7,PCM1808 start-up,"20 power cycles, charger and computer",no re-lock line on UART; channels aligned,,,,,,unit1,,FW5,,,OPEN,,
+FW6,§7,Clicks at stream / power events (§5.3),scope on DAC_XSMT,none audible,,,,,,unit1,,FW6,,,OPEN,,
+FW7,§7,Boot from the Puya flash; serial numbers differ,two units,both pass,,,,,,all,,FW7,,,OPEN,,
+FW8,§7,"10 min record + playback per system, loop-back latency",DAW,no drop-outs; latency ≈ 4 ms in / 6.5 ms out,,,ms,,,unit1,,FW8,,,OPEN,,
+FW9,§7,USB IDs,lsusb,test IDs 1209:0001 / 0002 noted; to be replaced before a unit leaves the bench,,,,,,unit1,,FW9,,,OPEN,,
+FW10,§7,X601 / R629 not fitted,visual,empty,,,,,,unit1,,FW10,,,OPEN,,
+FW11,§7,"i2s.c, main.c, TinyUSB callbacks on hardware",UART log,clean log; SWD available,,,,,,unit1,,FW11,,,OPEN,,
+FW13,§7,+3V3 branch idle current with / without firmware,blank vs running flash,record (budget 38 mA typ.),,,mA,,,unit1,,FW13,,,OPEN,,
+FW14,§7,DFU on each OS (§4 step 6),case closed,update works,,,,,,unit1,,FW14,,,OPEN,,
+FW15,§7,UART statistics during 10 min playback + recording,UART,"restart / resync / short / stall = 0; loop max < 1500 µs, never > 3000 µs",,,,,,unit1,,FW15,,,OPEN,,
+FW16,§7,Sleep / wake the computer during playback,listen at the monitor output,streams resume; no click beyond the soft XSMT edges,,,,,,unit1,,FW16,,,OPEN,,
+FO-8,§7,Channel naming in the DAW,DAW input list,"ch1 Bass, ch2 Bass pre-gain, ch3 / 4 loopback",,,,,,unit1,,FO-8,,,OPEN,,
+8-EMC,§8,EMC pre-compliance,docs/12_compliance.md §5,done and passed with margin before any hand-over,,,,,,unit1,,[33–35],,,OPEN,,

@@ -1,0 +1,91 @@
+* bass-(inter)face prototype v1 - DC offset budget of the monitor path (open item O13)                              2026-11-20
+* SPEC [14]: no pops when plugging headphones or flipping a switch; [5]: no DC in the headphones.
+* DC-coupled chain: buffer -> pad resistor -> gain stage (DC gain 1) -> Mix pot -> mix follower -> Volume pot -> volume follower ->
+* line output; headphone divider 6.8k / (2.2k + 100 uF) -> NJM4556A x 1.26 -> 5 ohm -> jack.
+* Worst case: every OPA1679 at +2 mV (max), DAC output at +5 mV or -5 mV (assumption A56: not specified by TI), Mix at the worst end, NJM4556A VIO 6 mV, IB 500 nA, IIO 60 nA (max);
+* typical: 0.5 mV, 0, 0.5 mV, 50 nA, 5 nA.  The 100 uF in the shunt leg makes the DC source resistance of the headphone
+* amplifier 6.8 kohm in BOTH switch positions, and Rf || Rg = 6.82 kohm matches it: the bias current cancels, only IIO remains.
+* Limits in limits.json:
+*   hp_high_worst_mv <= 25, hp_low_worst_mv <= 25     [5, 14]: |offset| at the headphone jack (architecture 5.1: about 25 mV maximum)
+*   hp_step_worst_mv <= 0.5                           [14], O13: change of the offset when the gain toggle is flipped
+*   hp_ib_mv <= 0.7                                   O13: share of the bias currents (IB 500 nA, IIO 60 nA) in the headphone offset
+*   hp_typ_mv <= 4                                    typical offset
+*   line_worst_mv <= 10                               [14]: |offset| at a line output (680 ohm source)
+*   mixpot_worst_mv <= 12, volpot_worst_mv <= 8       DC across the Mix and Volume pots (no wiper current: CMOS inputs)
+.include models.inc
+.param vo=2m vdac=5m vn4=6m ibp=530n ibn=470n rswl=1g mixb=0
+Vp vp 0 8.27
+Vn vn 0 -7.87
+Vhp vhp 0 8.1
+Vhn vhn 0 -7.7
+R103 hiz 0 2.31meg
+X1 hiz buf buf vp vn OPAMP vos={vo}
+R106 buf pad 680
+Rpadx pad 0 1g
+X2 pad inv bass vp vn OPAMP vos={vo}
+R108 inv bass 68.75k
+R109 inv gc 680
+C104 gc 0 200u
+Vdac dac 0 {vdac}
+Rdac dac dacl 47
+Rm1 bass mixw {(1-mixb)*100k+20}
+Rm2 mixw dacl {mixb*100k+20}
+R301 mixw 0 1meg
+X3 mixw mixl mixl vp vn OPAMP vos={vo}
+Rv1 mixl volw 20
+Rv2 volw 0 50k
+R305 volw 0 1meg
+X4 volw vol vol vp vn OPAMP vos={vo}
+R501 vol line 680
+Rll line 0 10k
+R309 vol hpg 6.8k
+R310 hpg hpgc 2.2k
+C303 hpgc hpsw 100u
+R311 hpsw 0 1meg
+Rsw hpsw 0 {rswl}
+* NJM4556A with separate bias currents (IB +/- IIO / 2), flowing out of the inputs (PNP input stage)
+Ibp 0 hpg {ibp}
+Ibn 0 nl {ibn}
+X5 hpg nl ol vhp vhn NJM4556 vos={vn4} ib=0
+R401 ol nl 8.6k
+R403 nl 0 33k
+R404 ol hp 5
+Rlh hp 0 32
+.control
+* Mix fully "computer", DAC offset with the same sign as the op-amp offsets: largest output offset
+op
+let hp_high_worst_mv = abs(v(ol))*1000
+let line_worst_mv = abs(v(line))*1000*10680/10000
+let volpot_worst_mv = abs(v(mixl))*1000
+print hp_high_worst_mv line_worst_mv volpot_worst_mv
+alterparam rswl=1m
+reset
+op
+let hp_low_worst_mv = abs(v(ol))*1000
+let hp_step_worst_mv = abs(op1.v(ol) - v(ol))*1000
+print hp_low_worst_mv hp_step_worst_mv
+* DAC offset with the opposite sign: largest DC across the Mix pot
+alterparam vdac=-5m
+reset
+op
+let mixpot_worst_mv = abs(v(bass)-v(dacl))*1000
+print mixpot_worst_mv
+* bias-current share alone
+alterparam vo=0
+alterparam vdac=0
+alterparam vn4=0
+reset
+op
+let hp_ib_mv = abs(v(ol))*1000
+print hp_ib_mv
+* typical
+alterparam vo=0.5m
+alterparam vn4=0.5m
+alterparam ibp=52n
+alterparam ibn=48n
+reset
+op
+let hp_typ_mv = abs(v(ol))*1000
+print hp_typ_mv
+.endc
+.end

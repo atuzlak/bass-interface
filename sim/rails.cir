@@ -1,0 +1,72 @@
+* bass-(inter)face prototype v1 - capacitance multipliers: +8V2 / -7V8 at typical and worst-case load, ripple rejection   2026-11-20
+* SPEC [3] headroom, [21] noise.  Open items O6 (multipliers sized for the real load), O14 / R-M3 (rail voltage at worst-case load,
+* headroom taken at the low end).
+* Positive: VBOOST -> ferrite (0.2 ohm) -> VRAW_P -> MMBT3904 follower, base filter 220 ohm + 470 uF.  Negative: SS8550, same.
+* Load on each rail: typical 21 mA (2 x OPA1679 16 mA, TL072 2.8 mA, mute bias, dividers 2 mA); maximum 45 mA
+* (quiescent maximum 27 mA + signal currents of the followers with the line mute closed, pad, DI and ADC dividers: 18 mA average).
+* Corners:  typ  = VBOOST 9.047 V, VRAW_N -8.60 V, 27 C, typical transistors, 21 mA
+*           low  = VBOOST 8.83 V (-2.4 %: 1.230 V reference and two 1 % resistors), VRAW_N -8.25 V, 0 C, minimum-gain transistors, 45 mA
+*           high = VBOOST 9.27 V, VRAW_N -8.90 V, 50 C, typical transistors, 15 mA
+* Limits in limits.json:
+*   vpos_typ_v 8.1 ... 8.4, vneg_typ_v -8.0 ... -7.7      O14: nominal rails (architecture: +8.2 / -7.8 V)
+*   vpos_low_v >= 7.9, vneg_low_v <= -7.40                O14 / R-M3: low end used for the headroom limits (sim decks run at +7.9 / -7.4 V)
+*   vpos_high_v <= 8.7, vneg_high_v >= -8.4               high end (used for the ADC clamp and dissipation checks)
+*   pq_low_mw <= 100                                      O6: dissipation of a pass transistor at 45 mA (SOT-23: 200 mW at 50 C)
+*   psrr_100hz_db >= 30, psrr_1khz_db >= 50, psrr_1m2_db >= 40    [21]: rejection of raw-rail ripple on +8V2 (audio band; switching frequency)
+.include models.inc
+.param vb=9.047 vrn=-8.60 il=21m
+.model QN NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=416.4 NE=1.259 ISE=6.734f IKF=66.78m XTB=1.5 BR=.7371 RC=1 CJC=3.638p CJE=4.493p TF=301.2p RB=10)
+Vb vboost 0 dc {vb} ac 1
+Rfb vboost vrawp 0.2
+C711 vrawp 0 16u
+R720 vrawp cmbp 220
+C721 cmbp 0 470u
+Rc721 cmbp cmx 0.15
+Q701 vrawp cmbp vp MMBT3904
+C722 vp 0 16u
+Ilp vp 0 {il}
+Vrn vrawn 0 {vrn}
+R722 vrawn cmbn 220
+C724 0 cmbn 470u
+Q702 vrawn cmbn vn SS8550
+C725 0 vn 16u
+Iln 0 vn {il}
+.control
+op
+let vpos_typ_v = v(vp)
+let vneg_typ_v = v(vn)
+print vpos_typ_v vneg_typ_v
+ac dec 20 10 3meg
+meas ac p100 find vdb(vp) at=100
+meas ac p1k find vdb(vp) at=1k
+meas ac p1m2 find vdb(vp) at=1.2meg
+let psrr_100hz_db = -p100
+let psrr_1khz_db = -p1k
+let psrr_1m2_db = -p1m2
+print psrr_100hz_db psrr_1khz_db psrr_1m2_db
+* --- high corner
+alterparam vb=9.27
+alterparam vrn=-8.90
+alterparam il=15m
+reset
+set temp=50
+op
+let vpos_high_v = v(vp)
+let vneg_high_v = v(vn)
+print vpos_high_v vneg_high_v
+* --- low corner: minimum-gain transistors
+altermod @MMBT3904[bf]=110
+altermod @MMBT3904[ikf]=45m
+altermod @SS8550[bf]=120
+alterparam vb=8.83
+alterparam vrn=-8.25
+alterparam il=45m
+reset
+set temp=0
+op
+let vpos_low_v = v(vp)
+let vneg_low_v = v(vn)
+let pq_low_mw = (v(vrawp)-v(vp))*45
+print vpos_low_v vneg_low_v pq_low_mw
+.endc
+.end

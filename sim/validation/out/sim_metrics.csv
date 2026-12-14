@@ -1,0 +1,92 @@
+id,condition,quantity,unit,nominal,min,median,max,n_mc,kind,allowance,allowance_type,target,target_lo,target_hi,source
+2.2-idle,,"Idle input current after start-up, 5.0 V",mA,254.8981,238.6941,269.4248,316.3263,100,band,0.05,rel,≤ 380 mA (typ. 243 mA),,380,supply
+2.2-peak,,"Start-up input current peak, 5.0 V",mA,384.5981,349.1163,401.7305,444.5239,100,band,0.1,rel,≤ 500 mA (sim 371 mA),,500,supply (behavioural converter)
+2.2-rails,,Rails within 2 % after plug-in,s,0.6576227,0.5913278,0.684887,0.7285504,100,band,0.15,rel,≤ 1.0 s,,1,supply
+3.1-7V8N,,−7V8 rail at idle,V,-7.82206,-8.009342,-7.791963,-7.672418,100,band,0.05,abs,−8.0 … −7.7 V,-8,-7.7,supply
+3.1-8V2,,+8V2 rail at idle,V,8.249736,8.093176,8.223367,8.405504,100,band,0.05,abs,8.1 … 8.4 V,8.1,8.4,supply
+3.5-fall,,"Supervisor mute threshold at the connector (falling, 32 Ω tone)",V,3.95419,3.908614,3.964561,4.03362,100,band,0.03,abs,3.93 … 4.02 V,3.93,4.02,pop + supply
+3.5-rise,,Supervisor un-mute threshold at the connector (rising),V,4.192431,4.141172,4.200331,4.268801,100,band,0.03,abs,4.18 … 4.27 V,4.18,4.27,pop + supply
+5.3-hp-mute,,Line mute closes after headphone insertion,ms,2.447,2.346,2.4525,2.747,100,band,0.25,rel,≤ 5 ms,,5,pop
+5.3-hp-unmute,,Line mute opens after headphone removal,ms,92.299,82.682,92.8775,101.005,100,band,0.15,rel,20 … 200 ms,20,200,pop
+5.3-pull-mute,,Mute after +5V falls below 3.89 V,ms,0.298,0.26,0.347,0.354,100,band,0.25,rel,≤ 1 ms,,1,pop
+5.3-unmute,,Un-mute delay after +5V is up,s,1.02393,0.9094108,1.028405,1.129784,100,band,0.1,rel,0.7 … 1.5 s,0.7,1.5,pop
+5.4-high150,,"Current, HIGH, 150 Ω, digital full scale, 4.5 V",mA,350.3914,330.3416,366.2315,421.1904,100,band,0.05,rel,≤ 500 mA,,500,supply
+5.4-high150clip,,"Current, HIGH, 150 Ω, hard clipping, 4.5 V",mA,379.2219,355.8033,393.704,452.1026,100,band,0.05,rel,record (known up to 536 mA worst case; S1),,,supply
+5.4-high300clip,,"Current, HIGH, 300 Ω, hard clipping, 4.5 V",mA,338.7526,317.8494,353.9987,408.9539,100,band,0.05,rel,≤ 500 mA,,500,supply
+5.4-idle,4v5,"Idle current, no headphones",mA,275.4778,258.0343,290.9785,341.6703,100,band,0.05,rel,≤ 382 mA (typ. 243 mA),,382,supply
+5.4-idle,5v0,"Idle current, no headphones",mA,254.8981,238.6941,269.4248,316.3263,100,band,0.05,rel,≤ 382 mA (typ. 243 mA),,382,supply
+5.4-idle-power,,Idle power at 5.0 V,W,1.27449,1.19347,1.347124,1.581631,100,band,0.05,rel,record (design 1.21 W),,,supply
+5.4-low32,,"Current, LOW, 32 Ω, digital full scale, 4.5 V",mA,352.5444,332.9129,368.4253,423.6509,100,band,0.05,rel,≤ 500 mA,,500,supply
+A1-100Hz,,Input impedance at 100 Hz,MΩ,2.277175,2.262091,2.277213,2.291725,100,band,0.05,rel,≥ 2 MΩ (design 2.3 MΩ ∥ 110 pF),2,,"ac r1 (device only, after the cable)"
+A1-1kHz,,Input impedance at 1 kHz,MΩ,1.21461,1.140921,1.223118,1.293861,100,band,0.05,rel,≥ 1 MΩ,1,,ac r1
+A12-DR,,"Dynamic range, analog path (max out − noise)",dB,129.6621,127.9419,128.6756,129.6621,100,band,1,abs,≥ 110 dB,110,,derived
+A12-maxout,,Maximum clean line output (THD 0.1 %),dBu,14.63576,14.4497,14.6057,14.83813,100,band,0.3,abs,≥ +14.6 dBu,14.6,,thd bisection
+A12-maxout,31hz,Maximum clean line output (THD 0.1 %),dBu,14.63474,14.4293,14.59605,14.83702,100,band,0.3,abs,≥ +14.6 dBu,14.6,,thd bisection
+A12-noise,short-gain-0,"Line-out noise, Gain 0, input shorted, 20 Hz – 20 kHz",dBu,-115.0263,-115.0263,-114.0574,-113.4642,100,band,1,abs,≤ −100 dBu,,-100,noise
+A12-noise(A),short-gain-0,"Line-out noise, Gain 0, A-weighted",dBu(A),-117.1805,-117.1805,-116.2933,-115.7448,100,band,1,abs,,,,noise
+A15-300HIGH,,"Headphone level 300 Ω HIGH, digital full scale",V RMS,2.58639,2.577036,2.586923,2.594214,100,band,0.03,rel,2.5 … 2.7 V RMS,2.5,2.7,hp 31 Hz
+A15-32LOW,,"Headphone level 32 Ω LOW, digital full scale",V RMS,0.5598281,0.552055,0.5607931,0.5675621,100,band,0.03,rel,0.5 … 0.6 V RMS,0.5,0.6,hp 31 Hz
+A15-HIGH,,"Headphone gain HIGH (jack / volume follower, 300 Ω)",dB,1.804861,1.773363,1.806648,1.831105,100,band,0.2,abs,+1.5 … +2.3 dB,1.5,2.3,ac r1
+A15-LOW,,Headphone gain LOW (300 Ω),dB,-10.37267,-10.48521,-10.36057,-10.25334,100,band,0.2,abs,−10.8 … −9.8 dB,-10.8,-9.8,ac r4
+A16-150,,"Headphone output power 150 Ω HIGH, THD 1 % (31 Hz and 1 kHz), both channels",mW,56.7276,49.77213,53.93388,57.97333,100,band,0.05,rel,record (design 55 mW),,,hp bisection
+A16-150,31hz,"Headphone output power 150 Ω HIGH, THD 1 % (31 Hz and 1 kHz), both channels",mW,56.7276,49.77213,53.93388,57.97333,100,band,0.05,rel,record (design 55 mW),,,hp bisection
+A16-300,,"Headphone output power 300 Ω HIGH, THD 1 % (31 Hz and 1 kHz), both channels",mW,44.27417,38.85275,42.2143,45.23551,100,band,0.05,rel,≥ 30 mW per ear (design 42),30,,hp bisection
+A16-300,31hz,"Headphone output power 300 Ω HIGH, THD 1 % (31 Hz and 1 kHz), both channels",mW,44.27417,38.85275,42.2143,45.23551,100,band,0.05,rel,≥ 30 mW per ear (design 42),30,,hp bisection
+A16-32,,"Headphone output power 32 Ω HIGH, THD 1 % (31 Hz and 1 kHz), both channels",mW,40.81987,36.12589,38.85211,41.73183,100,band,0.05,rel,≥ 30 mW per ear (design 44),30,,hp bisection
+A16-32,31hz,"Headphone output power 32 Ω HIGH, THD 1 % (31 Hz and 1 kHz), both channels",mW,40.81987,36.12589,38.85211,41.73183,100,band,0.05,rel,≥ 30 mW per ear (design 44),30,,hp bisection
+A17,32r-low-short,"Headphone noise LOW, 32 Ω, 20 Hz – 20 kHz",µV,2.437398,2.433259,2.445052,2.460698,100,band,0.12,rel,≤ 5 µV,,5,noise
+A17(A),32r-low-short,"Headphone noise LOW, 32 Ω, A-weighted",µV,1.922616,1.918495,1.927835,1.940007,100,band,0.12,rel,,,,noise
+A18-HP,,DC offset at the headphone jack (magnitude),mV,0.0256302,0.0256302,0.70895,4.235346,100,band,0.5,abs,≤ 25 mV (typ. ≤ 4 mV),,25,"dc, offsets drawn"
+A18-line,,DC offset at the line output (magnitude),mV,0.0209772,0.0209772,0.5480695,3.105134,100,band,0.5,abs,≤ 10 mV,,10,dc
+A18-step,,Offset step HIGH / LOW,mV,0,0,0,0,100,band,0.3,abs,≤ 0.5 mV,,0.5,dc
+A19,,Line output level into the reference input re volume follower,dB,-0.5716362,-0.5771535,-0.5716031,-0.5661258,100,band,0.1,abs,−0.8 … 0 dB (design −0.57),-0.8,0,ac r1
+A2-max,,Maximum gain (BASS / BUF),dB,40.17889,38.85059,40.19057,41.28919,100,band,0.2,abs,39.5 … 41 dB,39.5,41,ac r3; pot track ±20 %
+A2-min,,Gain at the 0 dB end (BASS / BUF),dB,0.01274861,0.01262783,0.01276349,0.01286981,100,band,0.2,abs,−0.1 … +0.2 dB,-0.1,0.2,ac r1
+A20-30Hz,1k2-load,DI response at 30 Hz into 1.2 kΩ,dB,-0.09140226,-0.1370058,-0.09296401,-0.06412216,100,band,0.1,abs,≥ −0.5 dB,-0.5,,ac r1
+A20-level,,DI level re buffer (unloaded),dB,-20.84377,-20.96792,-20.8418,-20.72036,100,band,0.2,abs,−22 … −19.5 dB (design −20.8),-22,-19.5,ac r7
+A3,,Pad attenuation,dB,-9.716125,-9.821189,-9.710136,-9.604195,100,band,0.2,abs,−10.5 … −9.0 dB (design −9.7),-10.5,-9,ac r6
+A4,short-gain-max,"EIN, input shorted, Gain max, 20 Hz – 20 kHz",dBu,-116.7393,-116.7393,-115.9346,-115.2728,100,band,1,abs,≤ −115 dBu (design −116.6),,-115,noise: line-out noise − gain (test-plan method)
+A4(A),short-gain-max,"EIN, input shorted, Gain max, A-weighted",dBu(A),-118.8133,-118.8133,-118.0882,-117.4934,100,band,1,abs,,,,noise
+A5,10k-gain-max,"EIN, 10 kΩ source, Gain max",dBu,-111.2725,-111.2725,-111.0355,-110.7768,100,band,1,abs,≤ −109.6 dBu,,-109.6,noise
+A5(A),10k-gain-max,"EIN, 10 kΩ source, A-weighted",dBu(A),-113.265,-113.265,-113.0536,-112.8401,100,band,1,abs,,,,noise
+A6,,"Headroom above ADC full scale (THD 0.1 % at the line out, Gain 0)",dB,5.59238,5.408443,5.56196,5.797234,100,band,0.3,abs,≥ 4.9 dB,4.9,,thd bisection
+A6,31hz,"Headroom above ADC full scale (THD 0.1 % at the line out, Gain 0)",dB,5.591132,5.38765,5.550947,5.795902,100,band,0.3,abs,≥ 4.9 dB,4.9,,thd bisection
+A6-swing,,Clean peak swing at BASS (THD 0.1 %),V peak,6.313597,6.181303,6.291528,6.464271,100,band,0.03,rel,≥ 5.85 V peak (+14.6 dBu),5.85,,thd bisection
+A6-swing,31hz,Clean peak swing at BASS (THD 0.1 %),V peak,6.31269,6.166523,6.283551,6.46328,100,band,0.03,rel,≥ 5.85 V peak (+14.6 dBu),5.85,,thd bisection
+A7-10Hz,gain-0,Line out response at 10Hz re 1 kHz,dB,-0.01217433,-0.01500351,-0.01260847,-0.009997178,100,band,0.1,abs,≥ −1 dB,-1,,"ac, set-up modelled"
+A7-10Hz,gain-max,Line out response at 10Hz re 1 kHz,dB,-0.07002446,-0.1006302,-0.07201115,-0.05265995,100,band,0.1,abs,≥ −1 dB,-1,,"ac, set-up modelled"
+A7-20kHz,gain-0,Line out response at 20kHz re 1 kHz,dB,-0.02004211,-0.02063047,-0.02002509,-0.01955745,100,band,0.1,abs,≥ −0.5 dB,-0.5,,"ac, set-up modelled"
+A7-20kHz,gain-max,Line out response at 20kHz re 1 kHz,dB,-0.4357347,-0.6003469,-0.4290524,-0.2995529,100,band,0.1,abs,≥ −0.5 dB,-0.5,,"ac, set-up modelled"
+A7-30Hz,gain-0,Line out response at 30Hz re 1 kHz,dB,-0.001165142,-0.001481007,-0.001212403,-0.0009229188,100,band,0.1,abs,≥ −0.25 dB,-0.25,,"ac, set-up modelled"
+A7-30Hz,gain-max,Line out response at 30Hz re 1 kHz,dB,-0.00665485,-0.0100605,-0.006801266,-0.004578512,100,band,0.1,abs,≥ −0.25 dB,-0.25,,"ac, set-up modelled"
+A8-10Hz,300r-high,Headphone response at 10Hz re 1 kHz,dB,-0.01230337,-0.01513726,-0.01272899,-0.01011129,100,band,0.1,abs,≥ −1 dB,-1,,"ac, set-up modelled"
+A8-10Hz,32r-low,Headphone response at 10Hz re 1 kHz,dB,0.008956562,0.0003232648,0.008949688,0.02263714,100,band,0.1,abs,≥ −1 dB,-1,,"ac, set-up modelled"
+A8-20kHz,300r-high,Headphone response at 20kHz re 1 kHz,dB,-0.03240307,-0.03931742,-0.03214071,-0.02665773,100,band,0.1,abs,≥ −0.2 dB,-0.2,,"ac, set-up modelled"
+A8-20kHz,32r-low,Headphone response at 20kHz re 1 kHz,dB,-0.003313433,-0.003934436,-0.003338255,-0.002800533,100,band,0.1,abs,≥ −0.2 dB,-0.2,,"ac, set-up modelled"
+A8-30Hz,300r-high,Headphone response at 30Hz re 1 kHz,dB,-0.00129357,-0.00161206,-0.00134158,-0.00103667,100,band,0.1,abs,≥ −0.25 dB,-0.25,,"ac, set-up modelled"
+A8-30Hz,32r-low,Headphone response at 30Hz re 1 kHz,dB,0.001006346,4.51091e-05,0.001005352,0.00253316,100,band,0.1,abs,≥ −0.25 dB,-0.25,,"ac, set-up modelled"
+A8-peak,300r-high,Headphone response peaking above 1 kHz,dB,6.362762e-05,5.013313e-05,6.297358e-05,7.934468e-05,100,band,0.1,abs,≤ 1 dB,,1,ac
+A8-peak,32r-low,Headphone response peaking above 1 kHz,dB,0.0022084,8.722793e-05,0.002206425,0.005575999,100,band,0.1,abs,≤ 1 dB,,1,ac
+A9-ch1,,Recording ch1 response at 10 Hz,dB,-0.1052879,-0.1201516,-0.1066796,-0.09372377,100,band,0.1,abs,≥ −1 dB,-1,,ac (PCM1808 HPF as ideal RC)
+A9-ch2,,Recording ch2 response at 10 Hz,dB,-0.1031244,-0.1178245,-0.1061582,-0.09325904,100,band,0.1,abs,≥ −1 dB,-1,,ac
+A2-half,,Gain at 50 % rotation (15A taper),dB,26.70977,25.00668,26.7256,28.165,100,target,0,abs,20 … 30 dB,20,30,ac r5: one taper point; judged against the test-plan window 20 … 30 dB (review m5)
+A10-1kHz,1khz-p4dbu,"THD+N line out, 1 kHz, +4 dBu (model: THD + simulated noise)",%,0.001225674,0.001179634,0.001232947,0.001267194,100,floor,0,abs,≤ 0.01 %,,0.01,thd + noise
+A10-31Hz,31hz-p4dbu,"THD+N line out, 31 Hz, +4 dBu (model)",%,0.001046255,0.00086845,0.001018357,0.001208006,100,floor,0,abs,≤ 0.03 %,,0.03,thd + noise
+A11-line,31hz-4vrms,"THD line out, 31 Hz, 4 V RMS (model)",%,0.001114075,0.0009357959,0.001084549,0.001271921,100,floor,0,abs,≤ 0.03 %,,0.03,thd 31 Hz
+A15-THD31,300r-high-fs,Headphone THD 31 Hz at digital full scale (model),%,7.849067e-06,3.565489e-07,9.863979e-06,1.46875e-05,100,floor,0,abs,≤ 0.1 %,,0.1,hp 31 Hz
+A15-THD31,32r-low-fs,Headphone THD 31 Hz at digital full scale (model),%,0.007265658,0.005755774,0.007383688,0.009562332,100,floor,0,abs,≤ 0.1 %,,0.1,hp 31 Hz
+5.3-plugin-hp,,"Pop at USB plug-in, headphones (1 V thump stand-in)",mV,10.55795,10.45406,10.56009,10.68409,100,ceiling,0.2,rel,≤ 30 mV,,30,pop
+5.3-plugin-line,,"Pop at USB plug-in, line out (1 V thump stand-in)",mV,13.18491,12.02607,13.24635,14.37213,100,ceiling,0.2,rel,≤ 30 mV,,30,pop
+5.3-pull-hp,,"Pop at USB pull, headphones",mV,10.0253,9.97138,10.04327,10.08196,100,ceiling,0.2,rel,≤ 30 mV,,30,pop
+5.3-pull-line,,"Pop at USB pull, line out",mV,0.07391507,0.07299594,0.07784694,0.09720178,100,ceiling,0.2,rel,≤ 0.3 mV,,0.3,pop
+clip-1pct,1khz,Line out level at THD 1 %,dBu,14.86497,14.68573,14.83676,15.06021,100,info,0,abs,,,,intermediate
+gain-line,gain-0,Gain bass input -> line out at 1 kHz,dB,-0.5662734,-0.5714018,-0.5665868,-0.56029,100,info,0,abs,,,,intermediate
+gain-line,gain-max,Gain bass input -> line out at 1 kHz,dB,39.59987,38.27642,39.6104,40.70612,100,info,0,abs,,,,intermediate
+out-noise,10k-gain-max,Line-out noise behind the EIN figure,dBu,-71.70999,-72.85127,-71.44917,-70.35144,100,info,0,abs,,,,intermediate
+out-noise,short-gain-max,Line-out noise behind the EIN figure,dBu,-77.13902,-77.96055,-76.27445,-75.0676,100,info,0,abs,,,,intermediate
+pop-line-muted,,Line out while muted,mV,0.07563381,0.07444467,0.07573735,0.07707728,100,info,0,abs,,,,intermediate
+rpath,,VBUS path resistance drawn for this unit,Ω,0.175,0.1501854,0.2029302,0.2598114,100,info,0,abs,,,,intermediate
+thd@+4dBu,1khz,Model THD at +4 dBu line out,%,0.001220564,0.001173278,0.001227061,0.001261319,100,info,0,abs,,,,intermediate
+thd@+4dBu,31hz,Model THD at +4 dBu line out,%,0.001040264,0.0008602962,0.001010245,0.001201946,100,info,0,abs,,,,intermediate
+vth-fall-node,,Supervisor threshold falling at the +5V node,V,3.892495,3.835223,3.889397,3.942339,100,info,0,abs,,,,intermediate
+vth-rise-node,,Supervisor threshold rising at the +5V node,V,4.144222,4.083588,4.140792,4.199941,100,info,0,abs,,,,intermediate

@@ -1,0 +1,18 @@
+id,measured,status,notes
+3.1-5VA,4.97,,SYNTHETIC
+3.1-8V2,8.26,,SYNTHETIC
+3.1-7V8N,-7.83,,SYNTHETIC
+3.4-LRCK,48001.2,,SYNTHETIC
+4.2,"enumerated, 1209:0001, UAC2 2 out / 4 in",PASS,SYNTHETIC
+A1-1kHz,1.9,,SYNTHETIC
+A2-max,40.2,,SYNTHETIC
+A16-32,41,,SYNTHETIC
+A16-300,39,,SYNTHETIC
+A22,0.1,,SYNTHETIC
+5.4-idle,251,,SYNTHETIC
+5.4-idle-power,1.25,,SYNTHETIC
+5.4-powerbank,"yes, two banks, 1 h",PASS,SYNTHETIC
+F.price_chf,62.50,,estimate per unit from docs/cost_summary.md (not a measurement)
+F.max_input_dbu,14.6,,SYNTHETIC
+F.roundtrip_ms,10.5,,SYNTHETIC
+F.direct_monitor,"yes (analog, no computer needed)",,design property

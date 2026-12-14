@@ -1,0 +1,9804 @@
+[
+ {
+  "ref": "C101",
+  "lcsc": "C14858",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C103",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C104",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C105",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C106",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C107",
+  "lcsc": "C1653",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C108",
+  "lcsc": "C15008",
+  "fp": "C_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C1206",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.118,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.118,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C109",
+  "lcsc": "C15008",
+  "fp": "C_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C1206",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.118,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.118,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C110",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C111",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C201",
+  "lcsc": "C1653",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C202",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C203",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C204",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C205",
+  "lcsc": "C1603",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C206",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C207",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C208",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C209",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C210",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C211",
+  "lcsc": "C15849",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C212",
+  "lcsc": "C1623",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C213",
+  "lcsc": "C1623",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C214",
+  "lcsc": "C1623",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C215",
+  "lcsc": "C1623",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C216",
+  "lcsc": "C1623",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C301",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C302",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C303",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C304",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C305",
+  "lcsc": "C15008",
+  "fp": "C_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C1206",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.118,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.118,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C306",
+  "lcsc": "C15008",
+  "fp": "C_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C1206",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.118,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.118,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C401",
+  "lcsc": "C14858",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C402",
+  "lcsc": "C1653",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C403",
+  "lcsc": "C57112",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C404",
+  "lcsc": "C14858",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C405",
+  "lcsc": "C1653",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C406",
+  "lcsc": "C57112",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C408",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C410",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C501",
+  "lcsc": "C57112",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C502",
+  "lcsc": "C14858",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C503",
+  "lcsc": "C57112",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C504",
+  "lcsc": "C14858",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C506",
+  "lcsc": "C14858",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C508",
+  "lcsc": "C14858",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C509",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C510",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C511",
+  "lcsc": "C57112",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C601",
+  "lcsc": "C14858",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C602",
+  "lcsc": "C23630",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C603",
+  "lcsc": "C14858",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C604",
+  "lcsc": "C23630",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C605",
+  "lcsc": "C14858",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C606",
+  "lcsc": "C23630",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C607",
+  "lcsc": "C14858",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C608",
+  "lcsc": "C23630",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C609",
+  "lcsc": "C15008",
+  "fp": "C_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C1206",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.118,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.118,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C610",
+  "lcsc": "C15008",
+  "fp": "C_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C1206",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.118,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.118,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C611",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C612",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C613",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C614",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C615",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C616",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C617",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C618",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C619",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C620",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C621",
+  "lcsc": "C23630",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C622",
+  "lcsc": "C23630",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C623",
+  "lcsc": "C23630",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C624",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C625",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C626",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C627",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C628",
+  "lcsc": "C1613",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "C629",
+  "lcsc": "C1613",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "C630",
+  "lcsc": "C1653",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C631",
+  "lcsc": "C1653",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C632",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C633",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C634",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C635",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C636",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C637",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C638",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C639",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C640",
+  "lcsc": "C15849",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C641",
+  "lcsc": "C15849",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C642",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C643",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C644",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C701",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C702",
+  "lcsc": "C19666",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C703",
+  "lcsc": "C15849",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C704",
+  "lcsc": "C1622",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "C705",
+  "lcsc": "C15849",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C706",
+  "lcsc": "C15849",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C707",
+  "lcsc": "C15008",
+  "fp": "C_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C1206",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.118,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.118,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C708",
+  "lcsc": "C15849",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C709",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C710",
+  "lcsc": "C15849",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C711",
+  "lcsc": "C15849",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C712",
+  "lcsc": "C1613",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "C713",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C714",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C715",
+  "lcsc": "C1623",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C716",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C717",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C718",
+  "lcsc": "C1779",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C719",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C720",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C721",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C723",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C724",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C726",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C727",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C728",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C729",
+  "lcsc": "C15850",
+  "fp": "C_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0805",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.05,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C730",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C732",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C801",
+  "lcsc": "C57112",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C802",
+  "lcsc": "C15849",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C803",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C804",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C805",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "C806",
+  "lcsc": "C14663",
+  "fp": "C_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "C0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.075,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.075,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "D201",
+  "lcsc": "C2500",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 0.0,
+  "rule": "C2500",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "D401",
+  "lcsc": "C81598",
+  "fp": "D_SOD-123",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.085,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": true,
+  "fit_err": 0.085,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "D402",
+  "lcsc": "C2500",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 180.0,
+  "rule": "C2500",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "D403",
+  "lcsc": "C81598",
+  "fp": "D_SOD-123",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.085,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": true,
+  "fit_err": 0.085,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "D404",
+  "lcsc": "C2500",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": 90.0,
+  "rule": "C2500",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "D501",
+  "lcsc": "C81598",
+  "fp": "D_SOD-123",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.085,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": true,
+  "fit_err": 0.085,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "D502",
+  "lcsc": "C2500",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": 90.0,
+  "rule": "C2500",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "D503",
+  "lcsc": "C81598",
+  "fp": "D_SOD-123",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.085,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": true,
+  "fit_err": 0.085,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "D504",
+  "lcsc": "C2500",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 0.0,
+  "rule": "C2500",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "D505",
+  "lcsc": "C2500",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 180.0,
+  "rule": "C2500",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "D506",
+  "lcsc": "C2500",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 0.0,
+  "rule": "C2500",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "D507",
+  "lcsc": "C2500",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 180.0,
+  "rule": "C2500",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "D508",
+  "lcsc": "C2500",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 270.0,
+  "rule": "C2500",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "D601",
+  "lcsc": "C2500",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 180.0,
+  "rule": "C2500",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "D602",
+  "lcsc": "C2500",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": 90.0,
+  "rule": "C2500",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "D603",
+  "lcsc": "C2500",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 0.0,
+  "rule": "C2500",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "D604",
+  "lcsc": "C2500",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": 90.0,
+  "rule": "C2500",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "D701",
+  "lcsc": "C81598",
+  "fp": "D_SOD-123",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.085,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": true,
+  "fit_err": 0.085,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "D702",
+  "lcsc": "C8598",
+  "fp": "D_SOD-123",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "SOD-123_L2.7-W1.6-LS3.7-RD-1",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": true,
+  "fit_err": 0.05,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "D703",
+  "lcsc": "C8598",
+  "fp": "D_SOD-123",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "SOD-123_L2.7-W1.6-LS3.7-RD-1",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": true,
+  "fit_err": 0.05,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "D704",
+  "lcsc": "C8598",
+  "fp": "D_SOD-123",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "SOD-123_L2.7-W1.6-LS3.7-RD-1",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": true,
+  "fit_err": 0.05,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "D705",
+  "lcsc": "C81598",
+  "fp": "D_SOD-123",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.085,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": true,
+  "fit_err": 0.085,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "D801",
+  "lcsc": "C81598",
+  "fp": "D_SOD-123",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.085,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": true,
+  "fit_err": 0.085,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "D802",
+  "lcsc": "C8598",
+  "fp": "D_SOD-123",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "SOD-123_L2.7-W1.6-LS3.7-RD-1",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.05,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": true,
+  "fit_err": 0.05,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "D803",
+  "lcsc": "C81598",
+  "fp": "D_SOD-123",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.085,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": true,
+  "fit_err": 0.085,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "F701",
+  "lcsc": "C545214",
+  "fp": "Fuse_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "F702",
+  "lcsc": "C545214",
+  "fp": "Fuse_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "FB701",
+  "lcsc": "C14709",
+  "fp": "L_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "L0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.088,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.088,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "FB702",
+  "lcsc": "C1017",
+  "fp": "L_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "FB703",
+  "lcsc": "C1017",
+  "fp": "L_0805_2012Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "FB704",
+  "lcsc": "C14709",
+  "fp": "L_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "L0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.088,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.088,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "J701",
+  "lcsc": "C165948",
+  "fp": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "C165948",
+  "corr": 0.0,
+  "ee": "USB-C_SMD-TYPE-C-31-M-12_1",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.122,
+  "pads": 16,
+  "board_pads": 20,
+  "ee_pads": 16,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.089,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.037
+  ],
+  "shift": 0.037,
+  "status": "OK"
+ },
+ {
+  "ref": "L701",
+  "lcsc": "C38117",
+  "fp": "IND-SMD_L4.0-W4.0_SLW4010S",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "Q101",
+  "lcsc": "C20526",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 270.0,
+  "rule": "C20526",
+  "corr": 180.0,
+  "ee": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.062,
+  "pads": 3,
+  "board_pads": 3,
+  "ee_pads": 3,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.062,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "Q102",
+  "lcsc": "C20526",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": 90.0,
+  "rule": "C20526",
+  "corr": 180.0,
+  "ee": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.062,
+  "pads": 3,
+  "board_pads": 3,
+  "ee_pads": 3,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.062,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "Q103",
+  "lcsc": "C20526",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 180.0,
+  "rule": "C20526",
+  "corr": 180.0,
+  "ee": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.062,
+  "pads": 3,
+  "board_pads": 3,
+  "ee_pads": 3,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.062,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "Q201",
+  "lcsc": "C20526",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 0.0,
+  "rule": "C20526",
+  "corr": 180.0,
+  "ee": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.062,
+  "pads": 3,
+  "board_pads": 3,
+  "ee_pads": 3,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.062,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "Q401",
+  "lcsc": "C20917",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 270.0,
+  "rule": "C20917",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "Q402",
+  "lcsc": "C20917",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 0.0,
+  "rule": "C20917",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "Q403",
+  "lcsc": "C20917",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 180.0,
+  "rule": "C20917",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "Q404",
+  "lcsc": "C20917",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 0.0,
+  "rule": "C20917",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "Q501",
+  "lcsc": "C20917",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": 90.0,
+  "rule": "C20917",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "Q502",
+  "lcsc": "C20917",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 180.0,
+  "rule": "C20917",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "Q503",
+  "lcsc": "C20917",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 0.0,
+  "rule": "C20917",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "Q504",
+  "lcsc": "C20917",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 270.0,
+  "rule": "C20917",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "Q701",
+  "lcsc": "C15127",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 0.0,
+  "rule": "C15127",
+  "corr": 180.0,
+  "ee": "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.212,
+  "pads": 3,
+  "board_pads": 3,
+  "ee_pads": 3,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.212,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "Q702",
+  "lcsc": "C20526",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": 90.0,
+  "rule": "C20526",
+  "corr": 180.0,
+  "ee": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.062,
+  "pads": 3,
+  "board_pads": 3,
+  "ee_pads": 3,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.062,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "Q703",
+  "lcsc": "C8542",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": 90.0,
+  "rule": "C8542",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "Q801",
+  "lcsc": "C20526",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 0.0,
+  "rule": "C20526",
+  "corr": 180.0,
+  "ee": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.062,
+  "pads": 3,
+  "board_pads": 3,
+  "ee_pads": 3,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.062,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "Q802",
+  "lcsc": "C8542",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 180.0,
+  "rule": "C8542",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "Q803",
+  "lcsc": "C8542",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": 90.0,
+  "rule": "C8542",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "Q804",
+  "lcsc": "C8542",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 180.0,
+  "rule": "C8542",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "Q805",
+  "lcsc": "C8542",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 0.0,
+  "rule": "C8542",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R101",
+  "lcsc": "C7250",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R102",
+  "lcsc": "C22808",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R103",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R104",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R105",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R106",
+  "lcsc": "C23228",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R107",
+  "lcsc": "C23138",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R108",
+  "lcsc": "C22961",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R109",
+  "lcsc": "C23228",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R110",
+  "lcsc": "C25819",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R111",
+  "lcsc": "C25804",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R112",
+  "lcsc": "C4190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R201",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R202",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R203",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R204",
+  "lcsc": "C23184",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R205",
+  "lcsc": "C23242",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R206",
+  "lcsc": "C22775",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R207",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R208",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R209",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R210",
+  "lcsc": "C25804",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R211",
+  "lcsc": "C25804",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R212",
+  "lcsc": "C31850",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R213",
+  "lcsc": "C22843",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R214",
+  "lcsc": "C23212",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R215",
+  "lcsc": "C22843",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R216",
+  "lcsc": "C23186",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R217",
+  "lcsc": "C23018",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R218",
+  "lcsc": "C21190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R219",
+  "lcsc": "C23138",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R220",
+  "lcsc": "C22775",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R221",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R222",
+  "lcsc": "C22961",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R223",
+  "lcsc": "C4190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R224",
+  "lcsc": "C4190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R225",
+  "lcsc": "C4190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R226",
+  "lcsc": "C4190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R227",
+  "lcsc": "C4190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R301",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R302",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R303",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R304",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R305",
+  "lcsc": "C23212",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R306",
+  "lcsc": "C4190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R307",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R308",
+  "lcsc": "C23212",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R309",
+  "lcsc": "C4190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R310",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R401",
+  "lcsc": "C23212",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R402",
+  "lcsc": "C4177",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R403",
+  "lcsc": "C4216",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R404",
+  "lcsc": "C22859",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R405",
+  "lcsc": "C22859",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R406",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R407",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R408",
+  "lcsc": "C23212",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R409",
+  "lcsc": "C4177",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R410",
+  "lcsc": "C4216",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R411",
+  "lcsc": "C22859",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R412",
+  "lcsc": "C22859",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R413",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R414",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R415",
+  "lcsc": "C17901",
+  "fp": "R_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R416",
+  "lcsc": "C17901",
+  "fp": "R_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R417",
+  "lcsc": "C17901",
+  "fp": "R_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R418",
+  "lcsc": "C17901",
+  "fp": "R_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R419",
+  "lcsc": "C17901",
+  "fp": "R_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R420",
+  "lcsc": "C17901",
+  "fp": "R_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R421",
+  "lcsc": "C17901",
+  "fp": "R_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R422",
+  "lcsc": "C17901",
+  "fp": "R_1206_3216Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R501",
+  "lcsc": "C23228",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R502",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R503",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R504",
+  "lcsc": "C23228",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R505",
+  "lcsc": "C23228",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R506",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R507",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R508",
+  "lcsc": "C23228",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R509",
+  "lcsc": "C22843",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R510",
+  "lcsc": "C23025",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R511",
+  "lcsc": "C23025",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R512",
+  "lcsc": "C23182",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R513",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R514",
+  "lcsc": "C22843",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R515",
+  "lcsc": "C23025",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R516",
+  "lcsc": "C23025",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R517",
+  "lcsc": "C23182",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R518",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R519",
+  "lcsc": "C7250",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R520",
+  "lcsc": "C7250",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R601",
+  "lcsc": "C4260",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R602",
+  "lcsc": "C23189",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R603",
+  "lcsc": "C22809",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R604",
+  "lcsc": "C23189",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R605",
+  "lcsc": "C4260",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R606",
+  "lcsc": "C23189",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R607",
+  "lcsc": "C4260",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R608",
+  "lcsc": "C23189",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R609",
+  "lcsc": "C21190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R610",
+  "lcsc": "C23212",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R611",
+  "lcsc": "C21190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R612",
+  "lcsc": "C23140",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R613",
+  "lcsc": "C23140",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R614",
+  "lcsc": "C23182",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R615",
+  "lcsc": "C23182",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R616",
+  "lcsc": "C21190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R617",
+  "lcsc": "C31850",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R618",
+  "lcsc": "C25804",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R619",
+  "lcsc": "C25804",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R620",
+  "lcsc": "C21190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R621",
+  "lcsc": "C25190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R622",
+  "lcsc": "C25190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R623",
+  "lcsc": "C23140",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R624",
+  "lcsc": "C23140",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R625",
+  "lcsc": "C23140",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R626",
+  "lcsc": "C23140",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R627",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R628",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R630",
+  "lcsc": "C25804",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R631",
+  "lcsc": "C21190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R632",
+  "lcsc": "C25804",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R701",
+  "lcsc": "C23186",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R702",
+  "lcsc": "C23186",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R703",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R704",
+  "lcsc": "C22939",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R705",
+  "lcsc": "C22939",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R706",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R707",
+  "lcsc": "C22797",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R708",
+  "lcsc": "C23254",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R709",
+  "lcsc": "C22797",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "R710",
+  "lcsc": "C23254",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R711",
+  "lcsc": "C22962",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R712",
+  "lcsc": "C22962",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R713",
+  "lcsc": "C23140",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R714",
+  "lcsc": "C21190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R801",
+  "lcsc": "C22765",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R802",
+  "lcsc": "C4216",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R803",
+  "lcsc": "C23206",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": -90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R804",
+  "lcsc": "C23178",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R805",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R806",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R807",
+  "lcsc": "C23178",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R808",
+  "lcsc": "C22775",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R809",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R810",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R811",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R812",
+  "lcsc": "C25803",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R813",
+  "lcsc": "C21190",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R814",
+  "lcsc": "C22961",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R815",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R816",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R817",
+  "lcsc": "C22961",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R818",
+  "lcsc": "C22961",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R819",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 90.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R820",
+  "lcsc": "C22935",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 180.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "R821",
+  "lcsc": "C22961",
+  "fp": "R_0603_1608Metric",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "R0603",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.072,
+  "pads": 2,
+  "board_pads": 2,
+  "ee_pads": 2,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.072,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "U101",
+  "lcsc": "C2878631",
+  "fp": "SOIC-14_3.9x8.7mm_P1.27mm",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 270.0,
+  "rule": "^SOIC-",
+  "corr": 270.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "U201",
+  "lcsc": "C6961",
+  "fp": "SOIC-8_3.9x4.9mm_P1.27mm",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 90.0,
+  "rule": "^SOIC-",
+  "corr": 270.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "U202",
+  "lcsc": "C7955",
+  "fp": "SOIC-8_3.9x4.9mm_P1.27mm",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 90.0,
+  "rule": "^SOIC-",
+  "corr": 270.0,
+  "ee": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.23,
+  "pads": 8,
+  "board_pads": 8,
+  "ee_pads": 8,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.23,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "U203",
+  "lcsc": "C7955",
+  "fp": "SOIC-8_3.9x4.9mm_P1.27mm",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 90.0,
+  "rule": "^SOIC-",
+  "corr": 270.0,
+  "ee": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.23,
+  "pads": 8,
+  "board_pads": 8,
+  "ee_pads": 8,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.23,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "U204",
+  "lcsc": "C7955",
+  "fp": "SOIC-8_3.9x4.9mm_P1.27mm",
+  "layer": "top",
+  "kicad_rot": 180.0,
+  "cpl_rot": 90.0,
+  "rule": "^SOIC-",
+  "corr": 270.0,
+  "ee": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.23,
+  "pads": 8,
+  "board_pads": 8,
+  "ee_pads": 8,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.23,
+  "fit_rot": 90,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "U301",
+  "lcsc": "C2878631",
+  "fp": "SOIC-14_3.9x8.7mm_P1.27mm",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 270.0,
+  "rule": "^SOIC-",
+  "corr": 270.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "U601",
+  "lcsc": "C55513",
+  "fp": "TSSOP-14_4.4x5mm_P0.65mm",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 0.0,
+  "rule": "^TSSOP-",
+  "corr": 270.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "U602",
+  "lcsc": "C55513",
+  "fp": "TSSOP-14_4.4x5mm_P0.65mm",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 0.0,
+  "rule": "^TSSOP-",
+  "corr": 270.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "U603",
+  "lcsc": "C107671",
+  "fp": "TSSOP-20_4.4x6.5mm_P0.65mm",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 270.0,
+  "rule": "^TSSOP-",
+  "corr": 270.0,
+  "ee": "TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.008,
+  "pads": 20,
+  "board_pads": 20,
+  "ee_pads": 20,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.008,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "U604",
+  "lcsc": "C2040",
+  "fp": "QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "LQFN-56_L7.0-W7.0-P0.4-EP",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.013,
+  "pads": 57,
+  "board_pads": 57,
+  "ee_pads": 57,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.013,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   -0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "U605",
+  "lcsc": "C7466814",
+  "fp": "SOIC-8_3.9x4.9mm_P1.27mm",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 270.0,
+  "rule": "^SOIC-",
+  "corr": 270.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "U701",
+  "lcsc": "C7519",
+  "fp": "SOT-23-6",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 0.0,
+  "rule": "^SOT-23",
+  "corr": -90.0,
+  "ee": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.012,
+  "pads": 6,
+  "board_pads": 6,
+  "ee_pads": 6,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.012,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "U702",
+  "lcsc": "C5446",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 270.0,
+  "rule": "C5446",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "U703",
+  "lcsc": "C5446",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 270.0,
+  "rule": "C5446",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "U704",
+  "lcsc": "C113659",
+  "fp": "VSSOP-8_3x3mm_P0.65mm",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 270.0,
+  "rule": "C113659",
+  "corr": 270.0,
+  "ee": "VSSOP-8_L3.0-W3.0-P0.65-LS5.0-BL",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.019,
+  "pads": 8,
+  "board_pads": 8,
+  "ee_pads": 8,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.019,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "U705",
+  "lcsc": "C71136",
+  "fp": "SOT-89-3",
+  "layer": "top",
+  "kicad_rot": -90.0,
+  "cpl_rot": 90.0,
+  "rule": "^SOT-89",
+  "corr": 180.0,
+  "ee": null,
+  "off": [
+   0.0,
+   0.0
+  ],
+  "status": "NO_EE_DATA"
+ },
+ {
+  "ref": "U801",
+  "lcsc": "C3113",
+  "fp": "SOT-23",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 180.0,
+  "rule": "C3113",
+  "corr": 180.0,
+  "ee": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.298,
+  "pads": 3,
+  "board_pads": 3,
+  "ee_pads": 3,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.298,
+  "fit_rot": 180,
+  "d_rot": 0.0,
+  "d_off": [
+   -0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "U802",
+  "lcsc": "C7955",
+  "fp": "SOIC-8_3.9x4.9mm_P1.27mm",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 270.0,
+  "rule": "^SOIC-",
+  "corr": 270.0,
+  "ee": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.23,
+  "pads": 8,
+  "board_pads": 8,
+  "ee_pads": 8,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.23,
+  "fit_rot": 270,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "U803",
+  "lcsc": "C7955",
+  "fp": "SOIC-8_3.9x4.9mm_P1.27mm",
+  "layer": "top",
+  "kicad_rot": 90.0,
+  "cpl_rot": 0.0,
+  "rule": "^SOIC-",
+  "corr": 270.0,
+  "ee": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.23,
+  "pads": 8,
+  "board_pads": 8,
+  "ee_pads": 8,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.23,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ },
+ {
+  "ref": "Y601",
+  "lcsc": "C9002",
+  "fp": "Crystal_SMD_3225-4Pin_3.2x2.5mm",
+  "layer": "top",
+  "kicad_rot": 0.0,
+  "cpl_rot": 0.0,
+  "rule": "",
+  "corr": 0.0,
+  "ee": "CRYSTAL-SMD_4P-L3.2-W2.5-BL",
+  "off": [
+   0.0,
+   0.0
+  ],
+  "err": 0.0,
+  "pads": 4,
+  "board_pads": 4,
+  "ee_pads": 4,
+  "by_number": true,
+  "by_function": false,
+  "fit_err": 0.0,
+  "fit_rot": 0,
+  "d_rot": 0.0,
+  "d_off": [
+   0.0,
+   0.0
+  ],
+  "shift": 0.0,
+  "status": "OK"
+ }
+]

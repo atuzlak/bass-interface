@@ -1,0 +1,63 @@
+* bass-(inter)face prototype v1 - equivalent input noise of the bass channel including 1/f (open item O3)   2026-11-20
+* SPEC [1] "very low noise"; A15 / architecture section 4: EIN <= -115 dBu, 20 Hz - 20 kHz, input shorted, Gain at +40 dB.
+* Chain: input network -> buffer U101A -> pad series resistor 680 ohm (pad off) -> gain stage U101B at maximum gain.
+* Two noise models of the OPA1679 are run:
+*   "curve": the datasheet's Figure 6-1 (120 / 37 / 11 / 5 / 4 nV/rtHz at 1 / 10 / 100 / 1k / 10k Hz) = 4.0 nV/rtHz white + 1/f corner 700 Hz;
+*            this is the integration open item O3 asks for (0.63 uV RMS per amplifier, 20 Hz - 20 kHz);
+*   "table": normalised to the datasheet table's 5.4 uVpp (0.82 uV RMS) for 20 Hz - 20 kHz = 4.5 nV/rtHz + corner 1.9 kHz (pessimistic;
+*            this is the default of the OPAMP model in models.inc).
+* Limits in limits.json:
+*   ein_short_dbu <= -115.0 dBu        [1], O3: input shorted, "curve" model
+*   ein_short_table_dbu <= -115.0 dBu  [1], O3: input shorted, pessimistic "table" model
+*   ein_10k_dbu   <= -109.6 dBu        [1], O3: 10 kohm source ("curve"): total at most 3 dB above the source's own thermal noise (-112.6 dBu)
+*   gain_db 39.5 ... 41                the gain the noise is referred to
+* Printed without a limit: ein_20_200_dbu, the 20 - 200 Hz share (where the 1/f noise sits), input shorted.
+.include models.inc
+.param rs=1m en=4.0e-9 fc=700
+Vp vp 0 8.27
+Vn vn 0 -7.87
+Vin src 0 dc 0 ac 1
+Rs src tip {rs}
+R101 tip 0 10meg
+R102 tip ina 150
+C101 ina 0 100p
+C102 ina hiz 100n
+R103 hiz 0 3meg
+Cin hiz 0 8p
+X1 hiz buf buf vp vn OPAMP en={en} fc={fc}
+R106 buf pad 680
+X2 pad inv bass vp vn OPAMP en={en} fc={fc}
+Rpot inv bass 100k
+R108 inv bass 220k
+C103 inv bass 22p
+R109 inv gc 680
+C104 gc 0 200u
+Rl bass 0 8k
+Rbl buf 0 1.5k
+.control
+ac dec 20 10 100k
+meas ac gain_db find vdb(bass) at=1k
+noise v(bass) vin dec 40 20 20k
+setplot noise2
+let ein_short_dbu = 20*log10(inoise_total/0.7746)
+print ein_short_dbu
+noise v(bass) vin dec 40 20 200
+setplot noise4
+let ein_20_200_dbu = 20*log10(inoise_total/0.7746)
+print ein_20_200_dbu
+alterparam rs=10k
+reset
+noise v(bass) vin dec 40 20 20k
+setplot noise6
+let ein_10k_dbu = 20*log10(inoise_total/0.7746)
+print ein_10k_dbu
+alterparam rs=1m
+alterparam en=4.5e-9
+alterparam fc=1.9k
+reset
+noise v(bass) vin dec 40 20 20k
+setplot noise8
+let ein_short_table_dbu = 20*log10(inoise_total/0.7746)
+print ein_short_table_dbu
+.endc
+.end

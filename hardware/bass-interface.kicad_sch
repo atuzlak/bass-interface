@@ -1,0 +1,545 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "965b5895-97de-5627-ae06-b630e5c3177c")
+	(paper "A3")
+	(title_block
+		(title "bass-(inter)face - top level")
+		(date "2026-11-20")
+		(rev "prototype v1")
+		(company "bass-(inter)face")
+		(comment 1 "prototype v1")
+		(comment 4 "prototype v1 - cost-first revision - 2026-11-20")
+	)
+	(lib_symbols)
+	(text "Mix cross-fader, Volume, mix and\nvolume followers, headphone gain\ndivider [2,6,8,16]\n[main board]"
+		(exclude_from_sim no)
+		(at 212 44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "5fa00e95-f82d-5112-b5b8-994bbf6a3e77")
+	)
+	(text "bass-(inter)face - prototype v1 (cost-first revision) - 2026-11-20\n\nHierarchy: one sheet per function.  Nets that cross sheets are global labels; supply rails are power symbols\n(+5V = USB 5 V behind fuse, ferrite and soft switch; +3V3; +3V3A; +5VA; +8V2; -7V8; GND).  One ground net (A09).\nEvery symbol has the fields Footprint, LCSC, MPN, Manufacturer, JLC_Library, Assembly and Board.\nAssembly = 'JLCPCB SMD (Economic PCBA)' | 'hand-soldered THT' | 'hand-soldered, front panel PCB' | 'not fitted (DNP)'.\nSheet front_panel: the toggles, LEDs and socket J902 sit on the front panel PCB (enclosure/panels/front, Board = panel,\nexcluded from this board); only the pin header J901 is on the main board.\nComponent values are justified in docs/04_schematic_notes.md.  Source of this schematic: hardware/gen/design.py."
+		(exclude_from_sim no)
+		(at 30 170 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left top)
+		)
+		(uuid "69089dd1-f5b9-57a1-a2b6-3b6d7e954472")
+	)
+	(text "Front panel connector J901 (main\nboard) and the parts on the front\npanel PCB: toggles, LEDs [O8]\n[main board]"
+		(exclude_from_sim no)
+		(at 32 164 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "6978bf77-4d45-50f5-b56c-5030820a26fd")
+	)
+	(text "Peak meter: full-wave rectifier,\npeak hold, 5 LED comparators, clip\nhold [4]\n[main board]"
+		(exclude_from_sim no)
+		(at 122 44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "8564e5e2-4c7e-5599-a242-3171c8fe7a5e")
+	)
+	(text "Line outputs L/R with mute, DI\noutput (XLR) with ground lift\n[10,12,14,33]\n[main board]"
+		(exclude_from_sim no)
+		(at 32 104 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "93fe6091-35e2-5903-a386-06e9b60dc82f")
+	)
+	(text "Headphone amplifier NJM4556AD,\nsupply resistors, mute, jack\n[5,8,9,14]\n[main board]"
+		(exclude_from_sim no)
+		(at 302 44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "b1720080-943b-5924-87f9-b46dcb4153fd")
+	)
+	(text "Supervisor: VBUS monitor, power-up\ndelay, mute drivers, headphone\ndetect, DAC mute [9,14,19]\n[main board]"
+		(exclude_from_sim no)
+		(at 302 104 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "b86806a2-40e1-513f-884f-19449eb8a5f4")
+	)
+	(text "USB-C sink, inrush soft switch, 3.3\nV, boost + inverter, capacitance\nmultipliers, +5VA [18,19,20,21,33]\n[main board]"
+		(exclude_from_sim no)
+		(at 212 104 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "ce202a51-11b9-5467-a922-97a89ba7494c")
+	)
+	(text "Bass input, Hi-Z buffer, pad, gain\nstage 0 ... +40 dB [1,3,14,22]\n[main board]"
+		(exclude_from_sim no)
+		(at 32 44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "d5ee94ac-59c4-59b0-b1b8-56da1b6eb9cd")
+	)
+	(text "USB audio: RP2040, 2 x PCM1808 ADC\nwith input dividers and clamps,\nPCM5102A DAC [15,16,17]\n[main board]"
+		(exclude_from_sim no)
+		(at 122 104 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "de5b9002-6481-5f6c-b052-ee3ec89d65ee")
+	)
+	(sheet
+		(at 210 100)
+		(size 75 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "33d4d2a8-724a-5c1a-81d9-f5b9a2f1f1a7")
+		(property "Sheetname" "power"
+			(at 210 99.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 210 130.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bass-interface"
+				(path "/965b5895-97de-5627-ae06-b630e5c3177c"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 210 40)
+		(size 75 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4c962c6a-1cd2-5730-abbe-6fb12c42229a")
+		(property "Sheetname" "mix_monitor"
+			(at 210 39.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mix_monitor.kicad_sch"
+			(at 210 70.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bass-interface"
+				(path "/965b5895-97de-5627-ae06-b630e5c3177c"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 120 40)
+		(size 75 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "65c9879f-8d83-55f2-986f-e46b449e3379")
+		(property "Sheetname" "meter"
+			(at 120 39.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "meter.kicad_sch"
+			(at 120 70.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bass-interface"
+				(path "/965b5895-97de-5627-ae06-b630e5c3177c"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 120 100)
+		(size 75 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "6d721875-8353-5cfc-a791-381a5228810a")
+		(property "Sheetname" "usb_audio"
+			(at 120 99.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb_audio.kicad_sch"
+			(at 120 130.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bass-interface"
+				(path "/965b5895-97de-5627-ae06-b630e5c3177c"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 300 40)
+		(size 75 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9993e99c-79f5-53d4-b70b-042763281169")
+		(property "Sheetname" "headphone"
+			(at 300 39.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "headphone.kicad_sch"
+			(at 300 70.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bass-interface"
+				(path "/965b5895-97de-5627-ae06-b630e5c3177c"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 40)
+		(size 75 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9a6683cf-cbe8-52bf-b7a1-3aa594dde2fe")
+		(property "Sheetname" "input"
+			(at 30 39.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "input.kicad_sch"
+			(at 30 70.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bass-interface"
+				(path "/965b5895-97de-5627-ae06-b630e5c3177c"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 300 100)
+		(size 75 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "affdb64b-4b49-5b68-91e1-2a76178b3aea")
+		(property "Sheetname" "supervisor"
+			(at 300 99.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "supervisor.kicad_sch"
+			(at 300 130.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bass-interface"
+				(path "/965b5895-97de-5627-ae06-b630e5c3177c"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 100)
+		(size 75 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "cd062bac-7752-5761-9fcb-07a0f75b76fb")
+		(property "Sheetname" "outputs"
+			(at 30 99.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "outputs.kicad_sch"
+			(at 30 130.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bass-interface"
+				(path "/965b5895-97de-5627-ae06-b630e5c3177c"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 160)
+		(size 75 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "fe93ed33-f9d0-545f-929e-be35e2119473")
+		(property "Sheetname" "front_panel"
+			(at 30 159.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "front_panel.kicad_sch"
+			(at 30 190.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bass-interface"
+				(path "/965b5895-97de-5627-ae06-b630e5c3177c"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

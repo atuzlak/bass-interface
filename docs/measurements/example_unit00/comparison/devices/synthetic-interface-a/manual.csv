@@ -1,0 +1,10 @@
+id,measured,status,notes
+A1-1kHz,1.0,,SYNTHETIC
+A2-max,46,,SYNTHETIC
+A16-32,12,,SYNTHETIC
+A16-300,2.1,,SYNTHETIC
+5.4-idle-power,0.9,,SYNTHETIC
+F.price_chf,119,,SYNTHETIC
+F.max_input_dbu,12.0,,SYNTHETIC
+F.roundtrip_ms,7.8,,SYNTHETIC
+F.direct_monitor,"yes (DSP mixer, needs the driver panel)",,SYNTHETIC

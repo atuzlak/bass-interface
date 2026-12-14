@@ -1,0 +1,26 @@
+key,label,unit,better,source,note
+price,Street price,CHF,lower,F.price_chf,bass-(inter)face: docs/cost_summary.md per unit
+input_z,"Instrument input impedance, 1 kHz",MΩ,higher,A1-1kHz,
+gain_max,Maximum gain (instrument input),dB,higher,A2-max,
+max_input,Maximum input level before clipping (gain minimum),dBu,higher,F.max_input_dbu,headroom for active basses and slap
+ein,"EIN, input shorted, gain max, 20 Hz – 20 kHz unweighted",dBu,lower,A4,
+fr10,"Monitor / line out, 10 Hz re 1 kHz",dB,higher,A7-10Hz,
+fr30,"Monitor / line out, 30 Hz re 1 kHz",dB,higher,A7-30Hz,low B = 31 Hz
+thdn_analog,"THD+N instrument in → monitor out, 1 kHz, +4 dBu",%,lower,A10-1kHz,
+noise_out,"Monitor / line-out noise, gain minimum, input shorted",dBu,lower,A12-noise,
+dr_rec,"Recording dynamic range, instrument input",dB(A),higher,A13-DR,
+thdn_rec,"Recording THD+N, −1 dBFS",dB,lower,A13-THDN,
+hp32,"Headphone power, 32 Ω, THD ≤ 1 %",mW,higher,A16-32,
+hp300,"Headphone power, 300 Ω, THD ≤ 1 %",mW,higher,A16-300,
+hp_noise,"Headphone noise, 20 Hz – 20 kHz",µV,lower,A17,
+idle_power,Idle power from USB,W,lower,5.4-idle-power,
+latency,"Round-trip latency, 48 kHz, smallest stable buffer",ms,lower,F.roundtrip_ms,
+direct_monitor,"Zero-latency analog monitoring without a computer",,,F.direct_monitor,
+powerbank,"Runs from a power bank for 1 h without switch-off",,,5.4-powerbank,
+rmaa_fr,"RMAA loopback: frequency response deviation",dB,lower,RMAA.fr_dev_db,"RMAA band, see report"
+rmaa_noise,"RMAA loopback: noise level",dB(A),lower,RMAA.noise_dba,
+rmaa_dr,"RMAA loopback: dynamic range",dB(A),higher,RMAA.dynamic_range_dba,
+rmaa_thd,RMAA loopback: THD,%,lower,RMAA.thd_pct,
+rmaa_thdn,RMAA loopback: THD + noise,dB(A),lower,RMAA.thdn_dba,
+rmaa_imd,RMAA loopback: IMD + noise,%,lower,RMAA.imdn_pct,
+rmaa_xtalk,RMAA loopback: stereo crosstalk,dB,lower,RMAA.crosstalk_db,

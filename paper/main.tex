@@ -1,0 +1,35 @@
+% Build in this folder: latexmk -pdf -interaction=nonstopmode -outdir=build main.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern,textcomp,microtype}
+\usepackage[margin=20mm,top=19mm,bottom=20mm]{geometry}
+\usepackage{graphicx,booktabs,longtable,array,tabularx,amsmath}
+\usepackage[detect-all]{siunitx}\sisetup{range-phrase=\,\dots\,,per-mode=symbol}
+\usepackage[dvipsnames]{xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}\setlist{itemsep=1pt,topsep=3pt}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
+\usepackage{url}\usepackage[numbers,sort&compress]{natbib}\usepackage{fancyhdr}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.7}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\usepackage[hidelinks]{hyperref}\usepackage[capitalise,noabbrev]{cleveref}
+\input{meas/data/meas_numbers.tex}\input{meas/data/extra_numbers.tex}
+\newcommand{\bif}{bass-(inter)face}
+% \m{Quantity}{unit}: value +- U from the generated macros
+\newcommand{\m}[2]{\mbox{$(\csname Mx#1Val\endcsname \pm \csname Mx#1U\endcsname)$\,#2}}
+\hypersetup{pdftitle={Can a current AI model design real hardware?},pdfauthor={Aleksandar Tuzlak}}
+% contact line on the first page only; the other pages carry just the page number
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}
+\fancypagestyle{firstpage}{\fancyhf{}\renewcommand{\footrulewidth}{0.4pt}%
+\fancyfoot[L]{\footnotesize Aleksandar Tuzlak \textperiodcentered{} \href{mailto:atuzlak@ethz.ch}{atuzlak@ethz.ch} \textperiodcentered{} \href{https://people.ee.ethz.ch/~atuzlak/}{people.ee.ethz.ch/\textasciitilde atuzlak}}%
+\fancyfoot[R]{\footnotesize\thepage}}
+\title{\textbf{Can a current AI model design real hardware?}\\[4pt]
+\large A test of the claim made for Claude Fable~5.2 with \bif{} prototype~v1,\\ from the specification to the measured board}
+\author{Aleksandar Tuzlak}
+\date{December 2026}
+\begin{document}
+\maketitle\thispagestyle{firstpage}
+\input{sections/00_abstract}\input{sections/01_intro}\input{sections/02_device}\input{sections/025_design}\input{sections/03_methods}
+\input{sections/04_results}\input{sections/05_discussion}\input{sections/06_conclusion}
+\bibliographystyle{unsrtnat}{\footnotesize\setlength{\bibsep}{1pt}\bibliography{references}}
+\end{document}

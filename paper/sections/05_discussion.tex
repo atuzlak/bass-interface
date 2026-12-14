@@ -1,0 +1,58 @@
+\section{Discussion}\label{sec:discussion}
+\subsection{Can the model design hardware? An engineering answer}\label{sec:answer}
+\begin{table}[!tbp]\centering\small
+\caption{The design tasks of \cref{sec:design} and the evidence for each result.}\label{tab:evidence}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{41mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{28mm}@{}}\toprule
+Task & Result & Evidence\\\midrule
+Correct connections, 377~parts & recording, USB and both playback channels work without a change to the circuit & measured, in part\\
+Low-noise input stage & input-referred noise \m{ShortDbuProto}{dBu}, simulated \SIrange{-116.7}{-115.3}{dBu} & measured\\
+Gain control & range \m{GainRangeProto}{dB}, simulated \SIrange{38.84}{41.28}{dB}; \SI{0.7}{dB} below the design limit & measured\\
+Level plan & loop gain \m{LoopGainProto}{dB}, designed \SI{-0.96}{dB}; output \m{OutVProto}{V}, designed \SI{2.1}{V}; THD+N nearly constant up to full scale (\cref{fig:thdn}) & measured\\
+Keeping digital noise out & noise at minimum gain set by the converter (\cref{sec:noise}) & measured\\
+Firmware and clocks & audio streams in both directions; rate control of the recording direction tested in a simulation & measured, in part\\
+Headroom of \SI{5.6}{dB} & clipping level of the analog stages not reached in the loop & simulated\\
+Supply & four of five voltages in their design range, the negative amplifier supply \SI{0.08}{V} beyond it (\cref{tab:volt}); current simulated & measured, in part\\
+Headphone output & gain as designed, DC at most \SI{\MxDcHp}{mV} (\cref{tab:volt}); power simulated & measured, in part\\
+Muting, start-up, DI output & within the limits set & simulated\\\bottomrule
+\end{tabularx}\end{table}
+Anthropic's claim has two parts: that the model designs hardware that works, and that it does so quickly and with little human input.
+
+\emph{Function.} \Cref{tab:evidence} answers the first part task by task. The recording path, USB and both output channels work on the first manufactured board, without a change to the circuit. The tasks are not of one kind. Connecting 377~parts correctly is bookkeeping, at which a machine that checks itself may be expected to be good. The supply voltage, the level plan and the placement are judgement: they trade noise, headroom, current and cost against each other, and no rule check reports a bad choice. The measured noise and gain agree with the simulation. This confirms the calculation of the input stage. Its noise differs from that of the simulated nominal unit by less than \SI{0.1}{dB}, which is below the uncertainty of \SI{\MxShortDbuProtoU}{dB}, and thus shows no additional noise from the layout. The headroom, and with it the choice of the supply voltage, rests on the simulation.
+
+\emph{Where the model is strong.} It took its numbers from the data sheets, compared alternatives by calculation (\cref{tab:rails}), and could repeat all 158~checks after a change without human work. It also wrote its own routing program, which would hardly be worth a person's time for a single board.
+
+\emph{Where it depends on others.} The model can only correct what it can observe. During the design its only view of the hardware is a simulation that it has written itself, with models taken from data sheets: an error in the model and the same error in the circuit would agree. The second agent reduces this risk but is the same kind of model. The measurement is the first independent judge. The goals also came from outside: what the device should do, what it may cost, and that the player must hear the instrument without a computer.
+
+\emph{Speed.} The working time of \SI{19.6}{h} is below one day, but only as a sum and with the reuse named in \cref{sec:cost}. In calendar time the design took several days. Eighteen inputs are few for a board of this size. They do not include the specification and the procedure, which the author set up with the help of a chat assistant.
+
+The result therefore belongs to the combination of models and procedure. Independent review, limits whose changes are reviewed, and a simulation that gives numbers to compare with are ordinary engineering practice. This paper does not separate their effect from that of the models.
+
+\subsection{What a self-loop can and cannot show}\label{sec:selfloop}
+The self-loop needs no instrument besides the device itself, and it tests everything at once: playback, output, input, gain stage, converters, firmware and USB. That makes it a strict test of function and a fair basis for a comparison of two devices. Its limits follow from the same property.
+
+\begin{itemize}
+\item \emph{It gives sums, not shares.} The noise of the playback and the recording path add in power, so each alone is at most as large as the measured value. Which part dominates needs a second measurement (\cref{sec:noise}).
+\item \emph{It can hide errors.} Harmonics of output and input add with their phases and can cancel in part. THD+N of the loop is therefore not a strict upper limit for either side. Errors of the frequency response can compensate in the same way.
+\item \emph{It is blind to what both converters share.} They run from one clock. A wrong clock frequency does not appear at all, and jitter only in part.
+\item \emph{It knows no volts.} The loop compares the output with the input of the same device. Absolute levels need a voltmeter. One reading at the output was enough to place the full scale of the prototype within $\pm$\SI{\MxFsDbuProtoU}{dB}; that of the reference, taken from its manual, carries $\pm$\SI{1.2}{dB}.
+\item \emph{It fixes the operating point.} The level at the input is whatever the output delivers. In line mode the loop of the reference has a gain of \m{LoopGainRefLine}{dB}, so that its input never comes closer than about \SI{12}{dB} to full scale; this costs dynamic range. Relative to the played signal it is \m{DynARefLine}{dB(A)}, relative to the recording channel \m{DynARecRefLine}{dB(A)}. The second figure is the better one for the quality of the input.
+\item \emph{It does not imitate an instrument.} A line output has a low source impedance. A passive electric bass is a high and inductive one, with which the current noise of the input and the cable capacitance matter; the simulation with a \SI{10}{k\ohm} source (\cref{tab:sim}) indicates the direction.
+\end{itemize}
+The reference provides a check of the method. Its manufacturer publishes a dynamic range of \SI{112}{dB(A)} for the instrument and \SI{113}{dB(A)} for the line input~\cite{focusrite}; the loop gives \m{DynARecRefInst}{dB(A)} and \m{DynARecRefLine}{dB(A)}. They lie \SI{0.6}{dB} and \SI{0.4}{dB} below the published ones, as expected, because the loop adds the noise of the output.
+
+\subsection{Noise}\label{sec:noise}
+With the input shorted at minimum gain, the recording channel of the prototype alone reads \m{Conv}{dBFS}. This is \m{Share}{\%} of the noise power of the whole loop. The data sheet of the converter gives a typical dynamic range of \SI{99}{dB(A)}, and the recording channel reaches \m{DynARecProto}{dB(A)} in the loop. The simulated analog path is almost \SI{30}{dB} better. The converter therefore sets the noise floor at minimum gain, and the gap to the reference follows mainly from the choice of a low-cost converter. At this gain a better converter would be the effective improvement.
+
+At maximum gain the situation reverses. The amplified noise of the input stage exceeds that of the converter, which contributes \m{ShareMax}{\%} of the power, and the result agrees with the simulation. The simulation does not contain the converter. Without its share the measured noise would be \m{ShortNoConv}{dBu}, about \SI{0.5}{dB} below the simulated nominal unit: the simulation errs slightly on the safe side. This is the range in which a passive electric bass with a low output is recorded, and where the design of the input stage counts. Whether the prototype is quieter or noisier than the reference there cannot be said, because the reference was not measured with a shorted input.
+
+The dBFS comparison also depends on what full scale means. The full scale of the prototype was measured as \m{FsDbuProto}{dBu}; that of the reference is published as \SI{12}{dBu} in instrument and \SI{22}{dBu} in line mode. Expressed in volts at the input, the differences in noise floor shrink to \m{FloorVoltInst}{dB} and \m{FloorVoltLine}{dB}.
+
+\subsection{Distortion and frequency response}
+The instrument input of the reference receives about \m{OutDbuRefInst}{dBu} at full-scale playback, close to its stated maximum of \SI{12}{dBu}; the rise of its distortion in \cref{fig:thdn} is what an input stage near its limit shows. The THD+N of the prototype changes by less than \SI{1}{dB} over the last \SI{6}{dB} of level, in line with the headroom of \SI{5.6}{dB} above full scale in the simulation. The comparison at full level therefore favours the prototype, while at \SI{-20}{dBFS} and below noise decides and the reference is better.
+
+The ripple of the prototype's response above \SI{1}{kHz} (\cref{fig:fr}) has a nearly constant spacing of about \SI{4}{kHz} on a linear frequency axis and is absent from the simulated analog path. This is the typical pattern of the digital filters in audio converters. With an amplitude of about \SI{0.05}{dB} it is inaudible. The fall at \SI{20}{Hz} is larger than in the simulated recording path, \SI{0.09}{dB} against \SI{0.03}{dB}. The loop also contains the playback path and the digital filters of the converters; which of them causes the difference was not determined.
+
+\subsection{Uncertainty and scope}
+The small uncertainties of the ratios (down to \SI{0.001}{dB}) reflect the resolution of a digital loop and must not be read as accuracy of the device: a second cable, another day or another unit would change the values by more. The same holds for noise and distortion: their uncertainties apply to the set-up of \cref{sec:measmethod}, and in another one, with other equipment connected, the values can differ by more than $U$. The voltages of the prototype are single readings with one multimeter whose last calibration is not known. Those of the reference rest on one assumption, the $\pm$\SI{1}{dB} for its full scale.
+
+The measurements cover one unit: its recording path, its playback path through both line outputs, the supply voltages, and gain and DC of the headphone output without a load. Statements about the power of the headphone output, the DI output, the supply current and the muting rest on simulation. One device is a single case: it shows that the procedure can succeed, not how often it does.

@@ -1,0 +1,95 @@
+* bass-(inter)face prototype v1 - PCM1808 input divider, coupling and pin clamp (open item O7)                       2026-11-20
+* SPEC [16] ADC inputs; architecture section 3.2 / 10: the ADC pins must stay inside their absolute maximum ratings
+* (-0.3 V ... VCC + 0.3 V; PCM1808 data sheet SLES177B) at full analog overdrive, without clamp current into the 78L05.
+* Circuit per channel: 6.2k / 5.6k divider -> 2.2 uF -> pin (60 kohm to VREF = VCC / 2); BAV99 from the pin to ADC_CHI and from
+* ADC_CLO to the pin; ADC_CLO / ADC_CHI = 1k / 6.8k / 1k divider on +5VA with 100 uF each (0.568 V / 4.432 V at 5.0 V, 0.57 mA).
+* The 100 uF take the charge of a DC jump (2.2 uF x 4.3 V = 9.5 uC -> 0.1 V); the divider only has to carry the average clamp current.
+* Source: the op-amp output driven hard into clipping with the rails at their HIGH end: +7.85 / -7.45 V.
+* Limits in limits.json:
+*   pin_max_v <= 5.30, pin_min_v >= -0.30            O7: symmetric overdrive, 100 Hz, VCC = 5.0 V, 27 C
+*   pin_max_lo_v <= 5.10, pin_min_lo_v >= -0.30      O7: VCC = 4.8 V (78L05 minimum): limit is VCC + 0.3 V = 5.10 V
+*   pin_max_cold_v <= 5.30, pin_min_cold_v >= -0.30  O7: -10 C (diode drop largest)
+*   pin_max_step_v <= 5.30, pin_min_step_v >= -0.30  O7: op-amp output jumping from one rail to the other and staying (DC jump through 2.2 uF)
+*   iclamp_pk_ma <= 2, iclamp_step_ma <= 3           O7: peak clamp current, sustained overdrive / rail-to-rail jump (pin rating +/-10 mA)
+*   i78_min_ma >= 0.1                                O7: the current the divider takes from +5VA never reverses (no current into the 78L05)
+*   thd_fs_pct <= 0.002, iclamp_fs_na <= 100         [16]: at 0 dBFS the clamps are reverse-biased: no distortion, no clamp current
+*   fs_vpk 3.25 ... 3.38                             level plan: BASS voltage for ADC full scale (3 Vpp at the pin, VCC = 5.0 V)
+.include models.inc
+.param vcc=5.0 amp=12 f0=100 hi=7.85 lo=-7.45 step=0
+V5a v5a 0 {vcc}
+Bsrc src 0 V = {step} > 0.5 ? (time < 0.3 ? {lo} : {hi}) : min(max({amp}*sin(2*3.14159265*{f0}*time), {lo}), {hi})
+R603 src adn 6.2k
+R604 adn 0 5.6k
+C601 adn 0 100p
+C602 pin adn 2.2u
+* PCM1808 input: 60 kohm to VREF = VCC / 2
+Evref vref 0 v5a 0 0.5
+Rin pin vref 60k
+* clamp and its divider
+D601a clo pin DBAV99
+D601b pin chi DBAV99
+V5s v5a v5d 0
+R611 v5d chi 1k
+R612 chi clo 6.8k
+R613 clo 0 1k
+C605 chi 0 100u
+C606 clo 0 100u
+.save all @d601a[id] @d601b[id]
+.control
+set specwindow=none
+* --- symmetric overdrive, VCC 5.0 V
+tran 20u 0.6 0 20u
+meas tran pin_max_v max v(pin)
+meas tran pin_min_v min v(pin)
+meas tran i78min min i(v5s)
+let i78_min_ma = i78min*1000
+print i78_min_ma
+let iclamp = abs(@d601a[id]) + abs(@d601b[id])
+meas tran iclpk max iclamp from=0.1 to=0.6
+let iclamp_pk_ma = iclpk*1000
+print iclamp_pk_ma
+* --- VCC = 4.8 V
+alterparam vcc=4.8
+reset
+tran 20u 0.6 0 20u
+meas tran pin_max_lo_v max v(pin)
+meas tran pin_min_lo_v min v(pin)
+* --- cold
+alterparam vcc=5.0
+reset
+set temp=-10
+tran 20u 0.6 0 20u
+meas tran pin_max_cold_v max v(pin)
+meas tran pin_min_cold_v min v(pin)
+set temp=27
+* --- DC jump: output at the negative rail for 0.3 s, then at the positive rail
+alterparam step=1
+reset
+tran 20u 0.9 0 20u
+meas tran pin_max_step_v max v(pin)
+meas tran pin_min_step_v min v(pin)
+let iclamp = abs(@d601a[id]) + abs(@d601b[id])
+meas tran iclst max iclamp
+let iclamp_step_ma = iclst*1000
+print iclamp_step_ma
+* --- full scale: 1 kHz sine that gives 3 Vpp at the pin; no clamp action
+alterparam step=0
+alterparam f0=1k
+alterparam amp=3.316
+reset
+tran 1.953125u 0.607998046875 0.6 1.953125u
+meas tran pmx max v(pin)
+meas tran pmn min v(pin)
+let fs_vpk = 3.316*3.0/(pmx - pmn)
+print fs_vpk
+let iclamp = abs(@d601a[id]) + abs(@d601b[id])
+meas tran iclfs max iclamp
+let iclamp_fs_na = iclfs*1e9
+print iclamp_fs_na
+linearize v(pin)
+fft v(pin)
+let m = mag(v(pin))
+let thd_fs_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_fs_pct
+.endc
+.end

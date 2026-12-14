@@ -1,0 +1,78 @@
+{
+ "database": {
+  "filename": "cache.sqlite3",
+  "size": 5352366080,
+  "partcount": 7175718,
+  "date": "2026-11-26",
+  "last_update": "2026-11-26T16:03:37.635217"
+ },
+ "boards": 5,
+ "bom_lines": 76,
+ "extended": {
+  "types": 10,
+  "pieces": 73,
+  "usd": 33.45
+ },
+ "preferred_extended": {
+  "types": 1,
+  "pieces": 20,
+  "usd": 0.04
+ },
+ "basic": {
+  "types": 65,
+  "pieces": 2344,
+  "usd": 29.31
+ },
+ "extended_list": [
+  [
+   "C2878631",
+   "OPA1679IDR"
+  ],
+  [
+   "C107671",
+   "PCM5102APWR"
+  ],
+  [
+   "C2040",
+   "RP2040"
+  ],
+  [
+   "C55513",
+   "PCM1808PWR"
+  ],
+  [
+   "C113659",
+   "TPS61085DGKR"
+  ],
+  [
+   "C7466814",
+   "P25Q16SH-SSH-IR"
+  ],
+  [
+   "C7519",
+   "USBLC6-2SC6"
+  ],
+  [
+   "C165948",
+   "TYPE-C-31-M-12"
+  ],
+  [
+   "C545214",
+   "SMD1206P075TFT"
+  ],
+  [
+   "C38117",
+   "SWPA4030S100MT"
+  ]
+ ],
+ "smd_parts_usd_5_boards_incl_attrition": 62.79,
+ "smd_parts_usd_per_board_fitted": 11.224,
+ "smd_placements_per_board": 358,
+ "loose_lines": 17,
+ "loose_usd_5_units_incl_spares": 87.98,
+ "loose_usd_per_unit_fitted": 16.89,
+ "loose_main_usd_5": 67.7,
+ "loose_panel_usd_5": 20.28,
+ "not_ok": [],
+ "thin": []
+}

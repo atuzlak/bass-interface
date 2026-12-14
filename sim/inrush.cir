@@ -1,0 +1,78 @@
+* bass-(inter)face prototype v1 - USB inrush at plug-in (open item O1)                                          2026-11-20
+* SPEC [19] correct USB-C sink, [33] VBUS filtering.  USB 2.0 section 7.2.4.1 / Type-C cSnkBulk: a device may put at most 10 uF
+* directly on VBUS; anything more must be charged with limited current.  Compliance criterion: the charge drawn above 100 mA
+* in the first 100 ms must not exceed what 10 uF takes: 50 uC at 5.0 V (52.5 uC at 5.25 V).
+* Everything that could charge from VBUS is in the deck with its NOMINAL capacitance (no DC-bias derating: pessimistic):
+*   directly:            100 nF at the connector, behind the polyfuses (2 x 90 mohm minimum in parallel = 45 mohm: least resistance = largest
+*                        step current) and the beads FB701 || FB704 (2 x BLM18PG121 in parallel since the pcb phase, R2-1: 25 mohm, taken as 0.5 uH): 4.7 uF, gate network (1 uF gate-source in series with 47 nF gate-drain)
+*   behind Q701 (soft):  boost input 10 + 1 uF; +3V3 regulator input 1 uF and (through the regulator, taken as a 0.5 ohm switch) 13 uF;
+*                        +3V3A: 4.4 ohm + 100 uF and its output 12 uF; through the 10 uH inductor and the boost diode: 2 x 10 uF,
+*                        ferrite, 2 x 10 uF, hold-up 100 nF + 1 kohm / 470 uF, headphone 100 ohm / 470 uF, multiplier 220 ohm / 470 uF,
+*                        +5VA branch 33 ohm / 10 uF + 10 uF.  (The negative side only charges once the converter switches.)
+* Q701 = AO3401A in its LOW-threshold corner (turns on earliest), source 5.25 V with 0.15 ohm and 0.5 uH of cable, rise time 10 us.
+* The converter itself is held off here; its start is limited by the 1 uF soft-start capacitor (docs/04_schematic_notes.md 9.2).
+* Limits in limits.json:
+*   q_excess_uc <= 50          O1: charge above 100 mA, 0 ... 400 ms (the whole start-up of the passive network)
+*   q_step_uc <= 50            O1: total charge in the first 0.5 ms (the directly connected capacitors)
+*   i_ramp_peak_ma <= 100      O1: largest current while Q701 ramps the +5V node (after the first 0.5 ms)
+*   t_ramp_ms 20 ... 300        time until +5V reaches 4.5 V (must be over well before the 1 s un-mute delay)
+*   vgs_step_v <= 0.4          O1: gate-source voltage of Q701 right after the plug-in step (it must stay off: VGS(th) >= 0.5 V)
+.include models.inc
+Vbus src 0 pwl(0 0 1m 0 1.01m 5.25 2 5.25)
+Rcab src c1 0.15
+Lcab c1 vbus 0.5u
+C701 vbus 0 100n
+Rptc vbus vbf 0.045
+Lfb vbf fbm 0.5u
+Rfb fbm v5in 0.025
+C702 v5in 0 4.7u
+* soft switch
+M701 v5 ssg v5in AO3401ALO
+C703 v5in ssg 1u
+C704 ssg v5 47n
+R703 ssg 0 1meg
+D703 0 ssg D1N4148
+* behind the switch
+C707 v5 0 11u
+C705 v5 0 1u
+Rldo v5 v33 0.5
+C33 v33 0 13u
+R704 v5 v3ain 4.4
+C706 v3ain 0 100u
+Rldo2 v3ain v33a 0.5
+C33a v33a 0 12u
+L701 v5 sw 10u
+Rl701 sw swr 0.13
+D702 swr vboost DSCH
+C709 vboost 0 20u
+Lfb2 vboost fb2 1u
+Rfb2 fb2 vrawp 0.2
+C711 vrawp 0 20u
+D701 vrawp vhold D1N4148
+C731 vhold 0 100n
+R725 vhold vholdc 1k
+C730 vholdc 0 470u
+R411 vrawp vhpp 100
+C407 vhpp 0 470u
+R720 vrawp cmbp 220
+C721 cmbp 0 470u
+R724 vrawp v5ain 33
+C727 v5ain 0 20u
+.control
+tran 2u 401m 0 2u
+let ibus = -i(vbus)
+let iex = (ibus - 0.1 + abs(ibus - 0.1))/2
+meas tran qex integ iex from=1m to=401m
+let q_excess_uc = qex*1e6
+meas tran qst integ ibus from=1m to=1.5m
+let q_step_uc = qst*1e6
+meas tran ipk max ibus from=1.5m to=401m
+let i_ramp_peak_ma = ipk*1000
+meas tran t45 when v(v5)=4.5 rise=1
+let t_ramp_ms = (t45 - 1m)*1000
+let vgs = v(v5in) - v(ssg)
+meas tran vgs_step_v max vgs from=1m to=1.3m
+meas tran i_step_peak_a max ibus from=1m to=1.5m
+print q_excess_uc q_step_uc i_ramp_peak_ma t_ramp_ms
+.endc
+.end

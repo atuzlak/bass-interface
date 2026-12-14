@@ -1,0 +1,172 @@
+* bass-(inter)face prototype v1 - power-up, power-down, brown-out and headphone-plug sequencing of the mute system        2026-11-20
+* SPEC [14]: no pops at power-up / power-down.  [9]: plugging in headphones mutes the line outputs, unplugging restores them.
+* Open items O4 / R-M5 (mute must outlast the headphone-stage reservoirs), R-M9 (VBUS thresholds and hysteresis).
+* Real parts simulated: supervisor U801 / U802 (LM393 model with supply dependence), CJ431, delay networks, mute drivers Q801-Q804,
+* hold-up network (1N4148W, 1 kohm, 470 uF), one headphone mute pair and one line mute pair, capacitance multipliers, headphone
+* supply networks (100 ohm, 470 uF; the amplifier is a 1.8 kohm load).
+* Behavioural: +5V (the node behind the inrush soft switch) and the boost converter: raw rails follow +5V - 0.4 V until +5V > 2.6 V,
+* then rise to +9.03 / -8.6 V within about 30 ms; when +5V falls below 2.3 V the converter stops and the rails discharge into their loads.
+* Pop sources: up to 1 V behind the 5 ohm headphone output resistor and behind the 680 ohm line resistor for the WHOLE run (this stands
+* for any thump the stages produce while their supplies move; with the mute open it would be heard in full).  A stage cannot put out
+* more than its own supply allows: the sources are limited to (smaller rail magnitude - 1.0 V) for the headphone amplifier and
+* (smaller rail magnitude - 0.8 V) for the volume follower, i.e. the datasheet output swing.
+* Run 1 (mode 0): plug in at 10 ms; headphone plug in at 1.5 s, out at 2.0 s; USB pulled at 3.0 s (+5V falls at 12 V/ms).
+* Run 2 (mode 1): plug in; +5V sags slowly from 5 V to 3.6 V and recovers (2 s ... 4 s): thresholds.
+* Limits in limits.json:
+*   pop_up_mv <= 30, pop_down_mv <= 30         [14] headphone jack (32 ohm) during the first 0.9 s and after power is lost, for the 1 V source
+*   pop_line_up_mv <= 30                       [14] line output, first 0.9 s, including the charge-injection spike (< 0.1 ms) when the mute closes
+*   pop_line_muted_mv <= 0.3, pop_line_down_mv <= 0.3   [14] line output with the mute closed (50 ms ... 0.9 s) and after power is lost
+*   t_unmute_s 0.7 ... 1.5                     [14] headphones un-mute about 1 s after power is good (architecture section 7)
+*   rail_at_unmute_v >= 7.5                    [14] the +8V2 rail has settled when the mute opens
+*   t_mute_ms <= 1.0                           [14] from +5V crossing 3.89 V (falling) to the mute pair being closed (VGS > 3 V)
+*   rail_at_mute_v >= 7.0                      [14], R-M5: the +8V2 rail is still up at that moment
+*   t_res_dead_s <= 2.0                        R-M5: the headphone amplifier's supply has fallen below +/-2 V (its minimum) by then ...
+*   vgs_at_res_dead_v >= 4.5                   R-M5: ... and the mute pair is still fully on (RDS(on) is specified from 2.5 V)
+*   vgs_5s_v >= 4.5                            R-M5: still on 2 s after power was lost (end of the run)
+*   t_line_mute_ms <= 5, t_line_unmute_ms 20 ... 200   [9] line mute after the headphone plug goes in / comes out
+*   vth_fall_v 3.80 ... 3.98, vth_rise_v 4.05 ... 4.22   R-M9: supervisor thresholds at the +5V node (connector: + 0.1 ... 0.2 V)
+.include models.inc
+.param mode=0
+V0 n0 0 pwl(0 0 10m 0 16m 5 3.0 5 3.00042 0 6 0)
+V1 n1 0 pwl(0 0 10m 0 16m 5 2.0 5 3.0 3.6 4.0 5 6 5)
+Bv5 v5 0 V = (1-{mode})*v(n0) + {mode}*v(n1)
+* headphone plug: in from 1.5 s to 2.0 s (run 1 only).  Sleeve-normal contact: closed to ground while the jack is empty
+Vplug plug 0 pwl(0 0 1.5 0 1.5001 1 2.0 1 2.0001 0)
+Shp hpsn 0 plug 0 SWOPEN
+.model SWOPEN SW(VT=0.5 VH=0.1 RON=1g ROFF=0.05)
+* ---- boost converter and inverter, behavioural
+Bon bon 0 V = v(v5) > 2.45 ? 1 : 0
+Ron bon bond 3k
+Con bond 0 10u
+Btp tp 0 V = max(v(v5)-0.4, 0) + v(bond)*(9.03 - max(v(v5)-0.4, 0))
+Rtp tp tpd 0.3
+Dtp tpd vrawp DSCH
+Crp vrawp 0 30u
+Btn tn 0 V = -8.6*v(bond)
+Rtn tn tnd 1
+Dtn vrawn tnd DSCH
+Crn 0 vrawn 20u
+Rdn vrawn 0 20k
+* ---- capacitance multipliers and their loads (op-amps: 330 ohm / 390 ohm), 78L05 branch (33 ohm + 25 mA)
+R720 vrawp cmbp 220
+C721 cmbp 0 470u
+Q701 vrawp cmbp vp MMBT3904
+C722 vp 0 20u
+Rlp vp 0 330
+R722 vrawn cmbn 220
+C724 0 cmbn 470u
+Q702 vrawn cmbn vn SS8550
+C725 0 vn 20u
+Rln vn 0 390
+R724 vrawp v5ain 33
+C727 v5ain 0 10u
+R5a v5ain 0 320
+* ---- headphone amplifier supply networks, amplifier = 1.8 kohm between its rails
+R411 vrawp vhpp 100
+C407 vhpp 0 470u
+R415 vrawn vhpn 100
+C409 0 vhpn 470u
+Ramp vhpp vhpn 1.8k
+* ---- hold-up supply
+D701 vrawp vhold D1N4148
+R725 vhold vholdc 1k
+C730 vholdc 0 470u
+C731 vhold 0 100n
+* ---- supervisor
+R801 v5 vref 1.2k
+X431 vref 0 vref REF431
+R802 v5 vbdiv 33k
+R803 vbdiv 0 56k
+C801 vbdiv 0 10n
+R804 vbdiv pbn 470k
+R805 v5 pbn 100k
+R806 v5 dlya 1meg
+R807 dlya dly 470k
+C802 dly 0 1u
+R808 dly dlyd 100
+D801 dlyd pbn D1N4148
+XA vbdiv vref pbn 0 v5 COMPS
+XB vref dly runn 0 v5 COMPS
+XC vref ldly runln 0 v5 COMPS
+XD dly vref muten 0 v5 COMPS
+R809 v5 muten 100k
+D803 ldly muten D1N4148
+R810 v5 ldly 1meg
+C805 ldly 0 100n
+R811 v5 hpsn 100k
+C806 hpsn 0 100n
+R812 hpsn hpsb 100k
+R813 ldly ldlyq 1k
+Q805 ldlyq hpsb 0 MMBT3904
+* ---- mute drivers
+Q801 mutehp mhb vhold SS8550
+R814 mhb 0 220k
+R815 mutehp vn 1meg
+Q802 mhb mhi vhold SS8550
+R816 vhold mhi 1meg
+R817 mhi runn 220k
+Q803 muteln mlb vhold SS8550
+R818 mlb 0 220k
+R819 muteln vn 1meg
+Q804 mlb mli vhold SS8550
+R820 vhold mli 1meg
+R821 mli runln 220k
+* ---- one headphone pair and one line pair, each with a 1 V "pop" source
+Bpop pop 0 V = min(1, max(min(v(vhpp), -v(vhpn)) - 1.0, 0))
+R404 pop hp 5
+M1 hp gh sh AO3400A
+M2 0 gh sh AO3400A
+R405 gh sh 1meg
+C405 gh sh 10n
+R406 sh vn 100k
+D401 mutehp gh D1N4148
+Rhp hp 0 32
+Bpopl popl 0 V = min(1, max(min(v(vp), -v(vn)) - 0.8, 0))
+R501 popl ln 680
+M3 ln gl sl AO3400A
+M4 0 gl sl AO3400A
+R502 gl sl 1meg
+C501 gl sl 10n
+R503 sl vn 100k
+D501 muteln gl D1N4148
+Rln2 ln 0 10k
+.control
+tran 100u 5 0 100u
+let vgsh = v(gh) - v(sh)
+let vgsl = v(gl) - v(sl)
+let hpmv = abs(v(hp))*1000
+let lnmv = abs(v(ln))*1000
+meas tran pop_up_mv max hpmv from=0 to=0.9
+meas tran pop_line_up_mv max lnmv from=0 to=0.9
+meas tran pop_line_muted_mv max lnmv from=0.05 to=0.9
+meas tran tun when vgsh=1.0 fall=1
+let t_unmute_s = tun - 0.016
+print t_unmute_s
+meas tran rail_at_unmute_v find v(vp) when vgsh=1.0 fall=1
+meas tran tlm when vgsl=3.0 rise=2
+let t_line_mute_ms = (tlm - 1.5)*1000
+meas tran tlu when vgsl=1.0 fall=2
+let t_line_unmute_ms = (tlu - 2.0)*1000
+print t_line_mute_ms t_line_unmute_ms
+meas tran t389 when v(v5)=3.89 fall=1
+meas tran tmute when vgsh=3.0 rise=2
+let t_mute_ms = (tmute - t389)*1000
+print t_mute_ms
+meas tran rail_at_mute_v find v(vp) when vgsh=3.0 rise=2
+meas tran pop_down_mv max hpmv from=3.001 to=5
+meas tran pop_line_down_mv max lnmv from=3.001 to=5
+let vres = v(vhpp) - v(vhpn)
+meas tran tres when vres=4.0 fall=1
+let t_res_dead_s = tres - 3.0
+print t_res_dead_s
+meas tran vgs_at_res_dead_v find vgsh when vres=4.0 fall=1
+meas tran vgs_5s_v find vgsh at=4.99
+meas tran vhold_5s find v(vhold) at=4.99
+* ---- run 2: slow sag and recovery of +5V
+alterparam mode=1
+reset
+tran 100u 4.2 0 100u
+meas tran vth_fall_v find v(v5) when v(pbn)=2.0 fall=1
+meas tran vth_rise_v find v(v5) when v(pbn)=2.0 rise=2
+.endc
+.end

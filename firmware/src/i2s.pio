@@ -1,0 +1,98 @@
+;
+; bass-(inter)face · prototype v1 — I2S programs for the RP2040 PIO
+;
+; The RP2040 is the I2S clock master (decision C-006): it generates
+; BCK 3.072 MHz (GPIO10) and LRCK 48 kHz (GPIO11) for both PCM1808 ADCs and
+; the PCM5102A DAC. MCLK 12.288 MHz for the ADCs comes from a clock output
+; pin (GPIO21), not from the PIO (i2s.c).
+;
+;   i2s_master  one state machine: BCK, LRCK (side-set) and the DAC data line
+;   i2s_rx      two state machines, one per ADC data line
+;
+; I2S framing (Philips): LRCK changes on a falling BCK edge, data changes on
+; falling edges and is valid on rising edges, the MSB is transmitted one bit
+; clock after the LRCK edge, LRCK low = left. 32 bit clocks per slot, 64 per
+; frame, 24-bit samples.
+;
+; tests/test_pio_i2s.py runs the assembled programs in an emulator against a
+; model of the converters and checks framing, bit alignment and timing.
+;
+; The master program follows the pattern of the pico-extras "audio_i2s"
+; program (two instructions per bit, clocks on side-set; BSD-3-Clause,
+; Raspberry Pi), rewritten here for 32-bit slots and the standard I2S phase
+; of LRCK. The receive program is the one of the earlier firmware.
+;
+; SPDX-License-Identifier: MIT
+
+.define PUBLIC BF_PIO_BCK_GPIO  10
+.define PUBLIC BF_PIO_LRCK_GPIO 11
+
+; ---------------------------------------------------------------------------
+; Master: clocks + DAC data.
+;
+;   OUT base   = DAC data pin (GPIO14), shift left, autopull every 32 bits
+;   side-set   = 2 pins, base GPIO10:  bit 0 = BCK, bit 1 = LRCK
+;   PIO clock  = clk_sys / 10 = 6.144 MHz; 2 PIO cycles per bit
+;
+; Every bit takes exactly two instructions: BCK low while the data bit is put
+; on the pin, BCK high one cycle later. Data and LRCK therefore change on the
+; falling BCK edge, 163 ns before and after the rising edges the converters
+; use.
+;
+; A 32-bit word from the FIFO is one slot: bit 31 first. Bits 31..1 go out
+; with the LRCK level of their own slot, bit 0 goes out together with the
+; LRCK edge that starts the next slot: that is the one-bit delay of the I2S
+; format. The DAC reads bit 0 as the "delay bit" and bits 31..8 as the 24-bit
+; sample, so a word is  sample24 << 8  (bit 0 is always 0).
+; First word after the start = left, then right, and so on.
+;
+; The TX FIFO must never run empty: a stalled "out" would stretch the clocks.
+; A DMA channel pair feeds it from a ring buffer for as long as the state
+; machine is enabled (i2s.c), and the FIFO is filled before the start.
+; ---------------------------------------------------------------------------
+.program i2s_master
+.side_set 2
+                                    ;         /--- LRCK
+                                    ;         |/-- BCK
+left_loop:                          ;         ||
+    out  pins, 1            side 0b00       ; bits 31..1 of the left word, LRCK low
+    jmp  x-- left_loop      side 0b01
+    out  pins, 1            side 0b10       ; bit 0 of the left word; LRCK rises: right slot
+    set  x, 30              side 0b11
+right_loop:
+    out  pins, 1            side 0b10       ; bits 31..1 of the right word, LRCK high
+    jmp  x-- right_loop     side 0b11
+    out  pins, 1            side 0b00       ; bit 0 of the right word; LRCK falls: left slot
+public entry_point:
+    set  x, 30              side 0b01
+                                            ; wraps to left_loop
+
+; ---------------------------------------------------------------------------
+; Receive: one data pin (IN base), shift left, autopush every 32 bits.
+; Runs at the full system clock (no divider) and follows the clock pins,
+; which it reads back from the pads the master program drives. It
+; synchronises once to the falling edge of LRCK (start of the left slot) and
+; then counts bit clocks. Because it locks to the pins and not to the start
+; instant of the master, it can be restarted at any time without touching
+; the clocks (i2s.c does that if the bit alignment is ever lost).
+;
+; The first rising BCK edge after the LRCK edge samples the "delay" bit of the
+; I2S format, so a pushed word looks like this (MSB first):
+;     bit 31      : delay bit (last bit of the previous slot, 0 for a PCM1808)
+;     bits 30..7  : the 24-bit sample, MSB first
+;     bits 6..0   : padding of the 32-bit slot
+; sample = (int32_t)(word << 1) >> 8
+;
+; Timing at 61.44 MHz (16.3 ns): a BCK half period is 10 system clocks; the
+; input synchroniser adds 2, so the data pin is sampled about 1 to 2 system
+; clocks after the rising BCK edge, in the middle of the PCM1808's data-valid
+; window (data changes -10 ... +40 ns after the falling edge).
+; ---------------------------------------------------------------------------
+.program i2s_rx
+    wait 1 gpio BF_PIO_LRCK_GPIO       ; right slot in progress ...
+    wait 0 gpio BF_PIO_LRCK_GPIO       ; ... LRCK falls: left slot starts, BCK is low
+.wrap_target
+    wait 1 gpio BF_PIO_BCK_GPIO        ; rising edge: data is valid
+    in   pins, 1
+    wait 0 gpio BF_PIO_BCK_GPIO
+.wrap

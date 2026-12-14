@@ -1,0 +1,3 @@
+Read CLAUDE.md and SPEC.md. The design run is finished (all eight phases done). Now run the round-1 preparation phases from CLAUDE.md ("Round-1 preparation"): pcb_fix and measurement_kit in parallel, then sim_validation, each with checks, reviewer and commit, until `.venv/bin/python scripts/phase.py status` shows everything done.
+
+Do not ask me anything. When finished, give a short report: C641/C643 distances before and after, whether the JLCPCB package changed (and that orders/round1/README.md still matches it), how to use the measurement kit and the simulation comparison after the first board arrives.

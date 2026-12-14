@@ -1,0 +1,54 @@
+Designator,Value,Footprint,LCSC,Reason
+C102,100n 63V film,C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,C600429,"through-hole, hand-soldered (loose part)"
+C407,470u 16V,CP_Radial_D8.0mm_P3.50mm,C43823,"through-hole, hand-soldered (loose part)"
+C409,470u 16V,CP_Radial_D8.0mm_P3.50mm,C43823,"through-hole, hand-soldered (loose part)"
+C505,47u 63V,CP_Radial_D6.3mm_P2.50mm,C359195,"through-hole, hand-soldered (loose part)"
+C507,47u 63V,CP_Radial_D6.3mm_P2.50mm,C359195,"through-hole, hand-soldered (loose part)"
+C722,470u 16V,CP_Radial_D8.0mm_P3.50mm,C43823,"through-hole, hand-soldered (loose part)"
+C725,470u 16V,CP_Radial_D8.0mm_P3.50mm,C43823,"through-hole, hand-soldered (loose part)"
+C731,470u 16V,CP_Radial_D8.0mm_P3.50mm,C43823,"through-hole, hand-soldered (loose part)"
+FID1,Fiducial_1mm_Mask2mm,Fiducial_1mm_Mask2mm,,no part (net tie / test pad / fiducial)
+FID2,Fiducial_1mm_Mask2mm,Fiducial_1mm_Mask2mm,,no part (net tie / test pad / fiducial)
+FID3,Fiducial_1mm_Mask2mm,Fiducial_1mm_Mask2mm,,no part (net tie / test pad / fiducial)
+J101,NMJ6HCD2,Jack_6.35mm_Neutrik_NMJ6HCD2_Horizontal_Pad2.4mm,C368502,"through-hole, hand-soldered (loose part)"
+J401,NMJ6HCD2,Jack_6.35mm_Neutrik_NMJ6HCD2_Horizontal_Pad2.4mm,C368502,"through-hole, hand-soldered (loose part)"
+J501,PJ-611C,Jack_6.35mm_HOOYA_PJ-611C_Horizontal,C309280,"through-hole, hand-soldered (loose part)"
+J502,PJ-611C,Jack_6.35mm_HOOYA_PJ-611C_Horizontal,C309280,"through-hole, hand-soldered (loose part)"
+J503,DIN-327,Jack_XLR_HOOYA_DIN-327_Horizontal,C309324,"through-hole, hand-soldered (loose part)"
+J901,2x7 1.27mm RA X1321WR-2x07J-C40D18,PinHeader_2x07_P1.27mm_Horizontal_Pad1.05mm,C2881827,"through-hole, hand-soldered (loose part)"
+NT701,net tie,NetTie-2_SMD_Pad0.5mm,n/a (copper only),no part (net tie / test pad / fiducial)
+NT702,net tie,NetTie-2_SMD_Pad0.5mm,n/a (copper only),no part (net tie / test pad / fiducial)
+NT703,net tie,NetTie-2_SMD_Pad0.5mm,n/a (copper only),no part (net tie / test pad / fiducial)
+NT704,net tie,NetTie-2_SMD_Pad0.5mm,n/a (copper only),no part (net tie / test pad / fiducial)
+NT705,net tie,NetTie-2_SMD_Pad0.5mm,n/a (copper only),no part (net tie / test pad / fiducial)
+NT706,net tie,NetTie-2_SMD_Pad0.5mm,n/a (copper only),no part (net tie / test pad / fiducial)
+R629,"33R (option, not fitted)",R_0603_1608Metric,n/a (not fitted),DNP (do not place)
+R633,"33R (option, not fitted)",R_0603_1608Metric,n/a (not fitted),DNP (do not place)
+RV101,2x50k log (15A) RK09L12B0A31,Potentiometer_Alps_RK09L_Double_Horizontal,C470474,"through-hole, hand-soldered (loose part)"
+RV301,2x100k lin (1B) RK09L1220A1B,Potentiometer_Alps_RK09L_Double_Horizontal,C470470,"through-hole, hand-soldered (loose part)"
+RV302,2x50k log (15A) RK09L12B0A31,Potentiometer_Alps_RK09L_Double_Horizontal,C470474,"through-hole, hand-soldered (loose part)"
+SW501,SK12D07VG4,SW-TH_SK12D07VG4,C393937,"through-hole, hand-soldered (loose part)"
+TP601,BOOT,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP602,GND,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP603,RUN,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP604,SWCLK,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP605,SWDIO,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP606,TX,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP607,RX,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP701,VRAW+,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP702,VRAW-,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP703,+8V2,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP704,-7V8,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP705,+5VA,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP706,+3V3,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP707,+3V3A,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP708,+5V,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP709,GND,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP710,GND spring (option),TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP801,PWR_BAD,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP802,RUN_N,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP803,RUN_LINE,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP804,MUTE_HP,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+TP805,MUTE_LINE,TestPoint_Pad_D1.5mm,n/a (bare test pad),no part (net tie / test pad / fiducial)
+U401,NJM4556AD,DIP-8_W7.62mm_Socket,C2838125,"through-hole, hand-soldered (loose part)"
+X601,"12.288MHz 3.3V 3225 (option, not fitted)",Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,n/a (not fitted),DNP (do not place)

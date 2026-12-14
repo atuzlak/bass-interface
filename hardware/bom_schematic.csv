@@ -1,0 +1,95 @@
+LCSC,mpn,manufacturer,value,footprint,assembly,library,stock,unit_price_usd,est_price_usd,qty_per_unit,checked,source,designators
+C545214,SMD1206P075TFT,PTTC(Polytronics Tech),0.75A SMD1206P075TFT,Fuse:Fuse_1206_3216Metric,JLCPCB SMD (Economic PCBA),Extended,13349,0.0461,,2,2026-11-20,architecture snapshot,F701 F702
+C38117,SWPA4030S100MT,Sunlord,10uH SWPA4030S100MT,bassface_ee:IND-SMD_L4.0-W4.0_SLW4010S,JLCPCB SMD (Economic PCBA),Extended,,,0.07,1,2026-11-20,public part page; stock and price not shown there (estimate in est_price_usd),L701
+C2079,CJ78L05,"Jiangsu Changjing Electronics Technology Co., Ltd.",CJ78L05,Package_TO_SOT_SMD:SOT-89-3,JLCPCB SMD (Economic PCBA),Extended,136458,0.0694,,1,2026-11-20,architecture snapshot,U705
+C2878631,OPA1679IDR,Texas Instruments,OPA1679IDR,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,JLCPCB SMD (Economic PCBA),Extended,2518,0.9614,,2,2026-11-20,architecture snapshot,U101 U301
+C7466814,P25Q16SH-SSH-IR,PUYA,P25Q16SH-SSH-IR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,JLCPCB SMD (Economic PCBA),Extended,14808,0.286,,1,2026-11-20,architecture snapshot,U605
+C55513,PCM1808PWR,Texas Instruments,PCM1808PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,JLCPCB SMD (Economic PCBA),Extended,45686,0.6284,,2,2026-11-20,architecture snapshot,U601 U602
+C107671,PCM5102APWR,Texas Instruments,PCM5102APWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,JLCPCB SMD (Economic PCBA),Extended,7619,1.4869,,1,2026-11-20,architecture snapshot,U603
+C2040,RP2040,Raspberry Pi,RP2040,Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm,JLCPCB SMD (Economic PCBA),Extended,69646,1.0838,,1,2026-11-20,architecture snapshot,U604
+C113659,TPS61085DGKR,Texas Instruments,TPS61085DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,JLCPCB SMD (Economic PCBA),Extended,22417,0.5468,,1,2026-11-20,architecture snapshot,U704
+C165948,TYPE-C-31-M-12,Korean Hroparts Elec,TYPE-C-31-M-12,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,JLCPCB SMD (Economic PCBA),Extended,488093,0.1864,,1,2026-11-20,architecture snapshot,J701
+C7519,USBLC6-2SC6,STMicroelectronics,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,JLCPCB SMD (Economic PCBA),Extended,25808,0.1558,,1,2026-11-20,architecture snapshot,U701
+C25190,0603WAF270JT5E,UNI-ROYAL(Uniroyal Elec),27R,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Preferred Extended,737715,0.0017,,2,2026-11-18,JLCPCB assembly library,R621 R622
+C22765,0603WAF1201T5E,UNI-ROYAL(Uniroyal Elec),1.2k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,1612011,0.0034,,1,2026-11-18,JLCPCB assembly library,R801
+C22843,0603WAF1501T5E,UNI-ROYAL(Uniroyal Elec),1.5k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,2775452,0.002,,4,2026-11-18,JLCPCB assembly library,R213 R215 R509 R514
+C4177,0603WAF1801T5E,UNI-ROYAL(Uniroyal Elec),1.8k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,479792,0.0021,,2,2026-11-18,JLCPCB assembly library,R402 R409
+C22775,0603WAF1000T5E,UNI-ROYAL(Uniroyal Elec),100R,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,10316373,0.0019,,3,2026-11-18,JLCPCB assembly library,R206 R220 R808
+C17901,1206W4F1000T5E,UNI-ROYAL(Uniroyal Elec),100R 0.25W 1206,Resistor_SMD:R_1206_3216Metric,JLCPCB SMD (Economic PCBA),Basic,,,0.004,8,2026-11-20,public part page; stock and price not shown there (estimate in est_price_usd),R415 R416 R417 R418 R419 R420 R421 R422
+C25803,0603WAF1003T5E,UNI-ROYAL(Uniroyal Elec),100k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,13734674,0.0029,,16,2026-11-18,JLCPCB assembly library,R201 R202 R203 R407 R414 R503 R507 R513 R518 R627 R628 R706 R805 R809 R811 R812
+C14663,CC0603KRX7R9BB104,YAGEO,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,52971018,0.0049,,43,2026-11-18,JLCPCB assembly library,C103 C104 C110 C111 C202 C203 C204 C206 C207 C208 C209 C301 C302 C408 C410 C509 C510 C611 C613 C615 C616 C618 C620 C624 C625 C626 C632 C633 C634 C635 C636 C637 C638 C639 C642 C643 C701 C730 C732 C803 C804 C805 C806
+C14858,CL10C101JB8NNNC,Samsung Electro-Mechanics,100p 50V C0G,Capacitor_SMD:C_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,3192792,0.0085,,11,2026-11-18,JLCPCB assembly library,C101 C401 C404 C502 C504 C506 C508 C601 C603 C605 C607
+C15008,CL31A107MQHNNNE,Samsung Electro-Mechanics,100u 6V3 X5R,Capacitor_SMD:C_1206_3216Metric,JLCPCB SMD (Economic PCBA),Basic,2267255,0.0942,,7,2026-11-18,JLCPCB assembly library,C108 C109 C305 C306 C609 C610 C707
+C7250,0603WAF1005T5E,UNI-ROYAL(Uniroyal Elec),10M,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,960805,0.0022,,3,2026-11-18,JLCPCB assembly library,R101 R519 R520
+C22859,0603WAF100JT5E,UNI-ROYAL(Uniroyal Elec),10R,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,5416623,0.0018,,4,2026-11-18,JLCPCB assembly library,R404 R405 R411 R412
+C25804,0603WAF1002T5E,UNI-ROYAL(Uniroyal Elec),10k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,43999100,0.0019,,7,2026-11-18,JLCPCB assembly library,R111 R210 R211 R618 R619 R630 R632
+C57112,0603B103K500NT,FH (Guangdong Fenghua Advanced Tech),10n 50V X7R,Capacitor_SMD:C_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,4891281,0.0103,,6,2026-11-18,JLCPCB assembly library,C403 C406 C501 C503 C511 C801
+C15850,CL21A106KAYNNNE,Samsung Electro-Mechanics,10u 25V X5R,Capacitor_SMD:C_0805_2012Metric,JLCPCB SMD (Economic PCBA),Basic,8801899,0.0312,,25,2026-11-18,JLCPCB assembly library,C105 C106 C210 C303 C304 C612 C614 C617 C619 C627 C644 C709 C713 C714 C716 C717 C719 C720 C721 C723 C724 C726 C727 C728 C729
+C14709,BLM18PG121SN1D,Murata Electronics,120R@100MHz 2A 50mR BLM18PG121SN1D,Inductor_SMD:L_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,1439088,0.0141,,2,2026-11-18,JLCPCB assembly library,FB701 FB704
+C9002,X322512MSB4SI,YXC Crystal Oscillators,12MHz,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,JLCPCB SMD (Economic PCBA),Basic,447209,0.0937,,1,2026-11-20,architecture snapshot,Y601
+C22797,0603WAF1302T5E,UNI-ROYAL(Uniroyal Elec),13k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,427494,0.0019,,2,2026-11-18,JLCPCB assembly library,R707 R709
+C22808,0603WAF1500T5E,UNI-ROYAL(Uniroyal Elec),150R,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,1237205,0.0015,,1,2026-11-12,JLCPCB assembly library,R102
+C22809,0603WAF1502T5E,UNI-ROYAL(Uniroyal Elec),15k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,3001123,0.0029,,1,2026-11-18,JLCPCB assembly library,R603
+C22935,0603WAF1004T5E,UNI-ROYAL(Uniroyal Elec),1M,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,5258418,0.0018,,24,2026-11-18,JLCPCB assembly library,R103 R104 R105 R207 R208 R209 R221 R301 R302 R303 R304 R307 R310 R406 R413 R502 R506 R703 R806 R810 R815 R816 R819 R820
+C81598,1N4148W,ST(Semtech),1N4148W,Diode_SMD:D_SOD-123,JLCPCB SMD (Economic PCBA),Basic,3003686,0.0124,,8,2026-11-18,JLCPCB assembly library,D401 D403 D501 D503 D701 D705 D801 D803
+C21190,0603WAF1001T5E,UNI-ROYAL(Uniroyal Elec),1k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,31282059,0.0017,,8,2026-11-18,JLCPCB assembly library,R218 R609 R611 R616 R620 R631 R714 R813
+C15849,CL10A105KB8NNNC,Samsung Electro-Mechanics,1u 50V X5R,Capacitor_SMD:C_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,12265793,0.0095,,10,2026-11-18,JLCPCB assembly library,C211 C640 C641 C703 C705 C706 C708 C710 C711 C802
+C22939,0603WAF220KT5E,UNI-ROYAL(Uniroyal Elec),2.2R,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,181785,0.0027,,2,2026-11-18,JLCPCB assembly library,R704 R705
+C4190,0603WAF2201T5E,UNI-ROYAL(Uniroyal Elec),2.2k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,4321661,0.0018,,8,2026-11-18,JLCPCB assembly library,R112 R223 R224 R225 R226 R227 R306 R309
+C22962,0603WAF2200T5E,UNI-ROYAL(Uniroyal Elec),220R,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,1745105,0.0019,,2,2026-11-18,JLCPCB assembly library,R711 R712
+C22961,0603WAF2203T5E,UNI-ROYAL(Uniroyal Elec),220k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,912221,0.0015,,6,2026-11-18,JLCPCB assembly library,R108 R222 R814 R817 R818 R821
+C1603,CL10B221KB8NNNC,Samsung Electro-Mechanics,220p 50V X7R,Capacitor_SMD:C_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,785689,0.0067,,1,2026-11-18,JLCPCB assembly library,C205
+C31850,0603WAF2202T5E,UNI-ROYAL(Uniroyal Elec),22k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,2276907,0.0042,,2,2026-11-18,JLCPCB assembly library,R212 R617
+C1653,CL10C220JB8NNNC,Samsung Electro-Mechanics,22p 50V C0G,Capacitor_SMD:C_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,2836296,0.0089,,6,2026-11-18,JLCPCB assembly library,C107 C201 C402 C405 C630 C631
+C23630,CL10A225KO8NNNC,Samsung Electro-Mechanics,2u2 16V X5R,Capacitor_SMD:C_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,2756204,0.01,,7,2026-11-18,JLCPCB assembly library,C602 C604 C606 C608 C621 C622 C623
+C23018,0603WAF3901T5E,UNI-ROYAL(Uniroyal Elec),3.9k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,774577,0.0017,,1,2026-11-18,JLCPCB assembly library,R217
+C23025,0603WAF3000T5E,UNI-ROYAL(Uniroyal Elec),300R,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,2627974,0.0019,,4,2026-11-18,JLCPCB assembly library,R510 R511 R515 R516
+C23138,0603WAF3300T5E,UNI-ROYAL(Uniroyal Elec),330R,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,2576779,0.0017,,2,2026-11-18,JLCPCB assembly library,R107 R219
+C23140,0603WAF330JT5E,UNI-ROYAL(Uniroyal Elec),33R,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,3954876,0.002,,7,2026-11-18,JLCPCB assembly library,R612 R613 R623 R624 R625 R626 R713
+C4216,0603WAF3302T5E,UNI-ROYAL(Uniroyal Elec),33k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,2801325,0.0021,,3,2026-11-18,JLCPCB assembly library,R403 R410 R802
+C1613,CL10B332KB8NNNC,Samsung Electro-Mechanics,3n3 50V X7R,Capacitor_SMD:C_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,323171,0.0088,,3,2026-11-18,JLCPCB assembly library,C628 C629 C712
+C23178,0603WAF4703T5E,UNI-ROYAL(Uniroyal Elec),470k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,1016115,0.003,,2,2026-11-18,JLCPCB assembly library,R804 R807
+C1623,CL10B474KA8NNNC,Samsung Electro-Mechanics,470n 25V X7R,Capacitor_SMD:C_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,1342331,0.0092,,6,2026-11-18,JLCPCB assembly library,C212 C213 C214 C215 C216 C715
+C23182,0603WAF470JT5E,UNI-ROYAL(Uniroyal Elec),47R,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,1248458,0.0018,,4,2026-11-18,JLCPCB assembly library,R512 R517 R614 R615
+C25819,0603WAF4702T5E,UNI-ROYAL(Uniroyal Elec),47k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,2516803,0.0016,,1,2026-11-18,JLCPCB assembly library,R110
+C1622,CL10B473KB8NNNC,Samsung Electro-Mechanics,47n 50V X7R,Capacitor_SMD:C_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,1742977,0.0057,,1,2026-11-18,JLCPCB assembly library,C704
+C23184,0603WAF4992T5E,UNI-ROYAL(Uniroyal Elec),49.9k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,1328612,0.0029,,1,2026-11-18,JLCPCB assembly library,R204
+C19666,CL10A475KO8NNNC,Samsung Electro-Mechanics,4u7 16V X5R,Capacitor_SMD:C_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,3311481,0.015,,1,2026-11-18,JLCPCB assembly library,C702
+C1779,CL21A475KAQNNNE,Samsung Electro-Mechanics,4u7 25V X5R,Capacitor_SMD:C_0805_2012Metric,JLCPCB SMD (Economic PCBA),Basic,1962034,0.0343,,1,2026-11-18,JLCPCB assembly library,C718
+C23186,0603WAF5101T5E,UNI-ROYAL(Uniroyal Elec),5.1k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,18806671,0.0015,,3,2026-11-18,JLCPCB assembly library,R216 R701 R702
+C23189,0603WAF5601T5E,UNI-ROYAL(Uniroyal Elec),5.6k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,618731,0.0032,,4,2026-11-18,JLCPCB assembly library,R602 R604 R606 R608
+C23206,0603WAF5602T5E,UNI-ROYAL(Uniroyal Elec),56k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,625846,0.0027,,1,2026-11-18,JLCPCB assembly library,R803
+C4260,0603WAF6201T5E,UNI-ROYAL(Uniroyal Elec),6.2k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,532494,0.0023,,3,2026-11-18,JLCPCB assembly library,R601 R605 R607
+C23212,0603WAF6801T5E,UNI-ROYAL(Uniroyal Elec),6.8k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,1137971,0.0019,,6,2026-11-18,JLCPCB assembly library,R214 R305 R308 R401 R408 R610
+C1017,GZ2012D601TF,Sunlord,600R@100MHz 0.5A GZ2012D601TF,Inductor_SMD:L_0805_2012Metric,JLCPCB SMD (Economic PCBA),Basic,724479,0.0151,,2,2026-11-20,architecture snapshot,FB702 FB703
+C23228,0603WAF6800T5E,UNI-ROYAL(Uniroyal Elec),680R,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,1345015,0.0021,,6,2026-11-18,JLCPCB assembly library,R106 R109 R501 R504 R505 R508
+C23242,0603WAF7502T5E,UNI-ROYAL(Uniroyal Elec),75k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,655918,0.0021,,1,2026-11-18,JLCPCB assembly library,R205
+C23254,0603WAF8202T5E,UNI-ROYAL(Uniroyal Elec),82k,Resistor_SMD:R_0603_1608Metric,JLCPCB SMD (Economic PCBA),Basic,887312,0.0027,,2,2026-11-18,JLCPCB assembly library,R708 R710
+C20917,AO3400A,Alpha & Omega Semicon,AO3400A,Package_TO_SOT_SMD:SOT-23,JLCPCB SMD (Economic PCBA),Basic,1553458,0.082,,8,2026-11-20,architecture snapshot,Q401 Q402 Q403 Q404 Q501 Q502 Q503 Q504
+C15127,AO3401A,Alpha & Omega Semicon,AO3401A,Package_TO_SOT_SMD:SOT-23,JLCPCB SMD (Economic PCBA),Basic,1378843,0.0814,,1,2026-11-18,JLCPCB assembly library,Q701
+C8598,B5819W SL,"Jiangsu Changjing Electronics Technology Co., Ltd.",B5819W,Diode_SMD:D_SOD-123,JLCPCB SMD (Economic PCBA),Basic,827749,0.025,,4,2026-11-20,architecture snapshot,D702 D703 D704 D802
+C2500,"BAV99,215",Nexperia,BAV99,Package_TO_SOT_SMD:SOT-23,JLCPCB SMD (Economic PCBA),Basic,1521041,0.0108,,13,2026-11-20,architecture snapshot,D201 D402 D404 D502 D504 D505 D506 D507 D508 D601 D602 D603 D604
+C3113,CJ431,"Jiangsu Changjing Electronics Technology Co., Ltd.",CJ431,Package_TO_SOT_SMD:SOT-23,JLCPCB SMD (Economic PCBA),Basic,468955,0.0353,,1,2026-11-20,architecture snapshot,U801
+C7955,LM393DR2G,onsemi,LM393DR2G,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,JLCPCB SMD (Economic PCBA),Basic,306080,0.0593,,5,2026-11-20,architecture snapshot,U202 U203 U204 U802 U803
+C20526,MMBT3904(RANGE:100-300),"Jiangsu Changjing Electronics Technology Co., Ltd.",MMBT3904,Package_TO_SOT_SMD:SOT-23,JLCPCB SMD (Economic PCBA),Basic,4179980,0.0103,,6,2026-11-20,architecture snapshot,Q101 Q102 Q103 Q201 Q702 Q801
+C8542,SS8550 Y2(RANGE:200-350),"Jiangsu Changjing Electronics Technology Co., Ltd.",SS8550,Package_TO_SOT_SMD:SOT-23,JLCPCB SMD (Economic PCBA),Basic,586443,0.0147,,5,2026-11-20,architecture snapshot,Q703 Q802 Q803 Q804 Q805
+C6961,TL072CDT,STMicroelectronics,TL072CDT,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,JLCPCB SMD (Economic PCBA),Basic,,,0.1,1,2026-11-20,public part page; stock and price not shown there (estimate in est_price_usd),U201
+C5446,XC6206P332MR-G,Torex Semicon,XC6206P332MR,Package_TO_SOT_SMD:SOT-23,JLCPCB SMD (Economic PCBA),Basic,426181,0.1362,,2,2026-11-20,architecture snapshot,U702 U703
+C470470,RK09L1220A1B,ALPSALPINE,2x100k lin (1B) RK09L1220A1B,bassface:Potentiometer_Alps_RK09L_Double_Horizontal,hand-soldered THT,Extended,,,1.5,1,2026-11-20,public part page; stock and price not shown there (estimate in est_price_usd),RV301
+C470474,RK09L12B0A31,ALPSALPINE,2x50k log (15A) RK09L12B0A31,bassface:Potentiometer_Alps_RK09L_Double_Horizontal,hand-soldered THT,Extended,,,1.5,2,2026-11-20,public part page; stock and price not shown there (estimate in est_price_usd),RV101 RV302
+C309324,DIN-327,HOOYA,DIN-327,bassface:Jack_XLR_HOOYA_DIN-327_Horizontal,hand-soldered THT,Extended,1263,0.6611,,1,2026-11-20,architecture snapshot,J503
+C2838125,NJM4556AD,JRC,NJM4556AD,Package_DIP:DIP-8_W7.62mm_Socket,hand-soldered THT,Extended,182,0.475,,1,2026-11-20,architecture snapshot,U401
+C368502,NMJ6HCD2,Neutrik,NMJ6HCD2,bassface:Jack_6.35mm_Neutrik_NMJ6HCD2_Horizontal_Pad2.4mm,hand-soldered THT,Extended,561,3.2611,,2,2026-11-20,architecture snapshot,J101 J401
+C309280,PJ-611C,HOOYA,PJ-611C,bassface:Jack_6.35mm_HOOYA_PJ-611C_Horizontal,hand-soldered THT,Extended,,,0.55,2,2026-11-20,public part page; stock and price not shown there (estimate in est_price_usd),J501 J502
+C393937,SK12D07VG4,SHOU HAN,SK12D07VG4,bassface_ee:SW-TH_SK12D07VG4,hand-soldered THT,Extended,98318,0.0324,,1,2026-11-20,architecture snapshot,SW501
+C600429,R82DC3100DQ50J,KEMET,100n 63V film,Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,hand-soldered THT,"n/a (LCSC, hand-soldered)",,,0.1,1,2026-11-20,public part page; stock and price not shown there (estimate in est_price_usd),C102
+C2881827,X1321WR-2x07J-C40D18,XKB Connection,2x7 1.27mm RA X1321WR-2x07J-C40D18,bassface:PinHeader_2x07_P1.27mm_Horizontal_Pad1.05mm,hand-soldered THT,"n/a (LCSC, hand-soldered)",,,0.25,1,2026-11-20,public part page; stock and price not shown there (estimate in est_price_usd),J901
+C43823,GR477M016F12RR0VL4FP0,Chengx,470u 16V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,hand-soldered THT,"n/a (LCSC, hand-soldered)",,,0.04,5,2026-11-20,public part page; stock and price not shown there (estimate in est_price_usd),C407 C409 C722 C725 C731
+C359195,NXH63V47M6.3*11 LO,SAMYOUNG,47u 63V,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,hand-soldered THT,"n/a (LCSC, hand-soldered)",,,0.07,2,2026-11-20,public part page; stock and price not shown there (estimate in est_price_usd),C505 C507
+C496170,2MD1T1B1M1QES-5,Dailywell,2MD1T1B1M1QES,bassface_ee:SW-TH_2MD1T1B1M2QES-5,"hand-soldered, front panel PCB",Extended,500,1.4119,,1,2026-11-20,architecture snapshot,SW902
+C496169,2MS1T1B1M1QES-5,Dailywell,2MS1T1B1M1QES,bassface_ee:SW-TH_2MS1T1B1M2QES-5,"hand-soldered, front panel PCB",Extended,3738,1.4918,,1,2026-11-20,architecture snapshot,SW901
+C125106,LTST-C230KGKT,Lite-On,green LTST-C230KGKT,LED_SMD:LED_1206_3216Metric_ReverseMount_Hole1.8x2.4mm,"hand-soldered, front panel PCB",Extended,20897,0.0399,,4,2026-11-20,architecture snapshot,D901 D902 D903 D906
+C284942,LTST-C230KFKT,Lite-On,orange LTST-C230KFKT,LED_SMD:LED_1206_3216Metric_ReverseMount_Hole1.8x2.4mm,"hand-soldered, front panel PCB",Extended,721,0.0606,,1,2026-11-20,architecture snapshot,D904
+C125107,LTST-C230KRKT,Lite-On,red LTST-C230KRKT,LED_SMD:LED_1206_3216Metric_ReverseMount_Hole1.8x2.4mm,"hand-soldered, front panel PCB",Extended,52913,0.0475,,1,2026-11-20,architecture snapshot,D905
+C3975133,PM127-2-07-S-4.3,HCTL,2x7 1.27mm socket PM127-2-07-S-4.3,Connector_PinSocket_1.27mm:PinSocket_2x07_P1.27mm_Vertical_SMD,"hand-soldered, front panel PCB","n/a (LCSC, hand-soldered)",,,0.25,1,2026-11-20,public part page; stock and price not shown there (estimate in est_price_usd),J902
+n/a (not fitted),n/a (not fitted),,"33R (option, not fitted)",Resistor_SMD:R_0603_1608Metric,not fitted (DNP),,,,,3,,JLCPCB assembly library,R629 R633 X601

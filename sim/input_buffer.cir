@@ -1,0 +1,68 @@
+* bass-(inter)face prototype v1 - input buffer (U101A OPA1679, sheet "input")                      2026-11-20
+* SPEC [1]: Hi-Z >= 1 Mohm, flat to ~10 Hz, very low noise.  [3]: headroom.  Architecture level table (02 section 2):
+* the follower accepts up to (V+) - 2 V.  Rails at their LOW end (+7.9 / -7.4 V, open items O14 / R-M3): 5.9 V peak.
+* Load = everything on BUF_OUT with the pad switched in (R-M8): pad 680 + 330 ohm, DI 1.5k + 150 ohm, ADC ch 2 divider 15k + 5.1k = 607 ohm.
+* Limits in limits.json:
+*   zin_100hz >= 2.0 Mohm, zin_1khz >= 1.0 Mohm      [1]  3 x 1 Mohm || 10 Mohm, 100 pF + 8 pF op-amp + 2 x 4 pF clamps
+*   lf_10hz_db >= -0.1 dB, lf_30hz_db >= -0.05 dB     [1]  share of the -1 dB at 10 Hz budget (A16)
+*   hf_20khz_db >= -0.1 dB                            flat audio band
+*   ein_buf_uv <= 0.90 uV                             [1]  buffer share (20 Hz - 20 kHz, 1/f included) of the 1.38 uV (-115 dBu) total (O3)
+*   thd_lowrail_pct <= 0.1 %, vpk_lowrail >= 5.8 V    [3]  5.85 V peak (+14.6 dBu) passes cleanly into 607 ohm with the rails at their low end
+*   ipk_load_ma <= 12 mA                              R-M8: peak output current at that level (OPA1679: +/-50 mA short-circuit)
+*   vpk_nominal >= 6.15 V                             [3]  nominal rails +8.27 / -7.87 V: 6.2 V peak = +15.0 dBu
+.include models.inc
+.param vpp=7.9 vnn=-7.4 amp=5.85
+Vp vp 0 {vpp}
+Vn vn 0 {vnn}
+Vin tip 0 dc 0 ac 1 sin(0 {amp} 1k)
+R101 tip 0 10meg
+R102 tip ina 150
+C101 ina 0 100p
+C102 ina hiz 100n
+R103 hiz 0 3meg
+Cin hiz 0 8p
+Q1 vp hiz hiz MMBT3904
+Q2 hiz vn vn MMBT3904
+X1 hiz buf buf vp vn OPAMP
+* loads: pad (switched in), DI network, ADC channel 2 divider
+R106 buf pad 680
+R107 pad 0 330
+R501 buf dix 1.5k
+R502 dix 0 150
+R601 buf ad2 15k
+R602 ad2 0 5.12k
+Vsense buf bufl 0
+Rdummy bufl 0 1g
+.control
+ac dec 50 1 100k
+let zin = 1/mag(i(vin))
+meas ac zin_100hz find zin at=100
+meas ac zin_1khz find zin at=1k
+meas ac lf_10hz_db find vdb(buf) at=10
+meas ac lf_30hz_db find vdb(buf) at=30
+meas ac hf_20khz_db find vdb(buf) at=20k
+noise v(buf) vin dec 30 20 20k
+setplot noise2
+let ein_buf_uv = inoise_total*1e6
+print ein_buf_uv
+tran 1.953125u 9.998046875m 2m 1.953125u
+meas tran vpk_lowrail max v(buf)
+let iload = v(buf)/606.7
+meas tran ipk max iload
+let ipk_load_ma = ipk*1000
+print ipk_load_ma
+linearize v(buf)
+set specwindow=none
+fft v(buf)
+let m = mag(v(buf))
+let thd_lowrail_pct = 100*sqrt(m[16]^2+m[24]^2+m[32]^2+m[40]^2+m[48]^2+m[56]^2+m[64]^2+m[72]^2)/m[8]
+print thd_lowrail_pct
+* nominal rails, 8 V peak in: where does the buffer stop following?
+alterparam vpp=8.27
+alterparam vnn=-7.87
+alterparam amp=8
+reset
+tran 1.953125u 9.998046875m 2m 1.953125u
+meas tran vpk_nominal max v(buf)
+.endc
+.end

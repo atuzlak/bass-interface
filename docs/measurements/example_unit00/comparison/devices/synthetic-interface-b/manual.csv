@@ -1,0 +1,6 @@
+id,measured,status,notes
+A4,-121,,external review (SYNTHETIC)
+A16-32,35,,external review (SYNTHETIC)
+F.price_chf,179,,SYNTHETIC
+RMAA.dynamic_range_dba,112,,"external review, not RMAA (SYNTHETIC)"
+RMAA.thdn_dba,-101,,external review (SYNTHETIC)

@@ -1,0 +1,5 @@
+# bass-(inter)face · prototype v1 - parts ordered under another LCSC number than the one stored in the board / schematic field "LCSC"
+# (cost swaps of the JLCPCB phase; the board file is not changed). Decision in DECISIONS.md.
+Board LCSC,Order LCSC,Order comment,Decision,Reason
+C2079,C71136,78L05G-AB3-R (UTC),C-J03,"Basic instead of Extended (no feeder fee, USD 3.07 per order); same SOT-89 pin-out O-G-I, 5 V 100 mA, output 4.90-5.10 V"
+C3975133,C2684726,2x7 1.27mm socket X1321FV-2x07-C43D24 (straight THT),C-J14,"Loose part of the front panel PCB, not on the main board (make_bom_cpl.py finds no footprint with C3975133; stock_check.py applies it to loose_parts.csv). Enclosure review M2: the panel needs a straight through-hole socket soldered from the outside face (C-E05, C-E14); +USD 1.53 per order"
