@@ -5,15 +5,15 @@
 \begin{minipage}[t]{0.47\linewidth}\centering
 \begin{tabular}[t]{@{}lr@{}}\toprule
 AI design work & \\\midrule
-Working time of the models & \SI{19.6}{h}\\
+Working time of the models [h] & 19.6\\
 Inputs by the author & 18\\
-Tokens processed & 733~million\\
-\quad of which written & 3.7~million\\
-Equivalent at list prices & USD~500\\\bottomrule
+Tokens processed [million] & 733\\
+\quad of which written [million] & 3.7\\
+Equivalent at list prices [USD] & 500\\\bottomrule
 \end{tabular}\end{minipage}\hfill
 \begin{minipage}[t]{0.51\linewidth}\centering
 \begin{tabular}[t]{@{}lr@{}}\toprule
-Boards and parts & USD\\\midrule
+Boards and parts & Amount [USD]\\\midrule
 JLCPCB: five bare boards & 13.30\\
 JLCPCB: assembly of two, with parts & 69.68\\
 JLCPCB: express shipping & 26.84\\
@@ -22,9 +22,9 @@ LCSC: through-hole parts, with shipping & 45.09\\\midrule
 Paid & 143.06\\\bottomrule
 \end{tabular}\end{minipage}
 \end{table}
-\Cref{tab:cost} gives what the result took. \emph{Working time} is the time in which the models were active: the sum of all intervals between log entries shorter than 15~minutes. It is not the calendar time, which was several days. \emph{Inputs} are the messages and commands the author gave to the agents during the design. \emph{Tokens} are the units of text a model reads and writes; most of them are the same project files read again at every step. The price is what these tokens would cost at the list prices of the programming interface; the work ran on a subscription. The figures are a lower bound for a design from nothing, because decisions, scripts and firmware of earlier work by the same agents were reused, which had taken about as long again, and because prompts to a separate chat assistant, which helped to set up the procedure, are not counted. On the other hand the sum also contains documents, the design of a case and the preparation of the tests.
+\Cref{tab:cost} lists the time, the tokens and the money that the result took. \emph{Working time} is the time in which the models were active. It is the sum of all intervals between log entries that are shorter than 15~minutes, and it is not the calendar time, which was several days. \emph{Inputs} are the messages and commands the author gave to the agents during the design. \emph{Tokens} are the units of text that a model reads and writes. Most of them are the same project files, read again at every step. The price is what these tokens would cost at the list prices of the programming interface. The work itself ran on a subscription. The figures are a lower bound for a design from nothing, for two reasons. Decisions, scripts and firmware from earlier work by the same agents were reused, and that work had taken about as long again. Prompts to a separate chat assistant, which helped to set up the procedure, are not counted either. On the other hand, the sum also contains documents, the design of a case and the preparation of the tests.
 
-The boards were made and assembled on one side by JLCPCB; the through-hole parts came from LCSC and were soldered by hand on one board. JLCPCB makes at least five boards and assembles at least two, and the order contains the potentiometers for five units, so that the sum is not the price of one device. For five complete main boards the estimate made before the order is about CHF~44 each, with shipping and import tax.
+JLCPCB made the boards and assembled them on one side. The through-hole parts came from LCSC and were soldered by hand on one board. JLCPCB makes at least five boards and assembles at least two, and the order contains the potentiometers for five units. The sum is therefore not the price of one device. For five complete main boards, the estimate made before the order is about CHF~44 each, with shipping and import tax.
 
 \subsection{Simulated performance}\label{sec:simresults}
 \begin{table}[tb]\centering\small
@@ -39,34 +39,34 @@ The boards were made and assembled on one side by JLCPCB; the through-hole parts
 \includegraphics[width=0.4\linewidth]{sim/figures/fig_sim_gain_hist.pdf}
 \caption{Simulated maximum gain of 100~units with randomly varied part values. Shaded: tolerance band; dotted: design limits.}\label{fig:simgain}
 \end{figure}
-The nominal unit meets all 158~limits (selection in \cref{tab:sim}). The response is set by the coupling capacitors at low frequencies and by the gain stage at high frequencies (\cref{fig:simfr}). The weakest point against tolerances is the maximum gain, which follows the track resistance of the potentiometer: 65~of the 100~units lie inside the limits (\cref{fig:simgain}).
+The nominal unit meets all 158~limits (selection in \cref{tab:sim}). The response is set by the coupling capacitors at low frequencies and by the gain stage at high frequencies (\cref{fig:simfr}). The weakest point against tolerances is the maximum gain, which follows the track resistance of the potentiometer. Of the 100~units, 65 lie inside the limits (\cref{fig:simgain}).
 
 \subsection{Measured performance}\label{sec:measresults}
 \begin{table}[tb]\centering\small
 \caption{Measured values $y\pm U$ ($k=2$). Each column is one device through its own output and input; dBFS refers to that device. Values across both columns of the prototype belong to its input.}\label{tab:meas}
 \resizebox{\linewidth}{!}{\newcommand{\pmx}[1]{$\csname Mx#1Val\endcsname\pm\csname Mx#1U\endcsname$}%
 \newcommand{\both}[1]{\multicolumn{2}{c}{\pmx{#1}}}%
-\begin{tabular}{@{}llcccc@{}}\toprule
- & & \multicolumn{2}{c}{Prototype} & \multicolumn{2}{c}{Commercial reference}\\\cmidrule(lr){3-4}\cmidrule(l){5-6}
-Quantity & Unit & right output & left output & instrument mode & line mode\\\midrule
-Noise floor, \SI{20}{Hz} to \SI{20}{kHz} & dBFS & \pmx{FloorProto} & \pmx{FloorProtoLeft} & \pmx{FloorRefInst} & \pmx{FloorRefLine}\\
-Noise floor, A-weighted & dBFS(A) & \pmx{FloorAProto} & \pmx{FloorAProtoLeft} & \pmx{FloorARefInst} & \pmx{FloorARefLine}\\
-Dynamic range re played full scale & dB(A) & \pmx{DynAProto} & \pmx{DynAProtoLeft} & \pmx{DynARefInst} & \pmx{DynARefLine}\\
-Dynamic range re recording full scale & dB(A) & \pmx{DynARecProto} & \pmx{DynARecProtoLeft} & \pmx{DynARecRefInst} & \pmx{DynARecRefLine}\\
-THD+N at \SI{-1}{dBFS} & dB & \pmx{ThdnMoneProto} & \pmx{ThdnMoneProtoLeft} & \pmx{ThdnMoneRefInst} & \pmx{ThdnMoneRefLine}\\
-THD+N at \SI{0}{dBFS} & dB & \pmx{ThdnZeroProto} & \pmx{ThdnZeroProtoLeft} & \pmx{ThdnZeroRefInst} & \pmx{ThdnZeroRefLine}\\
-Response at \SI{20}{Hz} re \SI{1}{kHz} & dB & \pmx{RespTwentyProto} & \pmx{RespTwentyProtoLeft} & \pmx{RespTwentyRefInst} & \pmx{RespTwentyRefLine}\\
-Response at \SI{20}{kHz} re \SI{1}{kHz} & dB & \pmx{RespTwentyKProto} & \pmx{RespTwentyKProtoLeft} & \pmx{RespTwentyKRefInst} & \pmx{RespTwentyKRefLine}\\
-Gain of the loop at \SI{-20}{dBFS} & dB & \pmx{LoopGainProto} & \pmx{LoopGainProtoLeft} & \pmx{LoopGainRefInst} & \pmx{LoopGainRefLine}\\
-Gain range of the input & dB & \both{GainRangeProto} & \pmx{GainRangeRefInst} & \pmx{GainRangeRefLine}\\
-Output level at full-scale playback$^{a}$ & V RMS & \pmx{OutVProto} & \pmx{OutVProtoLeft} & \pmx{OutVRefInst} & \pmx{OutVRefLine}\\
-Input-referred noise, maximum gain & dBu & \both{ShortDbuProto} & -- & --\\
-\quad A-weighted & dBu(A) & \both{ShortDbuAProto} & -- & --\\\bottomrule
-\multicolumn{6}{@{}l}{\footnotesize $^{a}$\,Prototype: multimeter. Reference: from its published maximum input level (\cref{sec:uncertainty}). The reference was not measured with a shorted input.}
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{Prototype} & \multicolumn{2}{c}{Commercial reference}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Quantity & right output & left output & instrument mode & line mode\\\midrule
+Noise floor, \SI{20}{Hz} to \SI{20}{kHz} [dBFS] & \pmx{FloorProto} & \pmx{FloorProtoLeft} & \pmx{FloorRefInst} & \pmx{FloorRefLine}\\
+Noise floor, A-weighted [dBFS(A)] & \pmx{FloorAProto} & \pmx{FloorAProtoLeft} & \pmx{FloorARefInst} & \pmx{FloorARefLine}\\
+Dynamic range re played full scale [dB(A)] & \pmx{DynAProto} & \pmx{DynAProtoLeft} & \pmx{DynARefInst} & \pmx{DynARefLine}\\
+Dynamic range re recording full scale [dB(A)] & \pmx{DynARecProto} & \pmx{DynARecProtoLeft} & \pmx{DynARecRefInst} & \pmx{DynARecRefLine}\\
+THD+N at \SI{-1}{dBFS} [dB] & \pmx{ThdnMoneProto} & \pmx{ThdnMoneProtoLeft} & \pmx{ThdnMoneRefInst} & \pmx{ThdnMoneRefLine}\\
+THD+N at \SI{0}{dBFS} [dB] & \pmx{ThdnZeroProto} & \pmx{ThdnZeroProtoLeft} & \pmx{ThdnZeroRefInst} & \pmx{ThdnZeroRefLine}\\
+Response at \SI{20}{Hz} re \SI{1}{kHz} [dB] & \pmx{RespTwentyProto} & \pmx{RespTwentyProtoLeft} & \pmx{RespTwentyRefInst} & \pmx{RespTwentyRefLine}\\
+Response at \SI{20}{kHz} re \SI{1}{kHz} [dB] & \pmx{RespTwentyKProto} & \pmx{RespTwentyKProtoLeft} & \pmx{RespTwentyKRefInst} & \pmx{RespTwentyKRefLine}\\
+Gain of the loop at \SI{-20}{dBFS} [dB] & \pmx{LoopGainProto} & \pmx{LoopGainProtoLeft} & \pmx{LoopGainRefInst} & \pmx{LoopGainRefLine}\\
+Gain range of the input [dB] & \both{GainRangeProto} & \pmx{GainRangeRefInst} & \pmx{GainRangeRefLine}\\
+Output level (RMS) at full-scale playback$^{a}$ [V] & \pmx{OutVProto} & \pmx{OutVProtoLeft} & \pmx{OutVRefInst} & \pmx{OutVRefLine}\\
+Input-referred noise, maximum gain [dBu] & \both{ShortDbuProto} & -- & --\\
+\quad A-weighted [dBu(A)] & \both{ShortDbuAProto} & -- & --\\\bottomrule
+\multicolumn{5}{@{}l}{\footnotesize $^{a}$\,Prototype: multimeter. Reference: from its published maximum input level (\cref{sec:uncertainty}). The reference was not measured with a shorted input.}
 \end{tabular}}
 \end{table}
 
-\paragraph{Noise.} \Cref{tab:meas} lists the measured values and \cref{fig:summary} the differences between the devices. Relative to full scale the noise floor of the prototype lies \m{DiffFloorInst}{dB} above that of the reference in instrument mode and \m{DiffFloorLine}{dB} above its line mode. The difference extends over the whole band (\cref{fig:silence}). The two outputs of the prototype agree in noise and dynamic range within the uncertainties.
+\paragraph{Noise.} \Cref{tab:meas} lists the measured values and \cref{fig:summary} the differences between the devices. Relative to full scale, the noise floor (\cref{eq:floor}) of the prototype lies \m{DiffFloorInst}{dB} above that of the reference in instrument mode and \m{DiffFloorLine}{dB} above its line mode. The difference extends over the whole band (\cref{fig:silence}). The two outputs of the prototype agree in noise and dynamic range within the uncertainties.
 
 \begin{figure}[!htb]
 \begin{minipage}[b]{0.56\linewidth}\centering\includegraphics[width=\linewidth]{meas/figures/fig_meas_summary.pdf}
@@ -75,39 +75,38 @@ Input-referred noise, maximum gain & dBu & \both{ShortDbuProto} & -- & --\\
 \caption{THD+N against the played level, \SI{997}{Hz}, \SI{20}{Hz} to \SI{20}{kHz}. Error bars: $U$ ($k=2$), often smaller than the symbol.}\label{fig:thdn}\end{minipage}
 \end{figure}
 \begin{figure}[!htb]\centering\includegraphics[width=0.88\linewidth]{meas/figures/fig_meas_silence.pdf}
-\caption{Noise density with digital silence at minimum gain. Shaded: statistical uncertainty of one spectral estimate ($k=2$). The narrow peaks lie at \SI{50}{Hz} and multiples of it.}\label{fig:silence}\end{figure}
+\caption{Noise density (\cref{eq:welch}) with digital silence at minimum gain. Shaded: statistical uncertainty of one spectral estimate ($\pm2u_G$, \cref{eq:meff}). The narrow peaks lie at \SI{50}{Hz} and multiples of it.}\label{fig:silence}\end{figure}
 
-\paragraph{Distortion.} At low level THD+N falls by \SI{10}{dB} per \SI{10}{dB} of level, which means that it is noise (\cref{fig:thdn}). From about \SI{-10}{dBFS} on distortion takes over. The prototype settles at \m{ThdnMoneProto}{dB} on the right and \m{ThdnMoneProtoLeft}{dB} on the left output. The instrument input of the reference distorts more as the level rises; at full scale the THD+N of the prototype is \m{LessThdnZeroInst}{dB} lower. The line input of the reference is the best of the three. In the spectrum (\cref{fig:tone}) the second and third harmonic dominate in all cases.
+\paragraph{Distortion.} At low level THD+N (\cref{eq:floor}) falls by \SI{10}{dB} per \SI{10}{dB} of level, which means that it is noise (\cref{fig:thdn}). From about \SI{-10}{dBFS} upwards, distortion takes over. The prototype settles at \m{ThdnMoneProto}{dB} on the right and \m{ThdnMoneProtoLeft}{dB} on the left output. The instrument input of the reference distorts more as the level rises. At full scale, the THD+N of the prototype is \m{LessThdnZeroInst}{dB} lower. The line input of the reference is the best of the three. In the spectrum (\cref{fig:tone}), the second and the third harmonic dominate in all cases.
 
 \begin{figure}[!htb]\centering\includegraphics[width=0.88\linewidth]{meas/figures/fig_meas_tone.pdf}
 \caption{Spectrum of the \SI{997}{Hz} tone played at \SI{-1}{dBFS}. The statistical uncertainty of the noise between the lines is about \SI{2}{dB} ($k=2$).}\label{fig:tone}\end{figure}
 
-\paragraph{Frequency response and gain.} The response of the prototype deviates by at most \m{RespMaxDevProto}{dB} from its value at \SI{1}{kHz} (\cref{fig:fr}). The input gain can be varied by \m{GainRangeProto}{dB}, that of the reference by \m{GainRangeRefInst}{dB}. The gain of the loop does not depend on the level for the prototype; for the reference it falls by \m{GainDropRefInst}{dB} between \SI{-40}{dBFS} and \SI{-10}{dBFS}, by the same amount in both modes.
+\paragraph{Frequency response and gain.} The frequency response (\cref{eq:resp}) of the prototype deviates by at most \m{RespMaxDevProto}{dB} from its value at \SI{1}{kHz} (\cref{fig:fr}). The input gain of the prototype can be varied by \m{GainRangeProto}{dB}, and that of the reference by \m{GainRangeRefInst}{dB} (\cref{eq:loopgain}). For the prototype, the gain of the loop (\cref{eq:loopgain}) does not depend on the level. For the reference, it falls by \m{GainDropRefInst}{dB} between \SI{-40}{dBFS} and \SI{-10}{dBFS}, by the same amount in both modes.
 
 \begin{figure}[!htb]\centering\includegraphics[width=0.88\linewidth]{meas/figures/fig_meas_response.pdf}
 \caption{Frequency response relative to \SI{1}{kHz}. (a)~The three self-loops. (b)~The prototype beside the simulated analog recording path, which contains neither converters nor the playback path. Shaded: $U$ ($k=2$) and tolerance band.}\label{fig:fr}\end{figure}
 
-\paragraph{Voltages and comparison of the channels.} \Cref{tab:volt} lists the voltages of the prototype. One of them is outside its design range: the negative amplifier supply, by \SI{0.08}{V}. It also lies \SI{0.07}{V} beyond the simulated band, but inside the range of \SIrange{-8.4}{-7.4}{V} for which the circuit was checked in simulation. At both line outputs full-scale playback gives the same reading. Recorded inside the device, the two playback channels differ by \SI{0.014}{dB} in level. Left and right, THD+N at \SI{0}{dBFS} is \m{PbThdnZeroLeft}{dB} and \m{PbThdnZeroRight}{dB}, the noise \m{PbNoiseLeft}{dBFS} and \m{PbNoiseRight}{dBFS}. As in the loop, the left channel distorts less.
+\paragraph{Voltages and comparison of the channels.} \Cref{tab:volt} lists the voltages of the prototype. One of them, the negative amplifier supply, lies \SI{0.08}{V} outside its design range. It also lies \SI{0.07}{V} beyond the simulated band, but inside the range of \SIrange{-8.4}{-7.4}{V} for which the circuit was checked in simulation. At both line outputs, full-scale playback gives the same reading. Recorded inside the device, the two playback channels differ by \SI{0.014}{dB} in level. On the left and on the right channel, THD+N at \SI{0}{dBFS} is \m{PbThdnZeroLeft}{dB} and \m{PbThdnZeroRight}{dB}, and the noise is \m{PbNoiseLeft}{dBFS} and \m{PbNoiseRight}{dBFS}. As in the loop, the left channel distorts less.
 
 \begin{table}[tb]\centering\small
-\caption{Voltages of the prototype, read with a multimeter ($U$ with $k=2$). Supplies and DC without a signal, output levels without a load. Where two channels or supplies are given: left, right or digital, converters.}\label{tab:volt}
+\caption{Voltages of the prototype, read with a multimeter ($U$ with $k=2$). Supplies and DC without a signal, output levels without a load. Where two values are given, the first belongs to the left channel or the digital supply, the second to the right channel or the converter supply.}\label{tab:volt}
 \newcommand{\pmv}[1]{$\csname Mx#1Val\endcsname\pm\csname Mx#1U\endcsname$}%
-\begin{tabular}{@{}llccc@{}}\toprule
-Quantity & Unit & Measured & Simulated band & Design\\\midrule
-Line outputs at full-scale playback & V RMS & \pmv{OutVProto} each & -- & 2.1\\
-Gain of the headphone amplifier & 1 & \pmv{HpGain} each & -- & 1.26\\
-Largest DC at the line outputs & mV & $\MxDcLine\pm0.1$ & 0.02 to 3.11 & $\leq10$\\
-Largest DC at the headphone outputs & mV & $\MxDcHp\pm0.1$ & 0.03 to 4.24 & $\leq25$\\
-Amplifier supply, positive & V & \pmv{SupP} & 8.09 to 8.41 & 8.1 to 8.4\\
-Amplifier supply, negative & V & \pmv{SupN} & $-8.01$ to $-7.67$ & $-8.0$ to $-7.7$\\
-Supply of the A/D converters & V & \pmv{SupA} & -- & 4.90 to 5.10\\
-\SI{3.3}{V} supplies & V & \pmv{SupD}, \pmv{SupC} & -- & 3.23 to 3.37\\\bottomrule
+\begin{tabular}{@{}lccc@{}}\toprule
+Quantity & Measured & Simulated band & Design\\\midrule
+Line outputs at full-scale playback, RMS [V] & \pmv{OutVProto} each & -- & 2.1\\
+Gain of the headphone amplifier [V/V] & \pmv{HpGain} each & -- & 1.26\\
+Largest DC at the line outputs [mV] & $\MxDcLine\pm0.1$ & 0.02 to 3.11 & $\leq10$\\
+Largest DC at the headphone outputs [mV] & $\MxDcHp\pm0.1$ & 0.03 to 4.24 & $\leq25$\\
+Amplifier supply, positive [V] & \pmv{SupP} & 8.09 to 8.41 & 8.1 to 8.4\\
+Amplifier supply, negative [V] & \pmv{SupN} & $-8.01$ to $-7.67$ & $-8.0$ to $-7.7$\\
+Supply of the A/D converters [V] & \pmv{SupA} & -- & 4.90 to 5.10\\
+\SI{3.3}{V} supplies [V] & \pmv{SupD}, \pmv{SupC} & -- & 3.23 to 3.37\\\bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Measurement against simulation}\label{sec:simmeas}
-Two quantities of the recording path can be compared directly. The measured gain range of \m{GainRangeProto}{dB} agrees within its uncertainty with the lower end of the simulated band of \SIrange{38.84}{41.28}{dB}. It is about \SI{0.7}{dB} below the design limit of \SI{39.5}{dB}; the simulation had predicted this for part of the units (\cref{fig:simgain}). The input-referred noise of \m{ShortDbuProto}{dBu} lies at the quiet end of the simulated band of \SIrange{-116.7}{-115.3}{dBu}, next to the nominal unit, as does its spectral density (\cref{fig:shorted}).
+Two quantities of the recording path can be compared directly. The measured gain range of \m{GainRangeProto}{dB} agrees within its uncertainty with the lower end of the simulated band of \SIrange{38.84}{41.28}{dB}. It is about \SI{0.7}{dB} below the design limit of \SI{39.5}{dB}, which the simulation had predicted for part of the units (\cref{fig:simgain}). The input-referred noise (\cref{eq:ein}) of \m{ShortDbuProto}{dBu} lies at the quiet end of the simulated band of \SIrange{-116.7}{-115.3}{dBu}, next to the nominal unit, as does its spectral density (\cref{fig:shorted}).
 
 \begin{figure}[!htb]\centering\includegraphics[width=0.43\linewidth]{meas/figures/fig_meas_shorted.pdf}
 \caption{Input-referred noise density of the prototype at maximum gain with the input shorted, and the simulated band.}\label{fig:shorted}\end{figure}
-

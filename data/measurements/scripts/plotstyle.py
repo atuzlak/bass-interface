@@ -69,4 +69,4 @@ def freq_axis(ax, lo, hi):
     ax.set_xlim(lo, hi)
     ax.xaxis.set_major_formatter(hz_formatter)
     ax.grid(True, which="minor", alpha=0.15)
-    ax.set_xlabel("Frequency (Hz)")
+    ax.set_xlabel("Frequency [Hz]")

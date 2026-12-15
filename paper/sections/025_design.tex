@@ -1,67 +1,54 @@
 \section{How the model designed it}\label{sec:design}
 \subsection{Procedure}\label{sec:procedure}
-The author wrote the specification: the functions, the interfaces, and requirements for input impedance, gain, low-frequency response, board size and unit cost, and four board layers with a ground plane and a split supply plane; low noise and generous headroom were required in words. The design was carried out by AI agents in Claude Code, a command-line environment in which a model reads and writes files and runs programs. Claude Fable~5.2 made the architecture, the schematic, the simulations with their limits, the board layout, the firmware and most of the manufacturing data. Claude Opus~5.5 then moved two capacitors on the board, made the tolerance simulation and completed the manufacturing data and the documents. Counted in model calls the shares are 52 and \SI{48}{\percent}. The author did not draw, place or route any part of the circuit. Of the 18~inputs during the design, ten only told the agents to continue, four started a stage of the work, three were commands such as the choice of the model, and one asked about progress; none concerned the circuit, the placement or the routing. The rules that the author had set up for the agents do contain general guidance on the layout, for example to keep the input stage away from the switching converter; one rule, added after the first layout, asked for the two capacitors to be moved closer to their pins, as the reviewing agent had recommended.
+The design was carried out by AI agents in Claude Code, a command-line environment in which a model reads and writes files and runs programs. Claude Fable~5.2 made the architecture, the schematic, the simulations with their limits, the board layout, the firmware and most of the manufacturing data. Claude Opus~5.5 then moved two capacitors on the board, made the tolerance simulation and completed the manufacturing data and the documents. Of all model calls, \SI{52}{\percent} went to Claude Fable~5.2 and \SI{48}{\percent} to Claude Opus~5.5. The author did not draw, place or route any part of the circuit. Of the 18~inputs during the design, ten only told the agents to continue, four started a stage of the work, three were commands such as the choice of the model, and one asked about progress. None of them concerned the circuit, the placement or the routing. The rules that the author had set up for the agents do contain general guidance on the layout, for example to keep the input stage away from the switching converter. After the first layout, one rule was added. It asked for the two capacitors to be moved closer to their pins, as the reviewing agent had recommended.
 
-The order of work was architecture, schematic with simulation, board layout and firmware, manufacturing data. Each step had the same form. A working agent produced the files and recorded its decisions with reasons; automatic checks ran; then a second agent, started without the context of the first, reviewed the result against the specification and the data sheets and accepted or rejected it. The working agent set the limits of the simulation from the specification. Relaxing a limit in order to meet it was forbidden, and the reviewing agent checked the changes of limits.
+The work went in this order: architecture, schematic with simulation, board layout and firmware, and manufacturing data. Each step had the same form. A working agent produced the files and recorded its decisions with reasons. Automatic checks then ran. Finally a second agent, started without the context of the first, reviewed the result against the specification and the data sheets and accepted or rejected it. The working agent set the limits of the simulation from the specification. Relaxing a limit in order to meet it was forbidden, and the reviewing agent checked the changes of the limits.
 
 \subsection{A circuit board as text}\label{sec:astext}
 The model did not draw in the graphical editor. Every step was expressed as text and checked by a program:
 
 \begin{itemize}
-\item \emph{Schematic.} A script written by the model generates the KiCad schematic. The check is the electrical rule check and the netlist, the list of all parts and their connections.
-\item \emph{Circuit values.} The circuit is also written as input for the simulator ngspice, with the limits in a file of their own. The check is a number, for example a noise level or a corner frequency, against its limit.
-\item \emph{Placement and routing.} Positions and tracks are computed by a script with a path search on a grid, in which the cost of a path expresses engineering rules: the high-impedance node first, the fast converter clocks on one layer, distance between digital and analog tracks. The check is the design rule check including the comparison of board and schematic. The result is a board with about 6600~track segments and 940~vias (plated holes that connect the layers), no rule violation and no open connection.
+\item \emph{Schematic.} A script written by the model generates the KiCad schematic. It is checked by the electrical rule check and by the netlist, the list of all parts and their connections.
+\item \emph{Circuit values.} The circuit is also written as input for the simulator ngspice, with the limits in a file of their own. Each check compares a number, for example a noise level or a corner frequency, with its limit.
+\item \emph{Placement and routing.} Positions and tracks are computed by a script with a path search on a grid. The cost of a path expresses engineering rules: route the high-impedance node first, keep the fast converter clocks on one layer, and keep digital and analog tracks apart. The result is checked by the design rule check, which includes the comparison of board and schematic. The board has about 6600~track segments and 940~vias (plated holes that connect the layers), without a rule violation or an open connection.
 \item \emph{Supply plane.} Six supply voltages share one inner layer. The areas were computed with kicad-splitplane, a tool by the author, so that each supply is one connected area.
 \item \emph{Firmware.} It is compiled, and its logic is tested on a computer, including an emulation of the programs that generate the converter signals.
 \end{itemize}
-Checks of this kind find wrong connections. They do not find a poor design. The following decisions are those on which the performance depends.
+Checks of this kind find wrong connections, but they do not find a poor design. The decisions on which the performance depends are described in the following subsections.
 
 \subsection{Supply voltage: headroom against USB power}\label{sec:rails}
-The playback converter delivers \SI{3.0}{V} peak at full scale, and the level plan puts full scale of the recording converter at \SI{3.3}{V} peak. The stages around them must not clip first. From \SI{5}{V} of USB this requires generated supplies, and every volt of headroom costs current from a port that gives \SI{500}{mA}. \Cref{tab:rails} shows the alternatives the model calculated. The calculation uses the input range of the amplifiers from the data sheet and not the supply voltage, because the input range limits the headroom here. In the finished design the headroom is \SI{5.6}{dB} for the nominal unit and the worst-case current without signal \SI{382}{mA}. With headphones driven into hard clipping the chosen supply can also exceed \SI{500}{mA} in the worst case.
+The playback converter delivers \SI{3.0}{V} peak at full scale, and the level plan puts full scale of the recording converter at \SI{3.3}{V} peak. The stages around them must not clip first. With the \SI{5}{V} of USB this requires supplies generated on the board, and every volt of headroom costs current from a port that supplies \SI{500}{mA}. \Cref{tab:rails} shows the alternatives the model calculated. The calculation uses the input range of the amplifiers from the data sheet and not the supply voltage, because the input range limits the headroom here. In the finished design the headroom is \SI{5.6}{dB} for the nominal unit, and the worst-case current without a signal is \SI{382}{mA}. With headphones driven into hard clipping, the chosen supply can also exceed \SI{500}{mA} in the worst case.
 
 \begin{table}[!htb]\centering\small
 \caption{Alternatives for the analog supply, as calculated for the decision. Headroom: clipping level of the analog stages above the full scale of the A/D converter. Current: worst case, no signal.}\label{tab:rails}
 \begin{tabular}{@{}lrrl@{}}\toprule
-Analog supply & Headroom & Current from USB & Assessment\\\midrule
-\SI{5}{V}, single & \SI{-2}{dB} & \SI{150}{mA} & clips before the converter\\
-$\pm$\SI{5}{V} & $<$\,\SI{0}{dB} & \SI{230}{mA} & clips before the converter\\
-about $\pm$\SI{8}{V} & \SI{5.3}{dB} & \SI{350}{mA} & chosen\\
-$\pm$\SI{10}{V} & \SI{7.5}{dB} & \SI{390}{mA} & exceeds \SI{500}{mA} with headphones\\\bottomrule
+Analog supply [V] & Headroom [dB] & Current from USB [mA] & Assessment\\\midrule
+5, single & $-2$ & 150 & clips before the converter\\
+$\pm5$ & $<0$ & 230 & clips before the converter\\
+about $\pm8$ & 5.3 & 350 & chosen\\
+$\pm10$ & 7.5 & 390 & exceeds \SI{500}{mA} with headphones\\\bottomrule
 \end{tabular}\end{table}
 
 \subsection{One level plan}
-All stages share one reference level. Full scale of the recording converter is set \SI{1}{dB} above full scale of the playback converter, so that the recorded monitor mix cannot clip on playback alone. With the pad switched off, the analog stages of the recording path clip about \SI{5}{dB} later than the converter (simulated): a recording that is not clipped has then not been clipped by the analog circuit either. Two stereo converters have four inputs; the monitor mix and the instrument use three. The fourth records the instrument a second time in front of the gain control. A wrong gain setting therefore does not spoil a take.
+All stages share one reference level. Full scale of the recording converter is set \SI{1}{dB} above full scale of the playback converter, so that the recorded monitor mix cannot clip on playback alone. With the pad switched off, the analog stages of the recording path clip about \SI{5}{dB} later than the converter (simulated). A recording that is not clipped has therefore not been clipped by the analog circuit either. The two stereo converters have four inputs, and the monitor mix and the instrument use three of them. The fourth records the instrument a second time, in front of the gain control. A wrong gain setting therefore does not spoil a take.
 
-\subsection{Noise}
+\subsection{Keeping digital noise out}
 The quietest signal is the instrument behind a gain of up to \SI{40}{dB}. A switching converter, a microcontroller and USB share its board. Four measures keep them apart:
 
 \begin{itemize}
 \item \emph{Distance.} The input stage and the switching converter sit in opposite corners, \SI{81}{mm} apart on a board of \SI{100}{mm}.
-\item \emph{An undivided ground plane.} It is not cut into an analog and a digital half. At high frequencies the return current of a track flows directly beneath it; with separate areas for the parts, the currents largely separate by themselves, and no track has to cross a gap in the ground. The fast converter clocks run on the top layer, directly above the ground.
-\item \emph{Filtered supplies.} The generated voltages pass a filter with a transistor stage whose simulated attenuation is \SI{56}{dB} at \SI{1}{kHz} and far more at the switching frequency. The supply of the converters is regulated separately, because their full scale follows it.
+\item \emph{An undivided ground plane.} It is not cut into an analog and a digital half. At high frequencies the return current of a track flows directly beneath it. With separate areas for the parts, the currents therefore largely separate by themselves, and no track has to cross a gap in the ground. The fast converter clocks run on the top layer, directly above the ground.
+\item \emph{Filtered supplies.} The generated voltages pass a filter with a transistor stage, whose simulated attenuation is \SI{56}{dB} at \SI{1}{kHz} and far more at the switching frequency. The supply of the converters is regulated separately, because their full scale follows it.
 \item \emph{A short high-impedance node.} It is routed first, on one layer and without a via, and other tracks keep their distance.
 \end{itemize}
 
 \subsection{Two clocks}
-The clocks of the computer and of the device are never exactly equal. At \SI{48}{kHz} a difference of 100~parts per million is about five samples per second. Without a countermeasure these samples would have to be dropped or repeated, which is audible as clicks. The firmware uses asynchronous transfer: the device's crystal sets the rate, and the device tells the computer continuously how many samples it needs. Samples pass unchanged, without resampling.
+The clocks of the computer and of the device are never exactly equal. At \SI{48}{kHz} a difference of 100~parts per million is about five samples per second. Without a countermeasure, these samples would have to be dropped or repeated, which is audible as clicks. The firmware therefore uses asynchronous transfer: the device's crystal sets the rate, and the device tells the computer continuously how many samples it needs. Samples pass unchanged, without resampling.
 
-The converter clock comes from the microcontroller, which saves an oscillator but adds jitter. Its effect was estimated before the decision: for a full-scale tone of frequency $f$ and a jitter $t_\mathrm{j}$ the signal-to-noise ratio is limited to $-20\log_{10}(2\pi f t_\mathrm{j})$. With an assumed jitter of \SI{200}{ps} (the data sheet gives no value) this is \SI{118}{dB} at \SI{1}{kHz} and \SI{98}{dB} at \SI{10}{kHz}. The second value is about the dynamic range of the converter. It was accepted because an electric bass has little signal there.
+The converter clock comes from the microcontroller, which saves an oscillator but adds jitter. Its effect was estimated before the decision. If the sampling instants scatter with the RMS value $t_\mathrm{j}$, the signal-to-noise ratio of a full-scale tone of frequency $f$ is limited to $-20\log_{10}(2\pi f t_\mathrm{j})$~\cite{shinagawa1990}. With an assumed jitter of \SI{200}{ps} (the data sheet gives no value), this is \SI{118}{dB} at \SI{1}{kHz} and \SI{98}{dB} at \SI{10}{kHz}. The second value is about the dynamic range of the converter. It was accepted because an electric bass has little signal there.
 
 \subsection{Switching on and off}
-An output that is switched on before its supplies have settled produces a thump in the loudspeaker. A supervisor circuit keeps the line and headphone outputs muted for about one second after power-up and closes the mute within about \SI{0.3}{ms} when the supply fails (both simulated). The circuit does not need the microcontroller, and neither does the analog path. By design, the instrument is therefore still heard if the firmware has crashed, or on a charger without a computer.
+An output that is switched on before its supplies have settled produces a thump in the loudspeaker. A supervisor circuit keeps the line and headphone outputs muted for about one second after power-up, and it closes the mute within about \SI{0.3}{ms} when the supply fails (both simulated). The circuit does not need the microcontroller, and neither does the analog path. By design, the instrument is therefore still heard if the firmware has crashed, or on a charger without a computer.
 
 \subsection{Tools}\label{sec:tools}
-\Cref{tab:tools} lists the tools. Apart from Claude Code and its models, they are free software.
-
-\begin{table}[!b]\centering\small
-\caption{Tools used. ``n/r'': version not recorded.}\label{tab:tools}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{33mm}>{\raggedright\arraybackslash}X@{}}\toprule
-Purpose & Tool and version\\\midrule
-AI & Claude Code (n/r) with Claude Fable~5.2 and Claude Opus~5.5\\
-Schematic and layout & KiCad~10.0.8 with its command line and Python interface; kicad-splitplane~0.6.0 (split supply plane); easyeda2kicad~1.0.1 (footprints); kicad-skip~0.2.5 and kiutils~1.4.8 (file access); CadQuery~2.8.0 (3D models); project scripts for schematic generation, placement and routing\\
-Simulation & ngspice~45.2 with behavioural models and a Monte Carlo package written in the project\\
-Firmware & software kit of the microcontroller manufacturer~2.3.1, TinyUSB~0.21.0, GNU Arm Embedded GCC~15.2.1, CMake~4.2.3, emulator for the signal generator of the microcontroller~0.88.0\\
-Manufacturing data & kicad-jlcpcb-tools (parts list, placement file), JLCKicadTools (rotation rules), gerbonara~1.6.3 (inspection), InteractiveHtmlBom~2.12.0 (hand assembly)\\
-Rendering & Blender~5.3.0 (Cycles), pcb2blender~2.17.5\\
-Measurement and analysis & ALSA playback and recording (n/r), Python~3.14.4, NumPy~2.5.4, SciPy~1.18.1, soundfile~0.14.0, pandas~3.1.1, Matplotlib~3.11.2\\\bottomrule
-\end{tabularx}\end{table}
+\Cref{app:tools} lists the tools with their versions. Apart from Claude Code and its models, they are free software. The main ones are KiCad for the schematic and the board, ngspice for the simulation, and Python with NumPy and SciPy for the analysis of the measurements.

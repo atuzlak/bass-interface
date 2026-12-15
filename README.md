@@ -13,7 +13,7 @@ Above: photos of the unit I measured. Below: renderings from the design data.
 
 - **Paper:** [Can a current AI model design real hardware?](paper/can-ai-design-hardware.pdf) (PDF)
 - **Web page:** <https://people.ee.ethz.ch/~atuzlak/ai-hardware/>
-- **Archive with DOI:** *link follows*
+- **Archive with DOI:** <https://doi.org/10.5281/zenodo.25204622>
 
 ## What it does
 

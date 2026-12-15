@@ -34,7 +34,7 @@ def fig(h, n=1, w=W, **k): return plt.subplots(1, n, figsize=(w, h), constrained
 
 def faxis(ax, lo=20, hi=20e3):
     ax.set_xscale("log"); ax.set_xlim(lo, hi); ax.xaxis.set_major_formatter(ps.hz_formatter)
-    ax.grid(True, which="minor", alpha=0.15); ax.set_xlabel("Frequency (Hz)")
+    ax.grid(True, which="minor", alpha=0.15); ax.set_xlabel("Frequency [Hz]")
 
 
 def save(f, name): f.savefig(FIG / name); plt.close(f)
@@ -49,7 +49,7 @@ for _, key, lab, col, _, _ in DEV:
     y = c[key + "_dbfs_per_rthz"]
     ax.fill_between(c["f_hz"], y - us, y + us, color=col, alpha=0.25, lw=0)
     ax.plot(c["f_hz"], y, color=col, lw=0.6, label=lab)
-faxis(ax); ax.set_ylabel(r"Noise density (dBFS/$\sqrt{\mathrm{Hz}}$)")
+faxis(ax); ax.set_ylabel(r"Noise density [dBFS/$\sqrt{\mathrm{Hz}}$]")
 ax.set_ylim(-160, -115); ax.legend(loc="upper right", ncol=3)
 save(f, "fig_meas_silence.pdf")
 
@@ -60,7 +60,7 @@ for ax, (_, key, lab, col, _, _), p in zip(axs, DEV, "abc"):
     ax.plot(c["f_hz"], c[key + "_dbfs"], color=col, lw=0.6)
     faxis(ax); ax.set_ylim(-160, 5); ax.text(0.03, 0.97, f"({p}) {lab}", transform=ax.transAxes, va="top", fontsize=7,
                                             bbox=dict(fc="white", ec="none", pad=1))
-axs[0].set_ylabel("Level (dBFS)")
+axs[0].set_ylabel("Level [dBFS]")
 save(f, "fig_meas_tone.pdf")
 
 # 3 THD+N versus level
@@ -69,7 +69,7 @@ LV = [("Msixty", -60), ("Mforty", -40), ("Mtwenty", -20), ("Mten", -10), ("Msix"
 for d, _, lab, col, mk, ls in [("Proto", 0, "prototype, right channel", OI["blue"], "o", "-"), ("ProtoLeft", 0, "prototype, left channel", OI["skyblue"], "D", ":")] + DEV[1:]:
     y, u = zip(*[v("ThdnLevel" + d + n) for n, _ in LV])
     ax.errorbar([x for _, x in LV], y, yerr=u, color=col, marker=mk, ls=ls, lw=0.9, ms=3, capsize=2, elinewidth=0.7, label=lab)
-ax.set_xlabel("Played level (dBFS)"); ax.set_ylabel("THD+N (dB)"); ax.legend(loc="lower left")
+ax.set_xlabel("Played level [dBFS]"); ax.set_ylabel("THD+N [dB]"); ax.legend(loc="lower left")
 save(f, "fig_meas_thdn.pdf")
 
 # 4 response
@@ -87,7 +87,7 @@ ax.fill_between(s["freq_hz"], s["gain_min_min_db"], s["gain_min_max_db"], color=
 ax.plot(s["freq_hz"], s["gain_min_nominal_db"], color=OI["orange"], ls="--", lw=0.9, label="simulated analog recording path")
 for ax, p in zip(axs, "ab"):
     faxis(ax); ax.set_ylim(-0.25, 0.1); ax.legend(loc="lower center"); ax.text(0.02, 0.97, f"({p})", transform=ax.transAxes, va="top")
-axs[0].set_ylabel("Level re 1 kHz (dB)")
+axs[0].set_ylabel("Level re 1 kHz [dB]")
 save(f, "fig_meas_response.pdf")
 
 # 5 input-referred noise density at maximum gain, input shorted
@@ -103,7 +103,7 @@ ax.fill_between(c["f_hz"], y * 10 ** (-U / 20), y * 10 ** (U / 20), color=OI["bl
 ax.plot(c["f_hz"], y, color=OI["blue"], lw=0.6, label=r"measured, band $\pm U$")
 faxis(ax); ax.set_yscale("log"); ax.set_ylim(4, 200)
 ax.yaxis.set_major_formatter(ps.FuncFormatter(lambda q, _: f"{q:g}"))
-ax.set_ylabel(r"Input-referred noise (nV/$\sqrt{\mathrm{Hz}}$)"); ax.legend(loc="upper right")
+ax.set_ylabel(r"Input-referred noise [nV/$\sqrt{\mathrm{Hz}}$]"); ax.legend(loc="upper right")
 save(f, "fig_meas_shorted.pdf")
 
 # 6 summary of differences, positive = prototype better
@@ -117,6 +117,6 @@ for k, (_, nm, sg) in enumerate(rows):
         ax.errorbar(sg * a, k + dy, xerr=u, color=col, marker=mk, ms=4, capsize=2, lw=0.9, ls="none",
                     label=("against instrument mode" if m == "Inst" else "against line mode") if k == 0 else None)
 ax.axvline(0, color="black", lw=0.7); ax.set_yticks(range(len(rows)), [r[0] for r in rows]); ax.invert_yaxis(); ax.set_xlim(-20, 14)
-ax.set_xlabel("Advantage of the prototype over the reference (dB)"); ax.legend(loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=2)
+ax.set_xlabel("Advantage of the prototype over the reference [dB]"); ax.legend(loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=2)
 save(f, "fig_meas_summary.pdf")
 print("figures written")

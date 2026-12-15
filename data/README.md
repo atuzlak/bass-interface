@@ -4,6 +4,8 @@ Recordings, analysis, simulation results and design instructions for **bass-(int
 
 Author: Aleksandar Tuzlak, atuzlak@ethz.ch, https://people.ee.ethz.ch/~atuzlak/
 
+Paper and this package: https://doi.org/10.5281/zenodo.25204622
+
 ## What you can check with it
 
 | Statement in the paper | Where |
