@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this design or its measurements, please cite the paper."
+title: "bass-(inter)face prototype v1"
+abstract: "USB audio interface for electric bass, designed by AI agents from a written specification, built and measured."
+authors:
+  - family-names: Tuzlak
+    given-names: Aleksandar
+    orcid: "https://orcid.org/0009-0004-1464-5536"
+repository-code: "https://github.com/atuzlak/bass-interface"
+url: "https://people.ee.ethz.ch/~atuzlak/ai-hardware/"
+license:
+  - CERN-OHL-S-2.0
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - open hardware
+  - USB audio interface
+  - KiCad
+  - AI agents
+preferred-citation:
+  type: generic
+  title: "Can a current AI model design real hardware?"
+  authors:
+    - family-names: Tuzlak
+      given-names: Aleksandar
+      orcid: "https://orcid.org/0009-0004-1464-5536"
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25204622"
+  url: "https://doi.org/10.5281/zenodo.25204622"
+  notes: "Preprint, not peer-reviewed"

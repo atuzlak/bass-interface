@@ -1,0 +1,69 @@
+\clearpage
+\appendix
+\renewcommand{\theequation}{\thesection\arabic{equation}}\renewcommand{\theHequation}{app.\thesection\arabic{equation}}
+\setcounter{equation}{0}
+\section{Definitions and analysis}\label{app:defs}
+This appendix gives the quantities of \cref{sec:quantities} in full, as the analysis computes them.
+
+\subsection{Levels and spectra}\label{app:levels}
+For samples $x_n$ ($n=0,\dots,N-1$, sampling rate $f_\mathrm{s}=\SI{48}{kHz}$), the factor~2 in \cref{eq:dbfs} makes a sine of full amplitude read \SI{0}{dBFS}. Single values come from one discrete Fourier transform over the whole analysis window, with a window function $w_n$ and the mean $\bar x$ removed:
+\begin{equation}
+P_k = \frac{2\,|X_k|^2}{N^2\,\overline{w^2}},\qquad X_k=\sum_{n=0}^{N-1} w_n\,(x_n-\bar x)\,\mathrm{e}^{-2\pi\mathrm{i}kn/N},\qquad f_k=k f_\mathrm{s}/N.\label{eq:spec}
+\end{equation}
+The $P_k$ add up to the mean square, so that \cref{eq:dbfs} gives the level of any sum of bins. The band $\mathcal{B}$ contains the bins from \SI{20}{Hz} to \SI{20}{kHz}, and bins outside it are not counted. For the A-weighting, every bin is weighted, $P^\mathrm{A}_k=P_k\,10^{A(f_k)/10}$. The weight is the analytic curve of IEC~61672-1~\cite{iec61672}, with $f_1=\SI{20.6}{Hz}$, $f_2=\SI{107.7}{Hz}$, $f_3=\SI{737.9}{Hz}$, $f_4=\SI{12194}{Hz}$ and a constant that sets $A(\SI{1}{kHz})\approx\SI{0}{dB}$:
+\begin{equation}
+A(f) = 20\log_{10}\bigl[f_4^2 f^4\big/\bigl((f^2+f_1^2)\,(f^2+f_2^2)^{1/2}(f^2+f_3^2)^{1/2}(f^2+f_4^2)\bigr)\bigr]+\SI{2.00}{dB}.\label{eq:aweight}
+\end{equation}
+
+\subsection{Noise}\label{app:noise}
+The noise floor $L_\mathrm{N}$ of \cref{eq:floor} is computed unweighted or with $P^\mathrm{A}_k$. The \emph{noise density} $G$ is estimated with Welch's method~\cite{welch1967}. $M$ overlapping segments $m$ of $N$ samples, each multiplied by a window $w_n$, give averaged periodograms. Here the window is a Hann window of 16\,384~samples, with \SI{50}{\percent} overlap:
+\begin{equation}
+G(f_k) = \frac{4}{f_\mathrm{s}\sum_n w_n^2}\,\frac{1}{M}\sum_{m=1}^{M}\bigl|X^{(m)}_k\bigr|^2.\label{eq:welch}
+\end{equation}
+One factor~2 in $G$ makes it one-sided, and the other refers it to a full-scale sine. $10\log_{10}G$ is given in dBFS/$\sqrt{\mathrm{Hz}}$. The standard uncertainty of every value of $G$, in decibels, is
+\begin{equation}
+u_G\approx\frac{10}{\ln 10}\,\frac{1}{\sqrt{M_\mathrm{eff}}},\label{eq:meff}
+\end{equation}
+where $M_\mathrm{eff}<M$ is the number of independent averages, which follows from the overlap of the windows~\cite{welch1967}. A resistance $R$ at the absolute temperature $T$ has the thermal noise voltage density $\sqrt{4k_\mathrm{B}TR}$, and in the bandwidth $B$ the noise voltage~\cite{johnson1928,nyquist1928}
+\begin{equation}
+V_R=\sqrt{4k_\mathrm{B}TRB},\qquad k_\mathrm{B}=\SI{1.380649e-23}{J/K}.\label{eq:thermal}
+\end{equation}
+In \cref{eq:ein}, $L_{\mathrm{N},\max}-\Delta G$ is the noise in dBFS relative to the full scale at minimum gain, and $L_\mathrm{FS}$ converts it to dBu.
+
+\subsection{Distortion and frequency response}\label{app:thdn}
+For a tone near \SI{997}{Hz} with its largest bin $k_0$, the tone and the residual of \cref{eq:floor} are, with $2W+1$ bins for the tone,
+\begin{equation}
+P_\mathrm{T}=\sum_{|k-k_0|\le W}P_k,\qquad P_\mathrm{R}=\sum_{k\in\mathcal{B}}P_k-P_\mathrm{T},\qquad W=12.\label{eq:thdn}
+\end{equation}
+For the frequency response, the Fourier transforms $S$ of the played and $Y$ of the recorded sweep give $H=|Y|/|S|$. It is averaged in power over 1/12~octave, from $f_\mathrm{c}\,2^{-1/24}$ to $f_\mathrm{c}\,2^{1/24}$, and referred to \SI{1}{kHz}:
+\begin{equation}
+L_H(f_\mathrm{c}) = 10\log_{10}\overline{H^2}\big|_{f_\mathrm{c}}-10\log_{10}\overline{H^2}\big|_{\SI{1}{kHz}}.\label{eq:resp}
+\end{equation}
+
+\subsection{Uncertainty}\label{app:gum}
+\emph{Type~A:} a quantity evaluated in $n$ blocks of a recording has $u_\mathrm{A}=s_\mathrm{b}/\sqrt{n}$, where $s_\mathrm{b}$ is the standard deviation of the block values. It is computed in decibels, or in power where the values spread by more than \SI{1}{dB}. \emph{Type~B:} a component within $\pm a$ with equal probability (rectangular distribution) has $u=a/\sqrt3$. A one-sided bound of width $a$ has $u=a/\sqrt{12}$, and the difference $\Delta$ between two recordings of one condition gives $u=|\Delta|/\sqrt2$. The accuracy of a multimeter, $\pm(p\,|V|+n_\mathrm{d}\,d)$ with the fraction $p$ of the reading $V$ and $n_\mathrm{d}$ digits of size $d$, is such a half-width $a$. The combined standard uncertainty is
+\begin{equation}
+u_\mathrm{c}=\sqrt{u_\mathrm{A}^2+\textstyle\sum_i u_i^2},\label{eq:ucfull}
+\end{equation}
+and \cref{eq:uc} gives the expanded uncertainty. For the difference of two results treated as uncorrelated, $u_\mathrm{c}^2(y_1-y_2)=u_\mathrm{c}^2(y_1)+u_\mathrm{c}^2(y_2)$.
+
+\subsection{Tolerance band}\label{app:mc}
+A simulation has no uncertainty of this kind. The spread of the part values is described by a Monte Carlo simulation. For every unit $j$, each part value $x_i$ is drawn independently from its tolerance distribution, for most parts uniformly within $\pm t_i$ of the nominal value:
+\begin{equation}
+y_j=f(x_{1,j},\dots,x_{m,j}),\qquad j=1,\dots,J,\qquad J=100.\label{eq:mc}
+\end{equation}
+The \emph{tolerance band} reaches from the smallest to the largest $y_j$, including the nominal unit $y_0$.
+
+\section{Tools}\label{app:tools}
+\begin{table}[!h]\centering\small
+\caption{Tools used. ``n/r'': version not recorded.}\label{tab:tools}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{33mm}>{\raggedright\arraybackslash}X@{}}\toprule
+Purpose & Tool and version\\\midrule
+AI & Claude Code (n/r) with Claude Fable~5.2 and Claude Opus~5.5\\
+Schematic and layout & KiCad~10.0.8 with its command line and Python interface; kicad-splitplane~0.6.0 (split supply plane); easyeda2kicad~1.0.1 (footprints); kicad-skip~0.2.5 and kiutils~1.4.8 (file access); CadQuery~2.8.0 (3D models); project scripts for schematic generation, placement and routing\\
+Simulation & ngspice~45.2 with behavioural models and a Monte Carlo package written in the project\\
+Firmware & software kit of the microcontroller manufacturer~2.3.1, TinyUSB~0.21.0, GNU Arm Embedded GCC~15.2.1, CMake~4.2.3, emulator for the signal generator of the microcontroller~0.88.0\\
+Manufacturing data & kicad-jlcpcb-tools (parts list, placement file), JLCKicadTools (rotation rules), gerbonara~1.6.3 (inspection), InteractiveHtmlBom~2.12.0 (hand assembly)\\
+Rendering & Blender~5.3.0 (Cycles), pcb2blender~2.17.5\\
+Measurement and analysis & ALSA playback and recording (n/r), Python~3.14.4, NumPy~2.5.4, SciPy~1.18.1, soundfile~0.14.0, pandas~3.1.1, Matplotlib~3.11.2\\\bottomrule
+\end{tabularx}\end{table}

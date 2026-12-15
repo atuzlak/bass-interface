@@ -91,6 +91,12 @@ The supply voltages, the output levels, and the gain and DC voltage of the headp
 
 The design documents were written by the agents before the boards were ordered. Where they say "nothing has been built or measured yet", that was true then; the measured values are in this file, in the paper and in `data/`. They also refer to files that are not part of this repository, for example a case, earlier drafts, order records and large renders. For the same reason `scripts/check.py enclosure` (and with it `final`) fails here, `architecture` misses two files about the case and `docs` misses the renders; the other checks do not need these files. `scripts/phase.py`, which tracked the progress of the agents, does not run here.
 
+## How to cite
+
+Aleksandar Tuzlak (2026). *Can a current AI model design real hardware?* Preprint, Zenodo. <https://doi.org/10.5281/zenodo.25204622>
+
+The paper and its data package (recordings, analysis scripts, simulation results) are archived there. GitHub also offers the reference under "Cite this repository" (from `CITATION.cff`).
+
 ## Licence
 
 Hardware: CERN-OHL-S-2.0. Firmware and scripts: MIT. Texts, pictures and data: CC BY 4.0. Parts by others keep their own licences. Details: [LICENSE.md](LICENSE.md) and [THIRD_PARTY.md](THIRD_PARTY.md).
