@@ -89,7 +89,13 @@ The supply voltages, the output levels, and the gain and DC voltage of the headp
 
 **Assemble and test.** [`docs/09_assembly_guide.md`](docs/09_assembly_guide.md) and [`docs/10_test_plan.md`](docs/10_test_plan.md). Supplies first, then the DC voltages at the outputs, then sound.
 
-The design documents were written by the agents before the boards were ordered. Where they say "nothing has been built or measured yet", that was true then; the measured values are in this file, in the paper and in `data/`. They also refer to files that are not part of this repository, for example a case, earlier drafts, order records and large renders. For the same reason `scripts/check.py enclosure` (and with it `final`) fails here, `architecture` misses two files about the case and `docs` misses the renders; the other checks do not need these files. `scripts/phase.py`, which tracked the progress of the agents, does not run here.
+The design documents were written by the agents before the boards were ordered. Where they say "nothing has been built or measured yet", that was true then; the measured values are in this file, in the paper and in `data/`. They also refer to files that are not part of this repository, for example a case, order records and large renders; the earlier design version they mention is described below. For the same reason `scripts/check.py enclosure` (and with it `final`) fails here, `architecture` misses two files about the case and `docs` misses the renders; the other checks do not need these files. `scripts/phase.py`, which tracked the progress of the agents, does not run here.
+
+## Earlier design version
+
+The agents did not start from nothing. A first design run with a more expensive specification produced the version `premium-v1`, estimated at about CHF 280 per unit; it was never ordered, built or measured. The specification was then rewritten to put cost first, and the second run, which produced prototype v1, started from those files and reused what fitted. The design files refer to that version as the git tag `premium-v1`.
+
+To make the design process reconstructable, it is in this repository as that tag: [`premium-v1`](https://github.com/atuzlak/bass-interface/tree/premium-v1), or `git checkout premium-v1`. It is a snapshot of the files of 2026-11-20 without the history, with the same exclusions as this branch (3D models and footprint data of unclear licence, the case). Its own specification, agent rules and reviews are included.
 
 ## How to cite
 
