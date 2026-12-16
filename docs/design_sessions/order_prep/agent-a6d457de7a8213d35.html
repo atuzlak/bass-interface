@@ -1,0 +1,1611 @@
+<!doctype html><meta charset=utf-8><title>reviewer · Order prep</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:2em auto;padding:0 1em;color:#1d1d1f}
+.m{margin:1.1em 0;padding:.6em .9em;border-radius:8px}.you{background:#e8f0fe;border-left:4px solid #1a56db}
+.cl{background:#f6f6f7}.orc{background:#fff7e6;border-left:4px solid #d97706}.sys{color:#666;font-size:13px}
+.who{font-weight:600;font-size:13px;color:#444}.t{color:#888;font-weight:400;margin-left:.5em}
+pre{white-space:pre-wrap;word-break:break-word;margin:.3em 0;font:13px/1.45 ui-monospace,monospace}
+.txt{white-space:pre-wrap}details{margin:.3em 0}summary{cursor:pointer;color:#555;font-size:13px}
+.tool{border-left:3px solid #bbb;padding-left:.6em}a{color:#1a56db}h1{font-size:22px}table{border-collapse:collapse}
+td,th{border:1px solid #ddd;padding:.3em .6em;font-size:14px;text-align:left}
+.rd{background:#000;color:#000;border-radius:2px;letter-spacing:-1px}</style>
+<p class="sys">bass-(inter)face prototype v1 · record of the design sessions · <a href="https://people.ee.ethz.ch/~atuzlak/ai-hardware/">project page</a> · <a href="https://github.com/atuzlak/bass-interface">repository</a></p><p><a href="index.html">← Order prep</a></p><h1>Agent: reviewer</h1><p>E: independent pre-order review · started 2026-11-26 21:32 UTC</p><div class="m orc"><div class="who">Orchestrator → this agent <span class="t">2026-11-26 21:32 UTC</span></div><div class="txt">Independent pre-order review for the round-1 order of bass-(inter)face prototype v1. No new phase. Write your result to docs/14_preorder_check.md (not reviews/), ending with a line `VERDICT: GO` or `VERDICT: NO-GO`, with reasons. Do not commit. Do not edit any other file. Verify things yourself (run commands, open images with Read, diff files); don&#x27;t trust the agents&#x27; reports.
+
+The user&#x27;s request (round 1 = main PCB only, PCBA qty 2, through-hole parts for 1 unit + Alps pots for 5 units; no box, no front panel, no rear panel):
+A. Silkscreen was the ONLY change allowed on hardware/bass-interface.kicad_pcb: no part, track, zone or via moved; nothing on pads; ≥ 1 mm from holes and board edge; text height ≥ 1.2 mm, line width ≥ 0.18 mm unless stated; KiCad stroke font; bottom text mirrored correctly. B.Silkscreen block: &quot;bass-(inter)face · prototype v1&quot;, &quot;designed by Aleksandar Tuzlak&quot;, &quot;power plane made with kicad-splitplane&quot;, &quot;made using Claude&quot;, &quot;If you can read this, the solder mask is working&quot;, &quot;2026-11&quot;; next to it a Swiss cross ~4×4 mm (filled silk square, cross open, arms 1/6 longer than wide) and &quot;Designed in Zürich&quot;. F.Silkscreen &quot;hi :)&quot; centred in U101&#x27;s courtyard between pad rows, 1.0 mm high / 0.15 mm stroke, ≥ 0.3 mm from every pad. Then DRC+ERC 0 errors, regenerated gerbers.zip/bom.csv/cpl.csv, `scripts/phase.py check pcb|jlcpcb|pcb_fix` pass, gerber renders inspected.
+B. orders/round1/README.md, orders/round1/lcsc_round1.csv and the round-1 parts of jlcpcb/order_settings.md: front panel PCB and everything box-related removed; cost recalculated (enclosure/ kept untouched).
+C. renders/pcb_v1/: PCB only, pcb2blender from the updated board, views top/bottom/3/4 angle/isometric/RP2040 close-up, two lighting sets each (&quot;studio dark&quot;: dark grey bg, key+rim, 1–1.5 stops lower than old renders, no blown highlights; &quot;neutral&quot;: light grey bg, soft, less bright), 2400 px.
+D. bom.csv vs cpl.csv (358 refs, 76 lines, all with LCSC numbers), stock refreshed for all 76 LCSC numbers + loose_parts.csv, flag &lt; 2× need or Basic/Extended change.
+
+Evidence: `git diff` and `git status` (uncommitted work since commit 071f29e; hardware/bass-interface.kicad_pro changed before this session through a KiCad re-save — judge whether it&#x27;s harmless), hardware/pcb_fix_report.md §6, hardware/layout/add_silk_round1.py, hardware/layout/compare_boards.py, jlcpcb/inspection/silk_bottom*.png and u101_easter_egg.png, jlcpcb/preorder_stock_check.md, jlcpcb/src/preorder_live_2026-11-26.json, renders/pcb_v1/README.md + qc.json + the 10 PNGs, DECISIONS.md new entries (C-F05, C-R01, C-D04), docs/11_risks.md.
+Please independently:
+- Re-run DRC (with --schematic-parity --refill-zones; output to out/) and ERC with kicad-cli (commands in CLAUDE.md), and the three phase checks. Check that the zone refill doesn&#x27;t change the board file (DRC writes to out/ only).
+- Verify only silkscreen changed: diff the .kicad_pcb vs HEAD (should be additions of silk items only), and/or unzip gerbers.zip and compare against `git show HEAD:jlcpcb/gerbers.zip` — only silk layers should differ.
+- Check the silk geometry numerically from the board file: text sizes/strokes, mirror flag on B.SilkS, clearance to pads/holes/edge, Swiss cross proportions, &quot;hi :)&quot; vs U101 pads. Assess the reported fact that the bottom text crosses 25 tented vias (JLCPCB printability; acceptable?).
+- BOM/CPL consistency yourself; stock flags; Extended count ≤ 15; JLCPCB constraints (≤100×100 mm, top-side only).
+- Round-1 order docs: no front-panel/box items remain in the round-1 scope; quantities (PCB 5, PCBA 2); cost arithmetic adds up; mention the LCSC MOQ notes (PJ-611C min 5, SK12D07VG4 min 20) and whether README/CSV reflect them; consequences for testing without the front panel are documented.
+- Look at all 10 renders: PCB only, framing, exposure, bottom text legible.
+- Nothing measured is invented; &quot;prototype v1&quot; present.
+Classify findings as blocking (NO-GO) vs non-blocking recommendations. Final report: verdict + list of findings.</div></div>
+<details class="sys"><summary>message from Claude Code (not typed by a person) · 2026-11-26 21:32 UTC</summary><pre>&lt;system-reminder&gt;
+Your final report is delivered through SubagentHandback: when your work is complete, call SubagentHandback({message: &lt;your full report&gt;}). The call ends your run, so make it your last step. Only a SubagentHandback call reaches your caller as your result; plain text you write at the end is not delivered.
+&lt;/system-reminder&gt;</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Show git status and diff stats</summary><pre>{
+ &quot;command&quot;: &quot;git status --short &amp;&amp; git diff --stat &amp;&amp; git diff hardware/bass-interface.kicad_pro | head -80&quot;,
+ &quot;description&quot;: &quot;Show git status and diff stats&quot;
+}</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Read pcb_fix_report section 6</summary><pre>{
+ &quot;command&quot;: &quot;sed -n &#x27;/## 6/,$p&#x27; hardware/pcb_fix_report.md | head -150; wc -l hardware/layout/add_silk_round1.py hardware/layout/compare_boards.py&quot;,
+ &quot;description&quot;: &quot;Read pcb_fix_report section 6&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre> M DECISIONS.md
+ M docs/05_layout_notes.md
+ M docs/11_risks.md
+ M hardware/bass-interface.kicad_pcb
+ M hardware/bass-interface.kicad_pro
+ M hardware/pcb_fix_report.md
+ M jlcpcb/gerbers.zip
+ M jlcpcb/inspection/bottom_silk.png
+ M jlcpcb/inspection/top_silk.png
+ M jlcpcb/loose_parts.csv
+ M jlcpcb/order_settings.md
+ M jlcpcb/src/README.md
+ M jlcpcb/src/drill_report.txt
+ M jlcpcb/src/stock_summary.json
+ M jlcpcb/stock_check.csv
+ M orders/round1/README.md
+ M orders/round1/lcsc_round1.csv
+ M renders/README.md
+?? &quot;Claude outputs/&quot;
+?? docs/15_design_simulation_report_revA.pdf
+?? docs/16_ai_hardware_design_article.pdf
+?? docs/ai_process/
+?? docs/article_src/
+?? docs/report_src/
+?? exports/
+?? hardware/layout/add_silk_round1.py
+?? hardware/layout/compare_boards.py
+?? jlcpcb/inspection/silk_bottom.png
+?? jlcpcb/inspection/silk_bottom_zoom.png
+?? jlcpcb/inspection/u101_easter_egg.png
+?? jlcpcb/preorder_stock_check.md
+?? jlcpcb/src/preorder_live_2026-11-26.json
+?? jlcpcb/src/render_silk_inspection.py
+?? renders/pcb_v1/
+?? renders/src/qc_pcb_v1.py
+?? renders/src/render_pcb_v1.py
+ DECISIONS.md                      |  11 +++
+ docs/05_layout_notes.md           |   1 +
+ docs/11_risks.md                  |   2 +
+ hardware/bass-interface.kicad_pcb | 143 +++++++++++++++++++++++++++++++++++
+ hardware/bass-interface.kicad_pro | 129 ++++++++++++++++----------------
+ hardware/pcb_fix_report.md        |  53 +++++++++++++
+ jlcpcb/gerbers.zip                | Bin 1072442 -&gt; 1083196 bytes
+ jlcpcb/inspection/bottom_silk.png | Bin 55270 -&gt; 104192 bytes
+ jlcpcb/inspection/top_silk.png    | Bin 382658 -&gt; 383476 bytes
+ jlcpcb/loose_parts.csv            |  34 ++++-----
+ jlcpcb/order_settings.md          |   2 +
+ jlcpcb/src/README.md              |   4 +-
+ jlcpcb/src/drill_report.txt       |   2 +-
+ jlcpcb/src/stock_summary.json     |  24 +++---
+ jlcpcb/stock_check.csv            | 152 +++++++++++++++++++-------------------
+ orders/round1/README.md           | 106 +++++++++++++++++++-------
+ orders/round1/lcsc_round1.csv     |   6 --
+ renders/README.md                 |  15 ++++
+ 18 files changed, 482 insertions(+), 202 deletions(-)
+diff --git a/hardware/bass-interface.kicad_pro b/hardware/bass-interface.kicad_pro
+index 5f0eab6..fed6c0f 100644
+--- a/hardware/bass-interface.kicad_pro
++++ b/hardware/bass-interface.kicad_pro
+@@ -150,26 +150,27 @@
+         &quot;zones_intersect&quot;: &quot;error&quot;
+       },
+       &quot;rules&quot;: {
++        &quot;allow_blind_buried_vias&quot;: false,
++        &quot;allow_microvias&quot;: false,
++        &quot;max_error&quot;: 0.005,
+         &quot;min_clearance&quot;: 0.15,
+-        &quot;min_track_width&quot;: 0.15,
+-        &quot;min_via_diameter&quot;: 0.6,
+-        &quot;min_via_annular_width&quot;: 0.13,
+-        &quot;min_through_hole_diameter&quot;: 0.3,
++        &quot;min_connection&quot;: 0.0,
++        &quot;min_copper_edge_clearance&quot;: 0.3,
++        &quot;min_groove_width&quot;: 0.0,
+         &quot;min_hole_clearance&quot;: 0.25,
+         &quot;min_hole_to_hole&quot;: 0.25,
+-        &quot;min_copper_edge_clearance&quot;: 0.3,
+-        &quot;min_connection&quot;: 0.0,
+-        &quot;min_silk_clearance&quot;: 0.0,
+-        &quot;min_text_height&quot;: 0.8,
+-        &quot;min_text_thickness&quot;: 0.15,
+         &quot;min_microvia_diameter&quot;: 0.2,
+         &quot;min_microvia_drill&quot;: 0.1,
+         &quot;min_resolved_spokes&quot;: 1,
++        &quot;min_silk_clearance&quot;: 0.0,
++        &quot;min_text_height&quot;: 0.8,
++        &quot;min_text_thickness&quot;: 0.15,
++        &quot;min_through_hole_diameter&quot;: 0.3,
++        &quot;min_track_width&quot;: 0.15,
++        &quot;min_via_annular_width&quot;: 0.13,
++        &quot;min_via_diameter&quot;: 0.6,
+         &quot;solder_mask_to_copper_clearance&quot;: 0.0,
+-        &quot;use_height_for_length_calcs&quot;: true,
+-        &quot;max_error&quot;: 0.005,
+-        &quot;allow_blind_buried_vias&quot;: false,
+-        &quot;allow_microvias&quot;: false
++        &quot;use_height_for_length_calcs&quot;: true
+       },
+       &quot;teardrop_options&quot;: [
+         {
+@@ -302,99 +303,99 @@
+   &quot;net_settings&quot;: {
+     &quot;classes&quot;: [
+       {
+-        &quot;name&quot;: &quot;Default&quot;,
++        &quot;bus_width&quot;: 12,
+         &quot;clearance&quot;: 0.15,
+-        &quot;track_width&quot;: 0.2,
+-        &quot;via_diameter&quot;: 0.6,
+-        &quot;via_drill&quot;: 0.3,
+-        &quot;diff_pair_width&quot;: 0.25,
+         &quot;diff_pair_gap&quot;: 0.15,
+         &quot;diff_pair_via_gap&quot;: 0.25,
++        &quot;diff_pair_width&quot;: 0.25,
++        &quot;line_style&quot;: 0,
+         &quot;microvia_diameter&quot;: 0.3,
+         &quot;microvia_drill&quot;: 0.1,
+-        &quot;bus_width&quot;: 12,
+-        &quot;wire_width&quot;: 6,
+-        &quot;line_style&quot;: 0,
++        &quot;name&quot;: &quot;Default&quot;,
+         &quot;pcb_color&quot;: &quot;rgba(0, 0, 0, 0.000)&quot;,
+-        &quot;schematic_color&quot;: &quot;rgba(0, 0, 0, 0.000)&quot;,
+         &quot;priority&quot;: <span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>,
+-        &quot;tuning_profile&quot;: &quot;&quot;
++        &quot;schematic_color&quot;: &quot;rgba(0, 0, 0, 0.000)&quot;,
++        &quot;track_width&quot;: 0.2,
++        &quot;tuning_profile&quot;: &quot;&quot;,
++        &quot;via_diameter&quot;: 0.6,
++        &quot;via_drill&quot;: 0.3,
++        &quot;wire_width&quot;: 6
+       },
+       {
+-        &quot;name&quot;: &quot;Power&quot;,
++        &quot;bus_width&quot;: 12,</pre></details>
+<details class="tool"><summary>result</summary><pre>## 6. Follow-up 2026-11-26: silkscreen only (round-1 order preparation)
+
+Scope: add silkscreen; no footprint, track, via, zone, pad, net or rule changed. Tool: `hardware/layout/add_silk_round1.py` (pcbnew; input = the board of commit `071f29e`), placement measured with shapely on pcbnew polygons. KiCad coordinates in this section (board = KiCad − (100, 40)).
+
+### 6.1 What was added
+
+| Layer | Item | Position (KiCad) | Size |
+|---|---|---|---|
+| B.SilkS | credits block, 6 lines, left-justified as seen from below, mirrored: `bass-(inter)face · prototype v1` / `designed by Aleksandar Tuzlak` / `power plane made with kicad-splitplane` / `made using Claude` / `If you can read this, the solder mask is working` / `2026-11` | anchors x = 187.75, y = 59.5 … 69.5 (pitch 2.0 mm); extent of the whole bottom group x 132.9 … 187.6, y 59.3 … 70.8 (board: 32.9 … 87.6, 19.3 … 30.8; between the rear jacks and the existing branding) | text 1.2 mm high, 1.0 mm wide, stroke 0.18 mm, KiCad stroke font |
+| B.SilkS | Swiss cross: filled 4 × 4 mm square made of four width-0 pinwheel polygons, cross left open (32-unit proportions: 20 overall, arms 6 wide, 7 long → 2.5 mm, 0.75 mm, 0.875 mm) | square x 137.9 … 141.9, y 59.5 … 63.5 | 4 × 4 mm |
+| B.SilkS | `Designed in Zürich` under the cross (ü renders in the Gerber, see picture) | anchor (147.25, 64.5) | 1.2 / 1.0 / 0.18 mm |
+| F.SilkS | easter egg `hi :)` on **U101** (OPA1679, SOIC-14), centred between the pad rows, along the rows (90°) | (131.075, 114.6): 0.125 mm left of the footprint centre (131.2, 114.6) so the strokes clear the tented vias at (130.1, 114.1) and (132.2, 113.8) | 1.0 mm high, stroke 0.15 mm; bbox x 130.31 … 131.99, y 113.12 … 116.08 |
+
+### 6.2 Measured clearances (silk polygons as plotted)
+
+| | Bottom group | `hi :)` |
+|---|---|---|
+| nearest mask opening / pad copper | 0.84 mm (J502 pad TN) | 0.61 mm (U101 pad 3; pad rows inner edges 129.70 / 132.70) |
+| nearest pad hole / NPTH / mounting hole (hole edge) | 1.26 mm (C505 pad 1) | 6.1 mm |
+| board edge | 12.5 mm | 24.0 mm |
+| existing silkscreen | 12.9 mm | 2.9 mm |
+| tented vias whose hole is touched by a stroke | 25 (none under the cross) | 0 (≈ 0.04 mm clear) |
+
+Vias are tented on both sides (board setting `tenting front yes / back yes`, no per-via override), so they have no mask opening and the silk over them is printed on mask. A whole-board search (0.25 mm steps) found no 38 × 11.5 mm area on the bottom free of vias (944 vias); the chosen position is the minimum of via holes under strokes for this layout with all hard limits met (pads ≥ 0.5 mm, holes and edge ≥ 1 mm).
+
+### 6.3 Proof that nothing else changed
+
+- Raw `diff` of the board file before / after: **only added lines** (145 diff lines, 0 removed or changed).
+- `python3 hardware/layout/compare_boards.py &lt;before&gt; &lt;after&gt;`: footprints 411, pads 1098, tracks 6602, vias 944, zones 16 (outline, settings and stored fill polygons), nets 246, rules, outline 8, footprint graphics 4488: **all identical** (same SHA-256 per category); board silkscreen drawings 5 → 17 (12 added: 7 texts, 4 polygons, 1 F-side text). Result: &quot;only silkscreen differs&quot;.
+- Gerbers: of the 13 files only `B_Silkscreen.gbo` and `F_Silkscreen.gto` differ (timestamps ignored); copper, mask, paste, drill, outline identical.
+
+### 6.4 Verification
+
+| Check | Result |
+|---|---|
+| DRC `--severity-error --exit-code-violations --schematic-parity --refill-zones` | exit 0: 0 violations, 0 unconnected, 0 parity issues |
+| DRC all severities, before vs after | the same 33 warnings (6 silk_overlap, 8 silk_over_copper, 19 silk_edge_clearance, all pre-existing); **no new silkscreen warning** |
+| ERC `--severity-error --exit-code-violations` | 0 violations |
+| `hardware/layout/checks.py` | all PASS |
+| `scripts/phase.py check pcb` / `jlcpcb` / `pcb_fix` | 13/13, 15/15, 34/34 passed |
+
+### 6.5 Files regenerated
+
+| File | How | Change |
+|---|---|---|
+| `jlcpcb/gerbers.zip`, `jlcpcb/src/drill_report.txt` | `export_gerbers.sh` | silkscreen Gerbers only; drill report timestamp |
+| `jlcpcb/bom.csv`, `jlcpcb/cpl.csv` | `make_bom_cpl.py` | **identical** (76 BOM lines, 358 CPL rows) |
+| `jlcpcb/src/rotation_check.json`, `jlcpcb/rotation_check.md` | `rotation_check.py`, `rotation_report.py` | identical (291 OK, 0 FAIL) |
+| `jlcpcb/inspection/*_copper.png`, `*_silk.png` | `render_gerbers.py` | re-rendered |
+| `jlcpcb/inspection/silk_bottom.png`, `silk_bottom_zoom.png`, `u101_easter_egg.png` | new `jlcpcb/src/render_silk_inspection.py` (gerbonara read-back: copper, mask openings, silk, drills; bottom mirrored) | new; inspected: text readable from below, ü correct, cross open, nothing on pads |
+
+Not run: stock check and cost (no part change); `jlcpcb/order_settings.md` and `cost_estimate.md` not touched. `hardware/bass-interface.kicad_pro` was already modified in the working tree before this step (KiCad added default keys `min_groove_width` and net-class defaults; same values) and was left as found.
+  109 hardware/layout/add_silk_round1.py
+  113 hardware/layout/compare_boards.py
+  222 total</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Semantic diff of kicad_pro</summary><pre>{
+ &quot;command&quot;: &quot;git show HEAD:hardware/bass-interface.kicad_pro &gt; /tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad/pro_head.json &amp;&amp; .venv/bin/python - &lt;&lt;&#x27;EOF&#x27;\nimport json\na=json.load(open(&#x27;/tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad/pro_head.json&#x27;))\nb=json.load(open(&#x27;hardware/bass-interface.kicad_pro&#x27;))\ndef d(x,y,p=&#x27;&#x27;):\n    if isinstance(x,dict) and isinstance(y,dict):\n        for k in set(x)|set(y):\n            if k not in x: print(&#x27;ADDED&#x27;,p+&#x27;/&#x27;+k, json.dumps(y[k])[:200])\n            elif k not in y: print(&#x27;REMOVED&#x27;,p+&#x27;/&#x27;+k, json.dumps(x[k])[:200])\n            else: d(x[k],y[k],p+&#x27;/&#x27;+k)\n    elif isinstance(x,list) and isinstance(y,list) and len(x)==len(y):\n        for i,(u,v) in enumerate(zip(x,y)): d(u,v,p+f&#x27;[{i}]&#x27;)\n    elif x!=y: print(&#x27;CHANGED&#x27;,p,json.dumps(x)[:150],&#x27;-&gt;&#x27;,json.dumps(y)[:150])\nd(a,b)\nEOF&quot;,
+ &quot;description&quot;: &quot;Semantic diff of kicad_pro&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>ADDED /board/design_settings/rules/min_groove_width 0.0
+CHANGED /net_settings/classes[1]/name &quot;Power&quot; -&gt; &quot;Audio&quot;
+CHANGED /net_settings/classes[1]/track_width 0.5 -&gt; 0.25
+CHANGED /net_settings/classes[2]/name &quot;USB90&quot; -&gt; &quot;HiZ&quot;
+CHANGED /net_settings/classes[3]/name &quot;HiZ&quot; -&gt; &quot;Power&quot;
+CHANGED /net_settings/classes[3]/track_width 0.25 -&gt; 0.5
+CHANGED /net_settings/classes[4]/name &quot;Audio&quot; -&gt; &quot;USB90&quot;</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Compare net classes by name</summary><pre>{
+ &quot;command&quot;: &quot;.venv/bin/python - &lt;&lt;&#x27;EOF&#x27;\nimport json\na=json.load(open(&#x27;/tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad/pro_head.json&#x27;))\nb=json.load(open(&#x27;hardware/bass-interface.kicad_pro&#x27;))\nA={c[&#x27;name&#x27;]:c for c in a[&#x27;net_settings&#x27;][&#x27;classes&#x27;]};B={c[&#x27;name&#x27;]:c for c in b[&#x27;net_settings&#x27;][&#x27;classes&#x27;]}\nprint(A==B, sorted(A), sorted(B))\nfor k in A:\n  if A[k]!=B[k]: print(k,A[k],B[k])\nprint(a[&#x27;net_settings&#x27;].keys()==b[&#x27;net_settings&#x27;].keys())\nfor k in a[&#x27;net_settings&#x27;]:\n  if k!=&#x27;classes&#x27; and a[&#x27;net_settings&#x27;][k]!=b[&#x27;net_settings&#x27;][k]: print(&#x27;diff&#x27;,k)\nEOF&quot;,
+ &quot;description&quot;: &quot;Compare net classes by name&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>True [&#x27;Audio&#x27;, &#x27;Default&#x27;, &#x27;HiZ&#x27;, &#x27;Power&#x27;, &#x27;USB90&#x27;] [&#x27;Audio&#x27;, &#x27;Default&#x27;, &#x27;HiZ&#x27;, &#x27;Power&#x27;, &#x27;USB90&#x27;]
+True</pre></details>
+<div class="m cl"><div class="who">Claude <span class="t">opus-5-5 · 2026-11-26 21:33 UTC</span></div><div class="txt">The .kicad_pro change is harmless (key reorder plus `min_groove_width: 0`). Next I&#x27;ll look at the board diff.</div></div>
+<details class="tool"><summary>tool: <b>Bash</b> Show board diff</summary><pre>{
+ &quot;command&quot;: &quot;git diff hardware/bass-interface.kicad_pcb | grep -c &#x27;^-[^-]&#x27;; git diff hardware/bass-interface.kicad_pcb | grep &#x27;^@@&#x27;; git diff hardware/bass-interface.kicad_pcb | grep &#x27;^+&#x27; | head -160&quot;,
+ &quot;description&quot;: &quot;Show board diff&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>0
+@@ -117552,6 +117552,54 @@
+@@ -117647,6 +117695,101 @@
++++ b/hardware/bass-interface.kicad_pcb
++	(gr_poly
++		(pts
++			(xy 137.9 61.875) (xy 137.9 63.5) (xy 140.275 63.5) (xy 140.275 62.75) (xy 139.525 62.75) (xy 139.525 61.875)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(fill yes)
++		(layer &quot;B.SilkS&quot;)
++		(uuid &quot;91b637ac-29ed-4213-bf6e-1fa1c7059949&quot;)
++	)
++	(gr_poly
++		(pts
++			(xy 139.525 59.5) (xy 137.9 59.5) (xy 137.9 61.875) (xy 138.65 61.875) (xy 138.65 61.125) (xy 139.525 61.125)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(fill yes)
++		(layer &quot;B.SilkS&quot;)
++		(uuid &quot;3c420ad1-866a-437a-a271-bfe09ecefa63&quot;)
++	)
++	(gr_poly
++		(pts
++			(xy 141.9 59.5) (xy 139.525 59.5) (xy 139.525 60.25) (xy 140.275 60.25) (xy 140.275 61.125) (xy 141.9 61.125)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(fill yes)
++		(layer &quot;B.SilkS&quot;)
++		(uuid &quot;8eef9cb4-d28e-4882-9d2b-e0a88418f7ed&quot;)
++	)
++	(gr_poly
++		(pts
++			(xy 141.9 61.125) (xy 141.15 61.125) (xy 141.15 61.875) (xy 140.275 61.875) (xy 140.275 63.5) (xy 141.9 63.5)
++		)
++		(stroke
++			(width 0)
++			(type default)
++		)
++		(fill yes)
++		(layer &quot;B.SilkS&quot;)
++		(uuid &quot;c9089b19-7af7-4002-b621-d0a6f34e4240&quot;)
++	)
++	(gr_text &quot;hi :)&quot;
++		(at 131.074999 114.6 90)
++		(layer &quot;F.SilkS&quot;)
++		(uuid &quot;3cfb784d-72bf-4e50-b058-1a9794a81601&quot;)
++		(effects
++			(font
++				(size 1 1)
++				(thickness 0.15)
++			)
++		)
++	)
++	(gr_text &quot;Designed in Zürich&quot;
++		(at 147.25 64.5 0)
++		(layer &quot;B.SilkS&quot;)
++		(uuid &quot;b78b4bf5-04cd-4bd2-a558-533adcc8f351&quot;)
++		(effects
++			(font
++				(size 1.2 1)
++				(thickness 0.18)
++			)
++			(justify left top mirror)
++		)
++	)
++	(gr_text &quot;bass-(inter)face · prototype v1&quot;
++		(at 187.75 59.5 0)
++		(layer &quot;B.SilkS&quot;)
++		(uuid &quot;c94656bd-4bd3-4bc3-b543-fe1f29b33718&quot;)
++		(effects
++			(font
++				(size 1.2 1)
++				(thickness 0.18)
++			)
++			(justify left top mirror)
++		)
++	)
++	(gr_text &quot;designed by Aleksandar Tuzlak&quot;
++		(at 187.75 61.5 0)
++		(layer &quot;B.SilkS&quot;)
++		(uuid &quot;3988ca68-7673-465d-b866-3bde299bd596&quot;)
++		(effects
++			(font
++				(size 1.2 1)
++				(thickness 0.18)
++			)
++			(justify left top mirror)
++		)
++	)
++	(gr_text &quot;power plane made with kicad-splitplane&quot;
++		(at 187.75 63.5 0)
++		(layer &quot;B.SilkS&quot;)
++		(uuid &quot;8e3c386f-d3e0-45ba-b8a2-37844cb69e32&quot;)
++		(effects
++			(font
++				(size 1.2 1)
++				(thickness 0.18)
++			)
++			(justify left top mirror)
++		)
++	)
++	(gr_text &quot;made using Claude&quot;
++		(at 187.75 65.5 0)
++		(layer &quot;B.SilkS&quot;)
++		(uuid &quot;ef590caf-a4ed-40cf-9bc5-cd7e2ad3e886&quot;)
++		(effects
++			(font
++				(size 1.2 1)
++				(thickness 0.18)
++			)
++			(justify left top mirror)
++		)
++	)
++	(gr_text &quot;If you can read this, the solder mask is working&quot;
++		(at 187.75 67.5 0)
++		(layer &quot;B.SilkS&quot;)
++		(uuid &quot;ceaf6240-06dc-42f9-9810-3645dd501058&quot;)
++		(effects
++			(font
++				(size 1.2 1)
++				(thickness 0.18)
++			)
++			(justify left top mirror)
++		)
++	)
++	(gr_text &quot;2026-11&quot;
++		(at 187.75 69.5 0)
++		(layer &quot;B.SilkS&quot;)
++		(uuid &quot;bcc0e95a-d051-433c-8453-6bc34007257e&quot;)
++		(effects
++			(font
++				(size 1.2 1)
++				(thickness 0.18)
++			)
++			(justify left top mirror)
++		)
++	)</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Run DRC and ERC and check board unchanged</summary><pre>{
+ &quot;command&quot;: &quot;sha256sum hardware/bass-interface.kicad_pcb hardware/bass-interface.kicad_pro hardware/*.kicad_sch &gt; /tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad/before.sha &amp;&amp; mkdir -p out &amp;&amp; kicad-cli version; kicad-cli pcb drc --format json --severity-error --exit-code-violations --schematic-parity --refill-zones -o out/drc_preorder.json hardware/bass-interface.kicad_pcb; echo DRC_EXIT=$?; kicad-cli sch erc --format json --severity-error --exit-code-violations -o out/erc_preorder.json hardware/bass-interface.kicad_sch; echo ERC_EXIT=$?; sha256sum -c /tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad/before.sha&quot;,
+ &quot;description&quot;: &quot;Run DRC and ERC and check board unchanged&quot;,
+ &quot;timeout&quot;: 600000
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>10.0.8
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to out/drc_preorder.json
+DRC_EXIT=0
+Found 0 violations
+Saved ERC Report to out/erc_preorder.json
+ERC_EXIT=0
+hardware/bass-interface.kicad_pcb: OK
+hardware/bass-interface.kicad_pro: OK
+hardware/bass-interface.kicad_sch: OK
+hardware/front_panel.kicad_sch: OK
+hardware/headphone.kicad_sch: OK
+hardware/input.kicad_sch: OK
+hardware/meter.kicad_sch: OK
+hardware/mix_monitor.kicad_sch: OK
+hardware/outputs.kicad_sch: OK
+hardware/power.kicad_sch: OK
+hardware/supervisor.kicad_sch: OK
+hardware/usb_audio.kicad_sch: OK</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Run the three phase checks</summary><pre>{
+ &quot;command&quot;: &quot;for p in pcb jlcpcb pcb_fix; do .venv/bin/python scripts/phase.py check $p 2&gt;&amp;1 | tail -5; done; git status --short | head -40&quot;,
+ &quot;description&quot;: &quot;Run the three phase checks&quot;,
+ &quot;timeout&quot;: 600000
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>**Re-run in phase `pcb_fix` (2026-11-24).** C641 / C643 were moved to RP2040 pins 45 / 23 (`hardware/pcb_fix_report.md`). That moved one
+supply via (+3V3 via of C636: (90.4, 31.4))
+
+13/13 checks passed for phase &#x27;pcb&#x27;.
+PASS  stock check covers every LCSC part  (missing: [])
+PASS  all parts in stock in the needed quantity  (short: [])
+PASS  at most 15 Extended part types  (10 Extended: [&#x27;C2878631&#x27;, &#x27;C107671&#x27;, &#x27;C2040&#x27;, &#x27;C55513&#x27;, &#x27;C113659&#x27;, &#x27;C7466814&#x27;, &#x27;C7519&#x27;, &#x27;C165948&#x27;, &#x27;C545214&#x27;, &#x27;C38117&#x27;])
+
+15/15 checks passed for phase &#x27;jlcpcb&#x27;.
+PASS  C641 centre within 3 mm of RP2040 pin 45  (2.31 mm)
+PASS  C643 and RP2040 pin 23 found
+PASS  C643 centre within 3 mm of RP2040 pin 23  (2.41 mm)
+
+34/34 checks passed for phase &#x27;pcb_fix&#x27;.
+ M DECISIONS.md
+ M docs/05_layout_notes.md
+ M docs/11_risks.md
+ M hardware/bass-interface.kicad_pcb
+ M hardware/bass-interface.kicad_pro
+ M hardware/pcb_fix_report.md
+ M jlcpcb/gerbers.zip
+ M jlcpcb/inspection/bottom_silk.png
+ M jlcpcb/inspection/top_silk.png
+ M jlcpcb/loose_parts.csv
+ M jlcpcb/order_settings.md
+ M jlcpcb/src/README.md
+ M jlcpcb/src/drill_report.txt
+ M jlcpcb/src/stock_summary.json
+ M jlcpcb/stock_check.csv
+ M orders/round1/README.md
+ M orders/round1/lcsc_round1.csv
+ M renders/README.md
+?? &quot;Claude outputs/&quot;
+?? docs/15_design_simulation_report_revA.pdf
+?? docs/16_ai_hardware_design_article.pdf
+?? docs/ai_process/
+?? docs/article_src/
+?? docs/report_src/
+?? exports/
+?? hardware/layout/add_silk_round1.py
+?? hardware/layout/compare_boards.py
+?? jlcpcb/inspection/silk_bottom.png
+?? jlcpcb/inspection/silk_bottom_zoom.png
+?? jlcpcb/inspection/u101_easter_egg.png
+?? jlcpcb/preorder_stock_check.md
+?? jlcpcb/src/preorder_live_2026-11-26.json
+?? jlcpcb/src/render_silk_inspection.py
+?? renders/pcb_v1/
+?? renders/src/qc_pcb_v1.py
+?? renders/src/render_pcb_v1.py</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Compare gerbers old vs new</summary><pre>{
+ &quot;command&quot;: &quot;S=/tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad; cd /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface &amp;&amp; rm -rf $S/g_old $S/g_new &amp;&amp; mkdir -p $S/g_old $S/g_new &amp;&amp; git show HEAD:jlcpcb/gerbers.zip &gt; $S/old.zip &amp;&amp; cd $S/g_old &amp;&amp; unzip -q ../old.zip &amp;&amp; cd $S/g_new &amp;&amp; unzip -q /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/gerbers.zip &amp;&amp; ls $S/g_new &amp;&amp; for f in $(ls $S/g_new); do if diff -q &lt;(grep -v -E &#x27;CreationDate|^G04|TF.CreationDate|^; &#x27; $S/g_old/$f) &lt;(grep -v -E &#x27;CreationDate|^G04|TF.CreationDate|^; &#x27; $S/g_new/$f) &gt;/dev/null; then echo \&quot;same $f\&quot;; else echo \&quot;DIFF $f\&quot;; fi; done; ls $S/g_old | sort &gt; $S/a; ls $S/g_new|sort &gt; $S/b; diff $S/a $S/b &amp;&amp; echo samefilelist&quot;,
+ &quot;description&quot;: &quot;Compare gerbers old vs new&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>bass-interface-B_Cu.gbl
+bass-interface-B_Mask.gbs
+bass-interface-B_Paste.gbp
+bass-interface-B_Silkscreen.gbo
+bass-interface-Edge_Cuts.gm1
+bass-interface-F_Cu.gtl
+bass-interface-F_Mask.gts
+bass-interface-F_Paste.gtp
+bass-interface-F_Silkscreen.gto
+bass-interface-In1_Cu.g1
+bass-interface-In2_Cu.g2
+bass-interface-NPTH.drl
+bass-interface-PTH.drl
+same bass-interface-B_Cu.gbl
+same bass-interface-B_Mask.gbs
+same bass-interface-B_Paste.gbp
+DIFF bass-interface-B_Silkscreen.gbo
+same bass-interface-Edge_Cuts.gm1
+same bass-interface-F_Cu.gtl
+same bass-interface-F_Mask.gts
+same bass-interface-F_Paste.gtp
+DIFF bass-interface-F_Silkscreen.gto
+same bass-interface-In1_Cu.g1
+same bass-interface-In2_Cu.g2
+same bass-interface-NPTH.drl
+same bass-interface-PTH.drl
+samefilelist</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> See gerber export script</summary><pre>{
+ &quot;command&quot;: &quot;S=/tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad; cd /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface &amp;&amp; cat jlcpcb/src/export_gerbers.sh 2&gt;/dev/null | head -30; ls jlcpcb/src/ | head -40&quot;,
+ &quot;description&quot;: &quot;See gerber export script&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>#!/bin/bash
+# bass-(inter)face · prototype v1 (cost-first revision) — Gerber + drill export for JLCPCB (kicad-cli, KiCad 10).
+# Settings follow JLCPCB&#x27;s KiCad instructions: Protel extensions, no X2 attributes, no netlist
+# attributes, soldermask subtracted from silkscreen, 4.6 mm format, Excellon drill in mm with
+# decimal format, drill / place file origin (board corner; the CPL of kicad-jlcpcb-tools uses the same origin), PTH and NPTH in separate files, oval holes as G85 slots
+# (&quot;alternate&quot;). --check-zones is mandatory (docs/05 §16a).
+# The board is exported from a temporary copy; hardware/ is not written to.
+set -euo pipefail
+ROOT=&quot;$(cd &quot;$(dirname &quot;$0&quot;)/../..&quot; &amp;&amp; pwd)&quot;
+WORK=&quot;$(mktemp -d &quot;${TMPDIR:-/tmp}/bassface_gerber_XXXXXX&quot;)&quot;
+cp &quot;$ROOT/hardware/bass-interface.kicad_pcb&quot; &quot;$ROOT/hardware/bass-interface.kicad_pro&quot; \
+   &quot;$ROOT/hardware/bass-interface.kicad_dru&quot; &quot;$ROOT/hardware/fp-lib-table&quot; &quot;$WORK/&quot;
+mkdir &quot;$WORK/gerber&quot;
+kicad-cli pcb export gerbers -o &quot;$WORK/gerber/&quot; \
+  -l F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts \
+  --no-x2 --no-netlist --subtract-soldermask --exclude-value --check-zones --use-drill-file-origin \
+  &quot;$WORK/bass-interface.kicad_pcb&quot;
+kicad-cli pcb export drill -o &quot;$WORK/gerber/&quot; --format excellon --drill-origin plot \
+  --excellon-zeros-format decimal --excellon-oval-format alternate -u mm --excellon-separate-th \
+  --generate-report --report-path &quot;$WORK/drill_report.txt&quot; &quot;$WORK/bass-interface.kicad_pcb&quot;
+# the job file is not a layer: keep it out of the archive
+mv &quot;$WORK/gerber/bass-interface-job.gbrjob&quot; &quot;$WORK/&quot;
+in1=$(stat -c %s &quot;$WORK/gerber/bass-interface-In1_Cu.g1&quot;); in2=$(stat -c %s &quot;$WORK/gerber/bass-interface-In2_Cu.g2&quot;)
+echo &quot;In1 $in1 bytes, In2 $in2 bytes&quot;
+if [ &quot;$in1&quot; -lt 500000 ] || [ &quot;$in2&quot; -lt 500000 ]; then echo &quot;inner layer without plane copper - not zipping&quot; &gt;&amp;2; exit 1; fi
+cmp &quot;$ROOT/hardware/bass-interface.kicad_pcb&quot; &quot;$WORK/bass-interface.kicad_pcb&quot;
+python3 - &quot;$WORK/gerber&quot; &quot;$ROOT/jlcpcb/gerbers.zip&quot; &lt;&lt;&#x27;PY&#x27;
+import sys, zipfile, pathlib
+src, dst = pathlib.Path(sys.argv[1]), sys.argv[2]
+with zipfile.ZipFile(dst, &quot;w&quot;, zipfile.ZIP_DEFLATED) as z:
+README.md
+__pycache__
+applied_corrections.csv
+bom_substitutions.csv
+cost_estimate.py
+cpl_rotations_db.csv
+drill_report.txt
+ee_footprints
+ee_from_repo.py
+excluded_parts.csv
+export_gerbers.sh
+fetch_ee_footprints.py
+make_bom_cpl.py
+partsdb.py
+preorder_live_2026-11-26.json
+render_gerbers.py
+render_silk_inspection.py
+rotation_check.json
+rotation_check.py
+rotation_notes.md
+rotation_overrides.csv
+rotation_report.py
+stock_check.py
+stock_summary.json</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Re-export gerbers and compare with zip</summary><pre>{
+ &quot;command&quot;: &quot;S=/tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad; cd /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface &amp;&amp; rm -rf $S/w &amp;&amp; mkdir -p $S/w/g &amp;&amp; cp hardware/bass-interface.kicad_pcb hardware/bass-interface.kicad_pro hardware/bass-interface.kicad_dru hardware/fp-lib-table $S/w/ &amp;&amp; kicad-cli pcb export gerbers -o $S/w/g/ -l F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts --no-x2 --no-netlist --subtract-soldermask --exclude-value --check-zones --use-drill-file-origin $S/w/bass-interface.kicad_pcb &gt;/dev/null 2&gt;&amp;1; for f in $S/w/g/*.g*; do b=$(basename $f); [ -f $S/g_new/$b ] || { echo \&quot;skip $b\&quot;; continue; }; if diff -q &lt;(grep -v -E &#x27;^G04|^%TF&#x27; $f) &lt;(grep -v -E &#x27;^G04|^%TF&#x27; $S/g_new/$b) &gt;/dev/null; then echo \&quot;match $b\&quot;; else echo \&quot;MISMATCH $b\&quot;; fi; done&quot;,
+ &quot;description&quot;: &quot;Re-export gerbers and compare with zip&quot;,
+ &quot;timeout&quot;: 600000
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>match bass-interface-B_Cu.gbl
+match bass-interface-B_Mask.gbs
+match bass-interface-B_Paste.gbp
+match bass-interface-B_Silkscreen.gbo
+match bass-interface-Edge_Cuts.gm1
+match bass-interface-F_Cu.gtl
+match bass-interface-F_Mask.gts
+match bass-interface-F_Paste.gtp
+match bass-interface-F_Silkscreen.gto
+match bass-interface-In1_Cu.g1
+match bass-interface-In2_Cu.g2
+skip bass-interface-job.gbrjob</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Read silk script, check pcbnew</summary><pre>{
+ &quot;command&quot;: &quot;cat hardware/layout/add_silk_round1.py | head -109; python3 -c \&quot;import pcbnew,shapely;print(pcbnew.Version(), shapely.__version__)\&quot;&quot;,
+ &quot;description&quot;: &quot;Read silk script, check pcbnew&quot;
+}</pre></details>
+<details class="tool"><summary>result (error)</summary><pre>Exit code 1
+#!/usr/bin/env python3
+&quot;&quot;&quot;bass-(inter)face · prototype v1 — pcb_fix follow-up (2026-11-26): adds silkscreen only.
+B.SilkS: credits block + Swiss cross + &quot;Designed in Zürich&quot;; F.SilkS: &quot;hi :)&quot; between the pad rows of U101.
+Usage (system python, KiCad pcbnew):
+  python3 hardware/layout/add_silk_round1.py &lt;in.kicad_pcb&gt; &lt;out.kicad_pcb&gt; X0 Y0 [REF DX DY]
+  python3 hardware/layout/add_silk_round1.py --dump &lt;out.json&gt; [X0 Y0]   (polygons of the B-side group, for placement search)
+X0, Y0: KiCad coordinates of the top-left corner of the B-side group as seen from the bottom
+(view u to the right = KiCad -x, view v down = KiCad +y). No footprint, track, via, zone or pad is touched.&quot;&quot;&quot;
+import sys, json
+import pcbnew
+
+MM = pcbnew.FromMM
+LINES = [&quot;bass-(inter)face · prototype v1&quot;,
+         &quot;designed by Aleksandar Tuzlak&quot;,
+         &quot;power plane made with kicad-splitplane&quot;,
+         &quot;made using Claude&quot;,
+         &quot;If you can read this, the solder mask is working&quot;,
+         &quot;2026-11&quot;]
+TH, TW, TS = 1.2, 1.0, 0.18      # text height, width, stroke (mm)
+PITCH = 2.0                      # line pitch (mm)
+BLOCK_W = 38.0                   # width reserved for the longest line (37.77 mm)
+CROSS = 4.0                      # Swiss-cross square (mm)
+GAP = 2.5                        # block -&gt; cross column
+ZURICH = &quot;Designed in Zürich&quot;
+ZW = 14.7                        # width of the Zürich line
+MARK = &quot;bass-interface round-1 silk&quot;   # not printed: kept in item uuids list only
+
+
+def b_text(board, s, u, v, X0, Y0):
+    t = pcbnew.PCB_TEXT(board)
+    t.SetText(s)
+    t.SetLayer(pcbnew.B_SilkS)
+    t.SetTextSize(pcbnew.VECTOR2I(MM(TW), MM(TH)))
+    t.SetTextThickness(MM(TS))
+    t.SetMirrored(True)
+    t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
+    t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_TOP)
+    t.SetPosition(pcbnew.VECTOR2I(MM(X0 - u), MM(Y0 + v)))
+    return t
+
+
+def cross_polys(u0, v0):
+    &quot;&quot;&quot;Square CROSS x CROSS at view (u0, v0) minus a Swiss cross (32-unit grid: cross 20 overall,
+    arms 6 wide, 7 long beyond the 6 x 6 centre). Four pinwheel polygons cover the square exactly.&quot;&quot;&quot;
+    k = CROSS / 32.0
+    P = [[(0, 0), (19, 0), (19, 6), (13, 6), (13, 13), (0, 13)],
+         [(19, 0), (32, 0), (32, 19), (26, 19), (26, 13), (19, 13)],
+         [(32, 19), (32, 32), (13, 32), (13, 26), (19, 26), (19, 19)],
+         [(0, 13), (6, 13), (6, 19), (13, 19), (13, 32), (0, 32)]]
+    return [[(u0 + a * k, v0 + c * k) for a, c in p] for p in P]
+
+
+def b_group(board, X0, Y0):
+    items = []
+    for i, s in enumerate(LINES):
+        items.append(b_text(board, s, 0.0, i * PITCH, X0, Y0))
+    cu = BLOCK_W + GAP + (ZW - CROSS) / 2      # cross centred over the Zürich line
+    for poly in cross_polys(cu, 0.0):
+        sh = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_POLY)
+        sh.SetLayer(pcbnew.B_SilkS)
+        sh.SetFilled(True)
+        sh.SetWidth(0)
+        sh.SetPolyPoints([pcbnew.VECTOR2I(MM(X0 - u), MM(Y0 + v)) for u, v in poly])
+        items.append(sh)
+    items.append(b_text(board, ZURICH, BLOCK_W + GAP, CROSS + 1.0, X0, Y0))
+    return items
+
+
+def polys(item, layer):
+    ps = pcbnew.SHAPE_POLY_SET()
+    item.TransformShapeToPolygon(ps, layer, 0, 1000, pcbnew.ERROR_INSIDE)
+    out = []
+    for i in range(ps.OutlineCount()):
+        o = ps.Outline(i)
+        out.append([(o.CPoint(j).x / 1e6, o.CPoint(j).y / 1e6) for j in range(o.PointCount())])
+    return out
+
+
+def egg(board, ref=&quot;U101&quot;, dx=0.0, dy=0.0):
+    &quot;&quot;&quot;&#x27;hi :)&#x27; on F.SilkS at the footprint centre, along the pad rows.&quot;&quot;&quot;
+    fp = board.FindFootprintByReference(ref)
+    t = pcbnew.PCB_TEXT(board)
+    t.SetText(&quot;hi :)&quot;)
+    t.SetLayer(pcbnew.F_SilkS)
+    t.SetTextSize(pcbnew.VECTOR2I(MM(1.0), MM(1.0)))
+    t.SetTextThickness(MM(0.15))
+    t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
+    t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+    # pad rows of a SOIC run along the footprint&#x27;s local y axis: text at 90 deg to the rows&#x27; normal
+    rot = fp.GetOrientation().AsDegrees()
+    t.SetTextAngle(pcbnew.EDA_ANGLE(rot + 90.0, pcbnew.DEGREES_T))
+    t.SetPosition(fp.GetPosition() + pcbnew.VECTOR2I(MM(dx), MM(dy)))
+    return t
+
+
+if __name__ == &quot;__main__&quot;:
+    if sys.argv[1] == &quot;--dump&quot;:
+        X0, Y0 = (float(sys.argv[3]), float(sys.argv[4])) if len(sys.argv) &gt; 4 else (0.0, 0.0)
+        b = pcbnew.BOARD()
+        json.dump([polys(it, pcbnew.B_SilkS) for it in b_group(b, X0, Y0)], open(sys.argv[2], &quot;w&quot;))
+        sys.exit(0)
+    src, dst, X0, Y0 = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4])
+    ref = sys.argv[5] if len(sys.argv) &gt; 5 else &quot;U101&quot;
+    edx, edy = (float(sys.argv[6]), float(sys.argv[7])) if len(sys.argv) &gt; 7 else (0.0, 0.0)
+    b = pcbnew.LoadBoard(src)
+    for it in b_group(b, X0, Y0) + [egg(b, ref, edx, edy)]:
+        b.Add(it)
+    b.Save(dst)
+    print(&quot;saved&quot;, dst)
+Traceback (most recent call last):
+  File &quot;&lt;string&gt;&quot;, line 1, in &lt;module&gt;
+    import pcbnew,shapely;print(pcbnew.Version(), shapely.__version__)
+    ^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named &#x27;shapely&#x27;</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Check available libs</summary><pre>{
+ &quot;command&quot;: &quot;python3 -c \&quot;import pcbnew;print(pcbnew.Version())\&quot;; /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/.venv/bin/python -c \&quot;import shapely;print(shapely.__version__)\&quot;&quot;,
+ &quot;description&quot;: &quot;Check available libs&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>10.0.8
+2.2.0</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Dump silk, pads, holes, vias via pcbnew</summary><pre>{
+ &quot;command&quot;: &quot;S=/tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad; mkdir -p $S/scripts; cat &gt; $S/scripts/dump.py &lt;&lt;&#x27;EOF&#x27;\nimport sys, json, pcbnew\nb = pcbnew.LoadBoard(sys.argv[1])\nNEW = {\&quot;91b637ac\&quot;,\&quot;3c420ad1\&quot;,\&quot;8eef9cb4\&quot;,\&quot;c9089b19\&quot;,\&quot;3cfb784d\&quot;,\&quot;b78b4bf5\&quot;,\&quot;c94656bd\&quot;,\&quot;3988ca68\&quot;,\&quot;8e3c386f\&quot;,\&quot;ef590caf\&quot;,\&quot;ceaf6240\&quot;,\&quot;bcc0e95a\&quot;}\ndef polys(item, layer, inflate=0):\n    ps = pcbnew.SHAPE_POLY_SET()\n    item.TransformShapeToPolygon(ps, layer, inflate, 1000, pcbnew.ERROR_INSIDE)\n    out=[]\n    for i in range(ps.OutlineCount()):\n        o=ps.Outline(i); out.append([(o.CPoint(j).x/1e6,o.CPoint(j).y/1e6) for j in range(o.PointCount())])\n    return out\nD={\&quot;new\&quot;:[], \&quot;pads\&quot;:{\&quot;F\&quot;:[], \&quot;B\&quot;:[]}, \&quot;holes\&quot;:[], \&quot;vias\&quot;:[], \&quot;edge\&quot;:[], \&quot;oldsilk\&quot;:{\&quot;F\&quot;:[],\&quot;B\&quot;:[]}}\nfor d in b.GetDrawings():\n    lay = d.GetLayer()\n    u = d.m_Uuid.AsString()[:8]\n    if lay in (pcbnew.F_SilkS, pcbnew.B_SilkS):\n        side = \&quot;F\&quot; if lay==pcbnew.F_SilkS else \&quot;B\&quot;\n        if u in NEW:\n            info={\&quot;uuid\&quot;:u,\&quot;side\&quot;:side,\&quot;polys\&quot;:polys(d,lay),\&quot;cls\&quot;:d.GetClass()}\n            if isinstance(d, pcbnew.PCB_TEXT):\n                info.update(text=d.GetText(), h=d.GetTextHeight()/1e6, w=d.GetTextWidth()/1e6, th=d.GetTextThickness()/1e6, mirror=d.IsMirrored(), font=(d.GetFont().GetName() if d.GetFont() else \&quot;KiCad stroke\&quot;), italic=d.IsItalic(), bold=d.IsBold())\n            D[\&quot;new\&quot;].append(info)\n        else:\n            D[\&quot;oldsilk\&quot;][side]+=polys(d,lay)\n    if lay == pcbnew.Edge_Cuts:\n        D[\&quot;edge\&quot;].append(polys(d,lay))\nfor fp in b.GetFootprints():\n    for pad in fp.Pads():\n        for side,L in ((\&quot;F\&quot;,pcbnew.F_Mask),(\&quot;B\&quot;,pcbnew.B_Mask)):\n            if pad.IsOnLayer(L) or pad.IsOnLayer(pcbnew.F_Cu if side==\&quot;F\&quot; else pcbnew.B_Cu):\n                cl = pcbnew.F_Cu if side==\&quot;F\&quot; else pcbnew.B_Cu\n                if pad.IsOnLayer(cl):\n                    D[\&quot;pads\&quot;][side].append({\&quot;ref\&quot;:fp.GetReference(),\&quot;pad\&quot;:pad.GetNumber(),\&quot;p\&quot;:polys(pad,cl)})\n        if pad.HasHole():\n            D[\&quot;holes\&quot;].append({\&quot;ref\&quot;:fp.GetReference(),\&quot;pad\&quot;:pad.GetNumber(),\&quot;x\&quot;:pad.GetPosition().x/1e6,\&quot;y\&quot;:pad.GetPosition().y/1e6,\&quot;dx\&quot;:pad.GetDrillSize().x/1e6,\&quot;dy\&quot;:pad.GetDrillSize().y/1e6})\n    for g in fp.GraphicalItems():\n        if g.GetLayer() in (pcbnew.F_SilkS,pcbnew.B_SilkS):\n            D[\&quot;oldsilk\&quot;][\&quot;F\&quot; if g.GetLayer()==pcbnew.F_SilkS else \&quot;B\&quot;]+=polys(g,g.GetLayer())\n    if fp.GetReference()==\&quot;U101\&quot;:\n        D[\&quot;u101\&quot;]={\&quot;pos\&quot;:[fp.GetPosition().x/1e6,fp.GetPosition().y/1e6],\&quot;rot\&quot;:fp.GetOrientation().AsDegrees(),\&quot;layer\&quot;:fp.GetLayerName()}\n        cy = fp.GetCourtyard(pcbnew.F_CrtYd)\n        D[\&quot;u101\&quot;][\&quot;crtyd\&quot;]=[[(cy.Outline(i).CPoint(j).x/1e6,cy.Outline(i).CPoint(j).y/1e6) for j in range(cy.Outline(i).PointCount())] for i in range(cy.OutlineCount())]\nfor t in b.GetTracks():\n    if t.GetClass()==\&quot;PCB_VIA\&quot;:\n        D[\&quot;vias\&quot;].append({\&quot;x\&quot;:t.GetPosition().x/1e6,\&quot;y\&quot;:t.GetPosition().y/1e6,\&quot;d\&quot;:t.GetWidth(pcbnew.F_Cu)/1e6,\&quot;drill\&quot;:t.GetDrillValue()/1e6})\nds=b.GetDesignSettings()\nD[\&quot;tent\&quot;]={\&quot;note\&quot;:\&quot;see board setup\&quot;}\njson.dump(D,open(sys.argv[2],\&quot;w\&quot;))\nprint(len(D[\&quot;new\&quot;]), len(D[\&quot;vias\&quot;]), len(D[\&quot;holes\&quot;]))\nEOF\ncd /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface &amp;&amp; python3 $S/scripts/dump.py hardware/bass-interface.kicad_pcb $S/dump.json&quot;,
+ &quot;description&quot;: &quot;Dump silk, pads, holes, vias via pcbnew&quot;,
+ &quot;timeout&quot;: 300000
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>12 944 107</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Analyse silk clearances</summary><pre>{
+ &quot;command&quot;: &quot;S=/tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad; cat &gt; $S/scripts/ana.py &lt;&lt;&#x27;EOF&#x27;\nimport json,sys\nfrom shapely.geometry import Polygon, Point, MultiPolygon\nfrom shapely.ops import unary_union\nD=json.load(open(sys.argv[1]))\ndef mp(pl): return unary_union([Polygon(p).buffer(0) for p in pl if len(p)&gt;=3])\nedge = unary_union([mp(e) for e in D[\&quot;edge\&quot;]])\nprint(\&quot;edge bounds\&quot;, edge.bounds)\ngroups={\&quot;B\&quot;:[], \&quot;F\&quot;:[]}\nfor n in D[\&quot;new\&quot;]:\n    g=mp(n[\&quot;polys\&quot;]); groups[n[\&quot;side\&quot;]].append(g)\n    if \&quot;text\&quot; in n: print(n[\&quot;side\&quot;], repr(n[\&quot;text\&quot;]), \&quot;h\&quot;,n[\&quot;h\&quot;],\&quot;w\&quot;,n[\&quot;w\&quot;],\&quot;th\&quot;,n[\&quot;th\&quot;],\&quot;mirror\&quot;,n[\&quot;mirror\&quot;],\&quot;font\&quot;,n[\&quot;font\&quot;],\&quot;bold\&quot;,n[\&quot;bold\&quot;],\&quot;italic\&quot;,n[\&quot;italic\&quot;], \&quot;bbox\&quot;, [round(v,2) for v in g.bounds])\n    else: print(n[\&quot;side\&quot;], n[\&quot;cls\&quot;], [round(v,3) for v in g.bounds], \&quot;area\&quot;, round(g.area,3))\nfor side in \&quot;BF\&quot;:\n    G=unary_union(groups[side])\n    pads=[(p[\&quot;ref\&quot;],p[\&quot;pad\&quot;],mp(p[\&quot;p\&quot;])) for p in D[\&quot;pads\&quot;][side]]\n    dmin=sorted(((G.distance(pg),r,pn) for r,pn,pg in pads))[:3]\n    print(side,\&quot;group bounds\&quot;,[round(v,2) for v in G.bounds])\n    print(side,\&quot; nearest pads\&quot;, [(round(a,3),r,pn) for a,r,pn in dmin])\n    hs=sorted(((G.distance(Point(h[\&quot;x\&quot;],h[\&quot;y\&quot;]))-max(h[\&quot;dx\&quot;],h[\&quot;dy\&quot;])/2,h[\&quot;ref\&quot;],h[\&quot;pad\&quot;]) for h in D[\&quot;holes\&quot;]))[:3]\n    print(side,\&quot; nearest pad holes (edge dist)\&quot;, [(round(a,3),r,pn) for a,r,pn in hs])\n    print(side,\&quot; edge dist\&quot;, round(G.distance(edge),3))\n    old=mp(D[\&quot;oldsilk\&quot;][side]); print(side,\&quot; dist to existing silk\&quot;, round(G.distance(old),3))\n    vh=[v for v in D[\&quot;vias\&quot;] if G.distance(Point(v[\&quot;x\&quot;],v[\&quot;y\&quot;]))&lt;v[\&quot;drill\&quot;]/2]\n    vc=[v for v in D[\&quot;vias\&quot;] if G.distance(Point(v[\&quot;x\&quot;],v[\&quot;y\&quot;]))&lt;v[\&quot;d\&quot;]/2]\n    print(side,\&quot; vias whose drill touched:\&quot;,len(vh),\&quot; via annulus touched:\&quot;,len(vc))\n    vmin=min(G.distance(Point(v[\&quot;x\&quot;],v[\&quot;y\&quot;]))-v[\&quot;drill\&quot;]/2 for v in D[\&quot;vias\&quot;]); print(side,\&quot; min dist to via drill edge\&quot;, round(vmin,3))\nu=D[\&quot;u101\&quot;]; print(\&quot;U101\&quot;,u[\&quot;pos\&quot;],u[\&quot;rot\&quot;],u[\&quot;layer\&quot;])\ncy=mp(u[\&quot;crtyd\&quot;]); egg=[mp(n[\&quot;polys\&quot;]) for n in D[\&quot;new\&quot;] if n.get(\&quot;text\&quot;)==\&quot;hi :)\&quot;][0]\nprint(\&quot;egg within courtyard\&quot;, cy.contains(egg), \&quot;egg centroid\&quot;, egg.centroid, \&quot;bbox centre\&quot;, ((egg.bounds[0]+egg.bounds[2])/2,(egg.bounds[1]+egg.bounds[3])/2))\nup=[(p[\&quot;pad\&quot;],mp(p[\&quot;p\&quot;])) for p in D[\&quot;pads\&quot;][\&quot;F\&quot;] if p[\&quot;ref\&quot;]==\&quot;U101\&quot;]\nfor pn,pg in sorted(up,key=lambda x:int(x[0])): print(\&quot; pad\&quot;,pn,[round(v,3) for v in pg.bounds],\&quot;dist\&quot;,round(egg.distance(pg),3))\nEOF\n/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/.venv/bin/python $S/scripts/ana.py $S/dump.json&quot;,
+ &quot;description&quot;: &quot;Analyse silk clearances&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>edge bounds (99.95, 39.95, 200.05, 140.05)
+B PCB_SHAPE [137.9, 61.875, 140.275, 63.5] area 3.203
+B PCB_SHAPE [137.9, 59.5, 139.525, 61.875] area 3.203
+B PCB_SHAPE [139.525, 59.5, 141.9, 61.125] area 3.203
+B PCB_SHAPE [140.275, 61.125, 141.9, 63.5] area 3.203
+F &#x27;hi :)&#x27; h 1.0 w 1.0 th 0.15 mirror False font KiCad stroke bold False italic False bbox [130.31, 113.12, 131.99, 116.08]
+B &#x27;Designed in Zürich&#x27; h 1.2 w 1.0 th 0.18 mirror True font KiCad stroke bold False italic False bbox [132.95, 64.46, 146.98, 66.24]
+B &#x27;bass-(inter)face · prototype v1&#x27; h 1.2 w 1.0 th 0.18 mirror True font KiCad stroke bold False italic False bbox [163.35, 59.29, 187.48, 61.29]
+B &#x27;designed by Aleksandar Tuzlak&#x27; h 1.2 w 1.0 th 0.18 mirror True font KiCad stroke bold False italic False bbox [164.35, 61.46, 187.53, 63.24]
+B &#x27;power plane made with kicad-splitplane&#x27; h 1.2 w 1.0 th 0.18 mirror True font KiCad stroke bold False italic False bbox [156.68, 63.46, 187.48, 65.24]
+B &#x27;made using Claude&#x27; h 1.2 w 1.0 th 0.18 mirror True font KiCad stroke bold False italic False bbox [173.11, 65.46, 187.48, 67.24]
+B &#x27;If you can read this, the solder mask is working&#x27; h 1.2 w 1.0 th 0.18 mirror True font KiCad stroke bold False italic False bbox [150.35, 67.46, 187.48, 69.24]
+B &#x27;2026-11&#x27; h 1.2 w 1.0 th 0.18 mirror True font KiCad stroke bold False italic False bbox [180.78, 69.46, 187.58, 70.84]
+B group bounds [132.95, 59.29, 187.58, 70.84]
+B  nearest pads [(0.837, &#x27;J502&#x27;, &#x27;TN&#x27;), (0.862, &#x27;C505&#x27;, &#x27;1&#x27;), (0.863, &#x27;C505&#x27;, &#x27;2&#x27;)]
+B  nearest pad holes (edge dist) [(1.262, &#x27;C505&#x27;, &#x27;1&#x27;), (1.262, &#x27;C505&#x27;, &#x27;2&#x27;), (1.436, &#x27;J502&#x27;, &#x27;TN&#x27;)]
+B  edge dist 12.371
+B  dist to existing silk 12.901
+B  vias whose drill touched: 25  via annulus touched: 27
+B  min dist to via drill edge -0.15
+F group bounds [130.31, 113.12, 131.99, 116.08]
+F  nearest pads [(0.613, &#x27;U101&#x27;, &#x27;3&#x27;), (0.613, &#x27;U101&#x27;, &#x27;4&#x27;), (0.613, &#x27;U101&#x27;, &#x27;5&#x27;)]
+F  nearest pad holes (edge dist) [(6.113, &#x27;C102&#x27;, &#x27;2&#x27;), (7.702, &#x27;C102&#x27;, &#x27;1&#x27;), (12.303, &#x27;J101&#x27;, &#x27;T&#x27;)]
+F  edge dist 23.87
+F  dist to existing silk 2.895
+F  vias whose drill touched: 0  via annulus touched: 2
+F  min dist to via drill edge 0.063
+U101 [131.199999, 114.6] 0.0 F.Cu
+egg within courtyard True egg centroid POINT (131.1488645 114.59999950000001) bbox centre (131.1488645, 114.5999995)
+ pad 1 [127.75, 110.49, 129.7, 111.09] dist 2.161
+ pad 2 [127.75, 111.76, 129.7, 112.36] dist 1.038
+ pad 3 [127.75, 113.03, 129.7, 113.63] dist 0.613
+ pad 4 [127.75, 114.3, 129.7, 114.9] dist 0.613
+ pad 5 [127.75, 115.57, 129.7, 116.17] dist 0.613
+ pad 6 [127.75, 116.84, 129.7, 117.44] dist 1.038
+ pad 7 [127.75, 118.11, 129.7, 118.71] dist 2.161
+ pad 8 [132.7, 118.11, 134.65, 118.71] dist 2.196
+ pad 9 [132.7, 116.84, 134.65, 117.44] dist 1.106
+ pad 10 [132.7, 115.57, 134.65, 116.17] dist 0.715
+ pad 11 [132.7, 114.3, 134.65, 114.9] dist 0.715
+ pad 12 [132.7, 113.03, 134.65, 113.63] dist 0.715
+ pad 13 [132.7, 111.76, 134.65, 112.36] dist 1.106
+ pad 14 [132.7, 110.49, 134.65, 111.09] dist 2.196</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Check tenting and order settings</summary><pre>{
+ &quot;command&quot;: &quot;grep -n -i -E &#x27;tent&#x27; hardware/bass-interface.kicad_pcb | head; grep -n -i -E &#x27;tent|via cover|silk|qty|quantity|PCBA|assembly side|surface|HASL|colou?r&#x27; jlcpcb/order_settings.md | head -60; git diff jlcpcb/order_settings.md&quot;,
+ &quot;description&quot;: &quot;Check tenting and order settings&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>120:		(tenting
+177:		(descr &quot;Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)&quot;)
+400:		(descr &quot;Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)&quot;)
+623:		(descr &quot;Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)&quot;)
+846:		(descr &quot;Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)&quot;)
+1065:	(footprint &quot;bassface:Potentiometer_Alps_RK09L_Double_Horizontal&quot;
+1069:		(descr &quot;122002H 122002L 12B0A4S 12B0A1V Potentiometer, horizontal, Alps RK09L Double, https://tech.alpsalpine.com/prod/e/pdf/potentiometer/rotarypotentiometers/rk09l/rk09l.pdf&quot;)
+1070:		(tags &quot;Potentiometer horizontal Alps RK09L Double&quot;)
+1108:		(property &quot;Description&quot; &quot;Potentiometer&quot;
+1498:		(model &quot;${KIPRJMOD}/lib/bassface.3dshapes/Potentiometer_Alps_RK09L_Double_Horizontal.step&quot;
+1:# bass-(inter)face · prototype v1 — JLCPCB / LCSC order settings (main board, Economic PCBA)
+14:&gt; **Round 1 (first order, 2026-11-26): see `orders/round1/README.md`.** Round 1 is the **main PCB only** (PCB qty 5, PCBA qty 2, main-board through-hole parts for one unit, Alps pots for five; user decision, DECISIONS.md C-R01). In round 1 skip everything this document says about the front and rear panel PCBs, the box (JLCMC, order C) and the enclosure items of the LCSC order: §0 items A2, A3 and C, §1 step 1, §6 rows of the front panel PCB, §7 steps 2 and 5, §11 steps 1 (box), 9, 10 (&quot;three items&quot;) and 13. The rest of this document is for the full 5-unit order and stays as it is.
+18:| Order | Contents | Where | Shipment |
+20:| **A. JLCPCB**, one order | 1. Main board: 5 PCBs, 4 layers, with **Economic PCBA** on the top side (this document). 2. Front panel PCB, 5 pcs. 3. Rear panel PCB, 5 pcs (both: `enclosure/order/order_settings.md`, bare boards, no assembly) | jlcpcb.com, **one cart, one checkout** | one parcel |
+26:**Why Economic and not Standard PCBA.** All 358 machine-placed parts are on the top side, the board is a single 100 × 100 mm 4-layer board of 1.6 mm with a standard stack-up, green mask and lead-free HASL, the smallest pitch is 0.4 mm (RP2040 QFN-56; JLCPCB&#x27;s stated minimum IC pin spacing for Economic is 0.4 mm), the smallest chip size is 0603 (minimum 0402), and no part needs a special process. Economic: setup USD 8.18, stencil USD 1.53, USD 3.07 per Extended part type, nothing for Basic types. Standard would cost USD 25.56 setup, USD 8.21 stencil, USD 1.53 feeder fee for **each** of the 76 part types, two fixtures (USD 16.42) and packing: about USD 125 more for the lot (CHF 21 per unit).
+41:Contents of the zip (KiCad 10.0.8 `kicad-cli`, Protel extensions, no X2 attributes, coordinates relative to the board&#x27;s top left corner):
+51:| `…-F_Silkscreen.gto`, `…-B_Silkscreen.gbo` | silkscreen |
+62:| PCB Qty | **5** | minimum |
+65:| Delivery Format | Single PCB | no panel, no rails needed for Economic PCBA |
+66:| PCB Thickness | **1.6 mm** | stack-up; Economic PCBA allows 0.8–1.6 mm |
+67:| PCB Color | **Green** | as in the board file; the Economic PCBA combination for 4 layers; cheapest and fastest. The board is inside the box (the panels are black, they are separate items) |
+68:| Silkscreen | White | |
+70:| Surface Finish | **LeadFree HASL** | SPEC 27, RoHS (SPEC 33). No part needs ENIG: finest pitch 0.4 mm QFN, no BGA. Risk and the ENIG alternative: section 10 |
+74:| **Impedance Control** | **Yes**, stack-up **JLC04161H-7628** | SPEC 28: USB pair 0.25 mm tracks / 0.15 mm gap on L1 over L2 for 90 Ω (decision C-108). Standard stack-up, no surcharge expected; Economic PCBA accepts standard stack-ups only |
+75:| Via Covering | **Tented** | all 943 vias (0.3 mm drill, 0.6 mm pad) are tented in the file |
+82:| Blind / buried vias, back drill, press-fit, via-in-pad (filled) | none | the nine vias in the RP2040 pad are ordinary tented-type 0.3 mm vias inside the pad opening, not filled vias |
+95:| **PCBA Type** | **Economic** | section 0 |
+96:| **Assembly Side** | **Top Side** | every part is on the top side (SPEC 24) |
+97:| **PCBA Qty** | **5** | all boards |
+107:**PCBA Remark** (copy):
+109:&gt; prototype v1, Economic PCBA, top side only. (1) Not in BOM/CPL on purpose, please leave unpopulated: all through-hole parts (J101, J401, J501, J502, J503, J901, RV101, RV301, RV302, SW501, U401, C102, C407, C409, C505, C507, C722, C725, C731) and the do-not-place parts X601, R629, R633. (2) J701 (USB Type-C, C165948) overhangs the board edge by 1.3 mm on purpose; its four shell legs go into plated slots. (3) U604 (RP2040, QFN-56, 0.4 mm pitch): pin 1 at the silkscreen mark. (4) U705 is ordered as C71136 (78L05G-AB3-R), SOT-89.
+113:1. Upload **`bom.csv`** (columns Comment, Designator, Footprint, LCSC, Quantity) and **`cpl.csv`** (Designator, Val, Package, Mid X, Mid Y, Rotation, Layer). **76 BOM lines, 358 placements, all &quot;top&quot;.** Both were written by the fabrication code of kicad-jlcpcb-tools (run without its window, `jlcpcb/src/make_bom_cpl.py`).
+144:Quantities to order for 5 units, with a few spares of the cheap parts, are in `loose_parts.csv` (column `qty_to_order`). LCSC may round a quantity up to its minimum or multiple: accept it. Not on the list: a DIP-8 socket for U401 (optional; soldering the NJM4556AD directly gives the better heat path, a socket is only needed for plan B of section 9) and wire for the two toggle switches.
+153:2. Put the main board (with PCBA), the front panel PCB and the rear panel PCB into the JLCPCB cart and check them out **together as one order**. Save the cart first and read the summary once more before paying.
+164:1. **U604 RP2040** (QFN-56): pin-1 dot at the corner marked on the silkscreen.
+167:4. **Diodes D401, D403, D501, D503, D701, D705, D801, D803 (1N4148W) and D702, D703, D704, D802 (B5819W)**: cathode bar as on the silkscreen.
+173:7. **U101, U301 (OPA1679, SOIC-14), U201 (TL072, SOIC-8), U605 (flash, SOIC-8), U601, U602 (PCM1808, TSSOP-14)**: pin-1 dot of the preview at the pin-1 mark of the silkscreen. A wrong rule would show them turned by 180°.
+183:| **Alps RK09L12B0A31** (Gain, Volume; 2 × 50 kΩ log) | Listed as obsolete by a distributor index (last-time buy 2025-10-31, last shipment 2026-01-31); not in Alps&#x27; current RK09L list. JLCPCB&#x27;s library holds 1 089 pieces | Enough for this build: order now, and take 2 spares if a later repair matters. **No electrical drop-in exists** in Alps&#x27; current list: every current RK09L dual is 10 kΩ. Mechanical drop-in (same footprint, horizontal, 15 mm flat shaft, M9 bushing): **RK09L12B0A4S** (2 × 10 kΩ log 15A, no detent, C28224284, 20 in the library). It changes the Gain law and the load on the stages that drive the pots, so it needs a schematic revision, not just another order line |
+184:| **Alps RK09L1220A1B** (Mix; 2 × 100 kΩ linear) | **No centre detent** (distributor description: &quot;dual unit, horizontal, 15 mm, without detent, 100 kΩ B&quot;); RS lists it as discontinued; not in Alps&#x27; current list. Library stock 1 111 | Enough for this build. Mechanical drop-in with a centre detent: **RK09L122002H** (2 × 10 kΩ linear 1B, 15 mm flat shaft, centre detent, C25481564, 14 in the library); it also needs a schematic check (the cross-fader then loads the sources with 10 kΩ instead of 100 kΩ) |
+189:## 10. Lead-free HASL and the 0.4 mm QFN (risk P6)
+191:JLCPCB&#x27;s Economic PCBA accepts 0.4 mm IC pin spacing and does not ask for ENIG for QFN packages; ENIG is the usual advice for BGA and finer pitches. Lead-free HASL pads are less flat than ENIG pads, so a bridge or an open pin under the RP2040 is possible; JLCPCB inspects optically (AOI), and a QFN can be reworked with hot air. If JLCPCB&#x27;s review asks for ENIG, or if you prefer the safe side: select **ENIG, 1 U&quot;** instead; estimated extra cost USD 15–20 for the 5 boards (about CHF 3.4 per unit, still inside the hard limit).
+198:4. Switch on PCB Assembly; set the options of section 4; paste the PCBA remark.
+211:4-layer boards with lead-free HASL: about 4–5 working days; Economic PCBA: 1–3 working days after the boards; the combined parcel leaves when the LCSC parts and the three board items are together; shipping 5–12 days depending on the method. Plan on two to three weeks.
+diff --git a/jlcpcb/order_settings.md b/jlcpcb/order_settings.md
+index 61a0f36..2eec4b8 100644
+--- a/jlcpcb/order_settings.md
++++ b/jlcpcb/order_settings.md
+@@ -11,6 +11,8 @@
+ 
+ Nothing has been ordered, uploaded or paid for, and no quote was requested. Option names are those of jlcpcb.com as far as they are known from its public help pages; where the page words an option differently, choose by the value given here. Prices are in `cost_estimate.md`.
+ 
++&gt; **Round 1 (first order, 2026-11-26): see `orders/round1/README.md`.** Round 1 is the **main PCB only** (PCB qty 5, PCBA qty 2, main-board through-hole parts for one unit, Alps pots for five; user decision, DECISIONS.md C-R01). In round 1 skip everything this document says about the front and rear panel PCBs, the box (JLCMC, order C) and the enclosure items of the LCSC order: §0 items A2, A3 and C, §1 step 1, §6 rows of the front panel PCB, §7 steps 2 and 5, §11 steps 1 (box), 9, 10 (&quot;three items&quot;) and 13. The rest of this document is for the full 5-unit order and stays as it is.
++
+ ## 0. What is ordered where
+ 
+ | Order | Contents | Where | Shipment |</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Read order_settings sections</summary><pre>{
+ &quot;command&quot;: &quot;sed -n 15,40p jlcpcb/order_settings.md; grep -n &#x27;^## &#x27; jlcpcb/order_settings.md; sed -n &#x27;/^## 6/,/^## 8/p&#x27; jlcpcb/order_settings.md; sed -n &#x27;/^## 11/,/^## 12/p&#x27; jlcpcb/order_settings.md&quot;,
+ &quot;description&quot;: &quot;Read order_settings sections&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>## 0. What is ordered where
+
+| Order | Contents | Where | Shipment |
+|---|---|---|---|
+| **A. JLCPCB**, one order | 1. Main board: 5 PCBs, 4 layers, with **Economic PCBA** on the top side (this document). 2. Front panel PCB, 5 pcs. 3. Rear panel PCB, 5 pcs (both: `enclosure/order/order_settings.md`, bare boards, no assembly) | jlcpcb.com, **one cart, one checkout** | one parcel |
+| **B. LCSC**, one order | The loose parts that are soldered by hand: `loose_parts.csv` (17 lines), plus the knobs / small hardware the enclosure phase lists from LCSC (`enclosure/order/hardware_parts.csv`) | lcsc.com, same account | **combined with order A** (section 7) |
+| **C. JLCMC**, separate | The aluminium boxes (`enclosure/order/box.md`) | jlcmc.com | separate parcel (JLCMC cannot be combined with A and B) |
+
+**Minimum quantities.** JLCPCB makes at least 5 PCBs per design. For the main board it offers to assemble 2 or all 5; **assemble all 5** (5 units are the build; assembling 2 would leave 3 bare boards and save only the parts, about USD 11 per board, while setup, stencil and feeder fees stay the same).
+
+**Why Economic and not Standard PCBA.** All 358 machine-placed parts are on the top side, the board is a single 100 × 100 mm 4-layer board of 1.6 mm with a standard stack-up, green mask and lead-free HASL, the smallest pitch is 0.4 mm (RP2040 QFN-56; JLCPCB&#x27;s stated minimum IC pin spacing for Economic is 0.4 mm), the smallest chip size is 0603 (minimum 0402), and no part needs a special process. Economic: setup USD 8.18, stencil USD 1.53, USD 3.07 per Extended part type, nothing for Basic types. Standard would cost USD 25.56 setup, USD 8.21 stencil, USD 1.53 feeder fee for **each** of the 76 part types, two fixtures (USD 16.42) and packing: about USD 125 more for the lot (CHF 21 per unit).
+
+**Through-hole parts: soldered by hand, not by JLCPCB** (SPEC 26 asks for the cheaper way). The 19 through-hole parts of the main board (11 part types, 97 joints) are bought loose from LCSC and soldered by the user. JLCPCB&#x27;s through-hole assembly would add 11 Extended part types (11 × USD 3.07), hand-soldering labour (USD 3.58) and 485 joints at USD 0.0164: USD 45.30 for the lot = **CHF 7.6 per unit more**, and it would bring the board to 21 Extended types against the limit of 15. The parts cost the same either way. List: section 6.
+
+## 1. Before you start (in this order)
+
+1. **Verify the box first** (`docs/11_risks.md` E1): the board width and the front jack positions depend on the slot dimensions of the JLCMC profile. Do not order PCBs before that check is done.
+2. **Re-check stock on the day you order.** Update the parts database (`jlcpcb/src/README.md`, step 0) and run `.venv/bin/python jlcpcb/src/stock_check.py`; every row of `stock_check.csv` and `loose_parts.csv` must say OK. Thin today: none of the assembled parts (smallest margin: OPA1679IDR, 2 493 in stock for 10 needed). Loose parts to look at: NJM4556AD (172 in JLCPCB&#x27;s library; LCSC&#x27;s own stock is shown only in its cart), NMJ6HCD2 (405), both Alps pots (about 1 100 each, but **discontinued**: section 9).
+3. Open `hardware/bass-interface.kicad_pcb` in KiCad once (`reviews/pcb.md` section 8, item 7). If you change anything on the board, regenerate the whole package (`jlcpcb/src/README.md`).
+4. Read `rotation_check.md` section 2: 35 placements of 9 polarised part types could not be checked against JLCPCB&#x27;s footprint drawings in this run. You check them in the placement preview (section 8).
+
+## 2. Upload
+
+jlcpcb.com → *Order now* → upload **`gerbers.zip`**. The viewer must show a **4-layer** board of **100 × 100 mm** with rounded corners (0.5 mm).
+
+16:## 0. What is ordered where
+30:## 1. Before you start (in this order)
+37:## 2. Upload
+55:## 3. PCB options
+89:## 4. PCB assembly options
+111:## 5. BOM and CPL upload
+122:## 6. Parts soldered by hand (order B, `loose_parts.csv`)
+148:## 7. One shipment for JLCPCB and LCSC (open item O10)
+158:## 8. Placement preview: what to check
+179:## 9. Parts with a supply risk, and what to do
+189:## 10. Lead-free HASL and the 0.4 mm QFN (risk P6)
+193:## 11. Step by step
+209:## 12. Lead time (estimate)
+## 6. Parts soldered by hand (order B, `loose_parts.csv`)
+
+| Where | Designators | Part | LCSC | Per unit |
+|---|---|---|---|---:|
+| Main board | J101, J401 | Neutrik NMJ6HCD2, 6.35 mm jack (bass input, headphones) | C368502 | 2 |
+| Main board | J501, J502 | HOOYA PJ-611C, 6.35 mm jack (line L / R) | C309280 | 2 |
+| Main board | J503 | HOOYA DIN-327, XLR male | C309324 | 1 |
+| Main board | RV101, RV302 | Alps RK09L12B0A31, 2 × 50 kΩ log (Gain, Volume) | C470474 | 2 |
+| Main board | RV301 | Alps RK09L1220A1B, 2 × 100 kΩ linear (Mix) | C470470 | 1 |
+| Main board | U401 | NJM4556AD, DIP-8 (headphone amplifier) | C2838125 | 1 |
+| Main board | J901 | 2 × 7 header, 1.27 mm, right angle, X1321WR-2x07J-C40D18 | C2881827 | 1 |
+| Main board | SW501 | SK12D07VG4 slide switch (ground lift) | C393937 | 1 |
+| Main board | C407, C409, C722, C725, C731 | 470 µF / 16 V electrolytic, 8 × 12 mm | C43823 | 5 |
+| Main board | C505, C507 | 47 µF / 63 V electrolytic, 6.3 × 11 mm | C359195 | 2 |
+| Main board | C102 | 100 nF / 63 V film, 5 mm pitch | C600429 | 1 |
+| Front panel PCB | SW901 | Dailywell 2MS1T1B1M1QES toggle, SPDT (pad) | C496169 | 1 |
+| Front panel PCB | SW902 | Dailywell 2MD1T1B1M1QES toggle, DPDT (headphone gain) | C496170 | 1 |
+| Front panel PCB | D901, D902, D903, D906 | LTST-C230KGKT green, reverse mount | C125106 | 4 |
+| Front panel PCB | D904 | LTST-C230KFKT orange, reverse mount | C284942 | 1 |
+| Front panel PCB | D905 | LTST-C230KRKT red, reverse mount | C125107 | 1 |
+| Front panel PCB | J902 | 2 × 7 socket, 1.27 mm, straight through-hole, XKB X1321FV-2x07-C43D24 (soldered from the panel&#x27;s outside face; replaces the SMD socket C3975133 of the schematic BOM, DECISIONS.md C-J14) | C2684726 | 1 |
+
+Quantities to order for 5 units, with a few spares of the cheap parts, are in `loose_parts.csv` (column `qty_to_order`). LCSC may round a quantity up to its minimum or multiple: accept it. Not on the list: a DIP-8 socket for U401 (optional; soldering the NJM4556AD directly gives the better heat path, a socket is only needed for plan B of section 9) and wire for the two toggle switches.
+
+JLCPCB&#x27;s own part pages state that parts bought through JLCPCB &quot;cannot be shipped separately&quot;: loose parts must come from LCSC.
+
+## 7. One shipment for JLCPCB and LCSC (open item O10)
+
+LCSC&#x27;s FAQ &quot;Combine LCSC &amp; JLCPCB orders&quot; (read 2026-11-23) describes the service: same customer account and same currency on both sites; the combined order cannot be split again; shipping is recalculated for the combined parcel; **LCSC can combine one JLCPCB order only**.
+
+1. Use the same account (same customer ID) and USD on jlcpcb.com and lcsc.com.
+2. Put the main board (with PCBA), the front panel PCB and the rear panel PCB into the JLCPCB cart and check them out **together as one order**. Save the cart first and read the summary once more before paying.
+3. On lcsc.com put the parts of `loose_parts.csv` (and the enclosure phase&#x27;s LCSC items) into the cart. At checkout choose to **combine with the JLCPCB order** just placed. If the JLCPCB order is not offered there, ask LCSC support before paying.
+4. Shipping method: the cheapest tracked method to Switzerland (see `cost_estimate.md` section 6); declare the real value. Swiss import VAT (8.1 %) and the carrier&#x27;s clearance fee are charged to you on delivery unless a duty-paid method is offered and chosen at checkout.
+5. The box order (C, JLCMC) is placed separately.
+
+## 8. Placement preview: what to check
+## 11. Step by step
+
+1. Section 1: box verified, stock re-checked.
+2. Upload `gerbers.zip`; check 100 × 100 mm and 4 layers; in the Gerber viewer look at L2 (one solid area) and L3 (six areas).
+3. Set the PCB options of section 3; paste the PCB remark.
+4. Switch on PCB Assembly; set the options of section 4; paste the PCBA remark.
+5. Next → upload `bom.csv` and `cpl.csv`.
+6. Parts page: 76 lines matched, none short; 10 Extended (11 if the 27 Ω resistor is not Preferred). Confirm &quot;do not place&quot; for the parts without a BOM line.
+7. Placement preview: the checks of section 8.
+8. Compare the quote with `cost_estimate.md` section 1. A difference of more than about 15 % deserves a look (usually the bare-board price, a part price or the Extended count).
+9. Save to cart. Add the two panel PCBs (`enclosure/order/order_settings.md`) to the same cart.
+10. **Stop and read the summary once more before paying.** Check out the three items as one order.
+11. LCSC: cart from `loose_parts.csv`, combine with the JLCPCB order (section 7), pay.
+12. Answer JLCPCB&#x27;s placement confirmation e-mail.
+13. JLCMC: order the boxes separately (`enclosure/order/`).
+
+## 12. Lead time (estimate)</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Read round-1 README and CSV</summary><pre>{
+ &quot;command&quot;: &quot;cat orders/round1/README.md; echo ----; cat orders/round1/lcsc_round1.csv; echo ----; git diff orders/round1/lcsc_round1.csv&quot;,
+ &quot;description&quot;: &quot;Read round-1 README and CSV&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre># Order round 1: test the electronics first (prototype v1)
+
+Goal: one working main board on the bench before anything else is ordered.
+**Scope of round 1 (user decision, 2026-11-26, DECISIONS.md C-R01): the main PCB only.** No box, no front panel PCB, no rear panel PCB, no knobs, feet or screws. Everything enclosure-related stays as prepared in `enclosure/` for a later order.
+Everything else stays as in `jlcpcb/order_settings.md`; only the quantities and the items below differ.
+
+## What to order
+
+| From | What | Files | Quantity |
+|---|---|---|---|
+| JLCPCB | Main board, 4 layers, Economic PCBA, top side | `jlcpcb/gerbers.zip`, `jlcpcb/bom.csv`, `jlcpcb/cpl.csv` | **PCB qty 5** (JLCPCB&#x27;s minimum), **PCBA qty 2** (JLCPCB&#x27;s minimum for assembly) |
+| LCSC | Through-hole parts of the **main board** for **one** unit, plus the spares that `jlcpcb/loose_parts.csv` gives for the cheap and fine-pitch parts; **both Alps pot types for all 5 units** (discontinued, `jlcpcb/order_settings.md` §9) | `orders/round1/lcsc_round1.csv` (11 lines) | column `qty_round1` |
+
+**Not in round 1:** front panel PCB and its parts (toggles SW901 / SW902, LEDs D901–D906, socket J902), rear panel PCB, box, knobs, feet, screws, washers, tape (`enclosure/order/`). The 2 × 7 header **J901 is on the main board and is ordered** (it is the only way to reach the panel signals, see &quot;Consequence for testing&quot;).
+
+## Settings that differ from `jlcpcb/order_settings.md`
+
+- PCBA Qty: **2** instead of 5 (the other 3 boards stay bare; they can be assembled later only by hand or with a new PCBA order).
+- Everything else unchanged: Economic PCBA, top side, JLC04161H-7628, 1.6 mm, lead-free HASL, green, Confirm Parts Placement.
+- `order_settings.md` §0 (orders A, B, C), §7 step 2 and §11 steps 1, 9, 10 and 13 name the panel PCBs and the box: **skip those items in round 1**. Only the main board goes into the JLCPCB cart; no JLCMC order.
+- Ask LCSC to **combine the parcel with the JLCPCB order** at checkout (one shipment, one clearance fee; `order_settings.md` §7).
+
+## Before you click &quot;order&quot; (from the must-check list of `docs/11_risks.md`)
+
+1. ~~Move C641 next to RP2040 pin 45 and C643 next to pin 23; DRC; regenerate `jlcpcb/`.~~ **Done** in phase `pcb_fix` (commit `15bf9e6`, `hardware/pcb_fix_report.md`): C641 2.31 mm from pin 45, C643 2.41 mm from pin 23, DRC 0 / 0 / 0, package regenerated. Still open from must-check 5: **one look at the board in KiCad&#x27;s GUI** (it was edited by script only).
+2. **Use the current package.** The board got a silkscreen-only change on 2026-11-26 and `jlcpcb/` is being regenerated from it: upload only files that were generated from the board you order (sha256 of the board in `jlcpcb/order_settings.md`, header table).
+3. Run JLCPCB&#x27;s impedance calculator for the USB pair (0.25 / 0.15 mm, JLC04161H-7628, 90 Ω ± 10 %) (must-check 7).
+4. Re-run the stock check on the order day (`jlcpcb/src/stock_check.py`); LCSC cart for `lcsc_round1.csv`. Thin: NJM4556AD, NMJ6HCD2; both Alps pots discontinued (must-check 3).
+5. In the JLCPCB placement preview, check the 35 placements of must-check 2 (`order_settings.md` §8).
+6. 1:1 print of the board with the real jacks, pots, XLR and slide switch: DIN-327 flange and holes, PJ-611C handedness and axis height, NMJ6HCD2, pot terminal 1, slide-switch lever (must-check 6). The J901 / J902 mating part of that check moves to the panel order (no J902 in round 1).
+7. Quote against estimate (must-check 4): bare board, Extended count (10, or 11 if the 27 Ω resistor is not Preferred Extended), 76 BOM lines, shipping; the table below.
+8. Lead-free HASL, or ENIG if JLCPCB&#x27;s review asks for it (must-check 8).
+9. LCSC &quot;combine with JLCPCB order&quot; offered at checkout (must-check 9).
+
+Not needed for round 1: the box gate (must-check 1). But the board outline and the front jack positions assume the JLCMC box rails: **measure a box before ordering the remaining boards or the panels.** If the box lands in band D (Route A), the round-1 boards stay valid for the electrical tests, but their jacks would not fit the box.
+
+## Consequence for testing: no front panel PCB
+
+The front panel PCB carries (`enclosure/panels/front`, sheet `front_panel` of the schematic): the **pad toggle SW901**, the **headphone-gain toggle SW902**, the **five meter LEDs D901–D905** (green −36 / −24 / −12 dB, orange −6 dB, red CLIP), the **&quot;instrument connected&quot; LED D906**, and the **socket J902** that plugs onto the main board&#x27;s header J901. Without it these functions sit at their open-wire defaults:
+
+| Function | J901 pins | Without the panel | To test it by hand (no circuit change) |
+|---|---|---|---|
+| Pad (−9.7 dB) | 1 `PAD_SW`, 2 GND | **pad off** (open stub) | wire pin 1 to pin 2 (GND) = pad on |
+| Headphone gain | 4 `HPG_SW_L`, 5 `HPG_SW_R`; GND on 3 and 6 | **HIGH** (open) | wire pin 4 to pin 3 and pin 5 to pin 6 (both channels together) = LOW. For the &quot;no step when switched&quot; check (A18) switch both wires at once with any 2-pole switch on short leads |
+| Meter LEDs, &quot;instrument connected&quot; LED | 8 `+5V_L` (anodes), 9 `CONN_LED_K`, 10–14 `LED1_K`–`LED5_K` | nothing lights; the drivers are loaded only by their bypass capacitors | any six ordinary LEDs, anode to pin 8, cathode to pin 9 … 14. The series resistors (R112, R223–R227, 2.2 kΩ) are on the main board: no extra resistor. Note the LED colours used: the forward voltage changes the LED current a little |
+
+How to connect at 1.27 mm pitch: solder thin wire (e.g. AWG 30 wire-wrap) to the **tips** of the right-angle pins of J901, insulate each joint, or plug a 2 × 7 1.27 mm socket on the header (a spare J902, C2684726, about USD 0.57, is *not* in this order). **Pin 7 (GND) sits next to pin 8 (`+5V_L`)**: a bridge there shorts the 5 V LED supply. Work only with the board unpowered; check pins 1–14 against each other with the ohmmeter before power-up.
+
+Test plan sections affected (`docs/10_test_plan.md`):
+
+| Section | Effect in round 1 | Workaround |
+|---|---|---|
+| §1.1 (visual: &quot;the six front-panel LEDs&quot;) | not applicable | – |
+| §1.3 Front panel | cannot be run | instead: unpowered, J901 pins 1, 4, 5 to GND open; pin 8 to GND not shorted; then check each hand wire / LED as in §1.3 |
+| §3.1 (4.5 V repeat with LOW), §3.2 (ripple with LOW / 32 Ω) | LOW only with wires | pins 4–3 and 5–6 wired |
+| §5.1 A3 (pad) | needs the pad | pin 1–2 wired |
+| §5.1 A6 (headroom, &quot;0 dBFS: red LED&quot;) | no red LED | read 0 dBFS on capture channel 1 instead, or wire the LED on pin 14 |
+| §5.1 A8, A15, A16, A17, A18 (headphone HIGH and LOW) | HIGH by default, LOW only with wires | as above; A18 with the 2-pole switch |
+| §5.1 A25 (meter thresholds, clip hold, release, slap) | no LEDs | six LEDs wired to pins 8–14 |
+| §5.2 N2 (meter-into-monitor crosstalk), N5 (LOW, 32 Ω) | needs real LED current switching / LOW | LEDs and gain wires fitted; the result is indicative only (wire loom instead of the panel&#x27;s short socket path) |
+| §5.4 USB current (LOW rows; &quot;bass driven past the red LED&quot;) | without LEDs the current is about 1–8 mA lower | LEDs wired; record which |
+| §6 Box, mechanics, safety (6.1 ledge joints, 6.2 bonding, 6.3 J902 fit, board seat, USB slot, knobs, LED visibility, toggles, feet) | **cannot be run** (no box, no panels) | later, with the panel / box order |
+| §8 EMC pre-compliance | not meaningful without the box | later |
+| §9.2 short plan for units 2–5 | §6 drops out; units 2–5 are not built in round 1 | – |
+
+Everything else (§1.2, §2, §3, §4 USB and firmware, §5.1 without the items above, §5.3 mute and pops, §7 firmware checks) runs on the open board as planned.
+
+## Estimated cost (CHF, incl. shipping, VAT, clearance) — estimate
+
+Same model and assumptions as `jlcpcb/src/cost_estimate.py` / `jlcpcb/cost_estimate.md`: USD 1 = CHF 0.84 (E), JLCPCB&#x27;s published Economic PCBA fees (FEE), parts prices from the kicad-jlcpcb-tools parts database build 2026-11-22 (DB; loose-part prices are JLCPCB library prices standing in for LCSC&#x27;s, E), SMD attrition and minimum quantities from the table in `jlcpcb/src/stock_check.py` (E), Swiss import VAT 8.1 % on goods plus shipping, carrier&#x27;s clearance fee CHF 16 + 3 % of the value (E). In round 1 the parcel carries nothing else, so VAT and clearance are charged in full on this order. Calculated 2026-11-26; nothing was quoted.
+
+**Round 1 (PCB 5, PCBA 2, main-board through-hole parts for 1 unit + spares, pots for 5 units):**
+
+| Item | Calculation | USD | CHF | Mark |
+|---|---|---:|---:|---|
+| Main PCB, 5 pcs, 4 layers, 100 × 100 mm, 1.6 mm, lead-free HASL | as `cost_estimate.md` §2, range 7–30 | 15.00 | 12.60 | E |
+| Economic PCBA fees for 2 boards | setup 8.18 + stencil 1.53 + 10 Extended × 3.07 + 946 joints × 2 × 0.0016 (3.03) + placement confirmation 0.45 | 43.89 | 36.87 | FEE |
+| SMD parts for 2 boards, 76 lines, with attrition and minimum quantities | per line max(2 × qty + attrition, minimum) × DB price at that quantity | 31.96 | 26.85 | DB / E |
+| LCSC loose parts, `lcsc_round1.csv` (11 lines) | other main-board parts for 1 unit + spares 10.67; both pot types for 5 units 24.42 (10 × 1.546 + 5 × 1.792) | 35.09 | 29.48 | E |
+| **Goods** | | **125.94** | **105.79** | |
+| Shipping, one combined parcel to Switzerland | as `cost_estimate.md` §6, range 15–35 | 25.00 | 21.00 | E |
+| Swiss import VAT 8.1 % | 8.1 % × (125.94 + 25.00) × 0.84 | | 10.27 | calc. |
+| Clearance fee | 16 + 3 % × 126.79 CHF | | 19.80 | E |
+| **Round 1 total** | | | **≈ 156.9** | **estimate** |
+
+Range: CHF 140 (bare boards USD 7, shipping USD 15) to CHF 180 (boards USD 30, shipping USD 35). If the 27 Ω resistor is charged as Extended: + CHF 2.9 (USD 3.07 × 0.84 × 1.111).
+
+**Variants** (same model; front panel PCB and its parts removed from all of them):
+
+| Variant | Goods USD | ≈ CHF |
+|---|---:|---:|
+| **Round 1 as above** (2 assembled, main-board parts for 1 unit, pots for 5) | 125.94 | **157** |
+| same, pots only for 1 unit (2 × RK09L12B0A31, 1 × RK09L1220A1B) | 106.41 | 139 |
+| same, main-board through-hole parts for 2 units (+ spares), pots for 5 | 134.61 | 165 |
+| for comparison: all 5 boards assembled and the main-board loose parts for 5 units at once (electronics of the main board only: no front panel parts, no panels, no box) | 196.15 | 222 |
+
+Change from the previous version of this file (front panel PCB and its parts included, CHF 166 / 148 / 178 / 241): − USD 7.50 front panel PCB (E, `enclosure/order/cost_estimate.md` item 4), − USD 5.27 front-panel loose parts for 1 unit + spares (toggles 2.91, socket 1.14, LEDs 1.22), and their VAT and clearance share; the comparison row also loses the front-panel parts for 5 units (USD 20.25). All figures are estimates; the JLCPCB quote and the LCSC cart are binding.
+
+## After round 1
+
+Solder the through-hole parts on one board (`docs/09_assembly_guide.md`; J901 before the pots), wire the panel functions you want to test (table above), run `docs/10_test_plan.md` except §6 and §8. If it works: measure a box (must-check 1), then order the box, the front and rear panel PCBs with their parts, knobs and feet, and the through-hole parts for the remaining units. If not: revision 2 first.
+----
+LCSC,MPN,value,where,designators,qty_round1,why,unit_price_usd_est
+C368502,NMJ6HCD2,NMJ6HCD2,main board,J101 J401,2,1 unit + spares from loose_parts.csv,2.825
+C470474,RK09L12B0A31,2x50k log (15A) RK09L12B0A31,main board,RV101 RV302,10,pots for all 5 units now: discontinued (order_settings.md §9),1.546
+C470470,RK09L1220A1B,2x100k lin (1B) RK09L1220A1B,main board,RV301,5,pots for all 5 units now: discontinued (order_settings.md §9),1.792
+C309280,PJ-611C,PJ-611C,main board,J501 J502,2,1 unit + spares from loose_parts.csv,0.389
+C309324,DIN-327,DIN-327,main board,J503,1,1 unit + spares from loose_parts.csv,0.663
+C2838125,NJM4556AD,NJM4556AD,main board,U401,2,1 unit + spares from loose_parts.csv,0.476
+C2881827,X1321WR-2x07J-C40D18,2x7 1.27mm RA X1321WR-2x07J-C40D18,main board,J901,2,1 unit + spares from loose_parts.csv,0.388
+C359195,NXH63V47M6.3*11 LO,47u 63V,main board,C505 C507,5,1 unit + spares from loose_parts.csv,0.141
+C43823,GR477M016F12RR0VL4FP0,470u 16V,main board,C407 C409 C722 C725 C731,10,1 unit + spares from loose_parts.csv,0.046
+C600429,R82DC3100DQ50J,100n 63V film,main board,C102,3,1 unit + spares from loose_parts.csv,0.166
+C393937,SK12D07VG4,SK12D07VG4,main board,SW501,6,1 unit + spares from loose_parts.csv,0.032
+----
+diff --git a/orders/round1/lcsc_round1.csv b/orders/round1/lcsc_round1.csv
+index 8fe2c10..2bfdd46 100644
+--- a/orders/round1/lcsc_round1.csv
++++ b/orders/round1/lcsc_round1.csv
+@@ -2,17 +2,11 @@ LCSC,MPN,value,where,designators,qty_round1,why,unit_price_usd_est
+ C368502,NMJ6HCD2,NMJ6HCD2,main board,J101 J401,2,1 unit + spares from loose_parts.csv,2.825
+ C470474,RK09L12B0A31,2x50k log (15A) RK09L12B0A31,main board,RV101 RV302,10,pots for all 5 units now: discontinued (order_settings.md §9),1.546
+ C470470,RK09L1220A1B,2x100k lin (1B) RK09L1220A1B,main board,RV301,5,pots for all 5 units now: discontinued (order_settings.md §9),1.792
+-C496169,2MS1T1B1M1QES-5,2MS1T1B1M1QES,front panel PCB,SW901,1,1 unit + spares from loose_parts.csv,1.495
+-C496170,2MD1T1B1M1QES-5,2MD1T1B1M1QES,front panel PCB,SW902,1,1 unit + spares from loose_parts.csv,1.415
+ C309280,PJ-611C,PJ-611C,main board,J501 J502,2,1 unit + spares from loose_parts.csv,0.389
+-C2684726,X1321FV-2x07-C43D24,2x7 1.27mm socket X1321FV-2x07-C43D24 (straight THT),front panel PCB,J902,2,1 unit + spares from loose_parts.csv,0.569
+ C309324,DIN-327,DIN-327,main board,J503,1,1 unit + spares from loose_parts.csv,0.663
+ C2838125,NJM4556AD,NJM4556AD,main board,U401,2,1 unit + spares from loose_parts.csv,0.476
+ C2881827,X1321WR-2x07J-C40D18,2x7 1.27mm RA X1321WR-2x07J-C40D18,main board,J901,2,1 unit + spares from loose_parts.csv,0.388
+ C359195,NXH63V47M6.3*11 LO,47u 63V,main board,C505 C507,5,1 unit + spares from loose_parts.csv,0.141
+ C43823,GR477M016F12RR0VL4FP0,470u 16V,main board,C407 C409 C722 C725 C731,10,1 unit + spares from loose_parts.csv,0.046
+-C125106,LTST-C230KGKT,green LTST-C230KGKT,front panel PCB,D901 D902 D903 D906,14,1 unit + spares from loose_parts.csv,0.04
+ C600429,R82DC3100DQ50J,100n 63V film,main board,C102,3,1 unit + spares from loose_parts.csv,0.166
+-C284942,LTST-C230KFKT,orange LTST-C230KFKT,front panel PCB,D904,6,1 unit + spares from loose_parts.csv,0.061
+-C125107,LTST-C230KRKT,red LTST-C230KRKT,front panel PCB,D905,6,1 unit + spares from loose_parts.csv,0.048
+ C393937,SK12D07VG4,SK12D07VG4,main board,SW501,6,1 unit + spares from loose_parts.csv,0.032</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Read preorder stock check</summary><pre>{
+ &quot;command&quot;: &quot;cat jlcpcb/preorder_stock_check.md; head -5 jlcpcb/stock_check.csv; head -3 jlcpcb/loose_parts.csv&quot;,
+ &quot;description&quot;: &quot;Read preorder stock check&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre># Pre-order stock check, order round 1 (prototype v1)
+
+Date: **2026-11-26** · scope: order round 1 (`orders/round1/README.md`: main PCB only, PCB qty 5, PCBA qty 2, through-hole parts for 1 unit + spares, both Alps pot types for 5 units).
+Nothing was ordered, nothing logged in. This file is a check, not a quote: the JLCPCB quote and the LCSC cart are binding.
+
+## Data sources
+
+| Source | Timestamp | Used for |
+|---|---|---|
+| kicad-jlcpcb-tools parts database, **re-downloaded today** as `jlcpcb/src/README.md` step 0 (12 chunks from `bouni.github.io/kicad-jlcpcb-tools/`, download 2026-11-26 17:44–17:46 UTC) | DB build **2026-11-26 16:03 UTC**, 7 175 718 parts | `jlcpcb/src/stock_check.py` → `jlcpcb/stock_check.csv`, `jlcpcb/loose_parts.csv`, `jlcpcb/src/stock_summary.json` (regenerated, `checked_at` = 2026-11-26) |
+| JLCPCB public part-detail endpoint (`cart.jlcpcb.com/.../getComponentDetail`, no login), all 93 LCSC numbers | **2026-11-26 17:47:53 – 17:48:53 UTC** | live cross-check: library type, assembly-library stock, attrition (`lossNumber`) and minimum (`leastNumber`), part status |
+| LCSC public product endpoint (`wmsc.lcsc.com/.../product/detail`, no login), the 17 loose-part numbers | same minute | LCSC warehouse stock, minimum order quantity and price ladder of the parts bought loose |
+
+Raw live answers (trimmed to the fields used): `jlcpcb/src/preorder_live_2026-11-26.json`.
+The previous database (build 2026-11-22 14:29 UTC) is kept in `out/jlcpcb_partsdb_2026-11-22/` (not in git) for this comparison; the previous `stock_check.csv` / `loose_parts.csv` are the versions in git HEAD.
+
+## 1. BOM / CPL consistency (`jlcpcb/bom.csv`, `jlcpcb/cpl.csv`)
+
+| Check | Result |
+|---|---|
+| CPL rows (placed refs) | **358** |
+| BOM lines | **76** |
+| BOM lines without LCSC number | 0 |
+| Duplicate LCSC numbers across BOM lines | 0 |
+| Designators in BOM (sum of all lines) | 358, all unique |
+| Designators in CPL | 358, all unique |
+| In CPL but not in BOM / in BOM but not in CPL | none / none |
+| DNP footprints on the board (X601, R629, R633) in CPL | none (also none of the 53 refs of `src/excluded_parts.csv`) |
+| CPL layer | 358 × `top` |
+
+Result: **consistent**, no mismatch.
+
+## 2. Counts
+
+| | Count |
+|---|---|
+| BOM lines (SMD types JLCPCB assembles) | 76 |
+| Basic | 65 |
+| **Extended** (as `stock_check.csv` `library_type`) | **10** (≤ 15, CLAUDE.md) |
+| Preferred Extended | 1 (C25190, 27 Ω 0603) |
+| Extended incl. C25190, worst case | 11 (≤ 15) |
+| Loose parts (`loose_parts.csv`) | 17 lines; 11 of them in `lcsc_round1.csv` |
+| Parts out of stock / not found / not orderable | 0 |
+
+Note on C25190: neither the database nor JLCPCB&#x27;s live part-detail answer carries a &quot;Preferred Extended&quot; flag (live: `componentLibraryType = expand`). The flag still comes only from the library snapshot of 2026-11-18 (`docs/02_parts_availability.csv`), as before. The quote decides; if it is charged as Extended: + USD 3.07 (already stated in `orders/round1/README.md`).
+
+## 3. Flags
+
+Criteria: stock &lt; 2 × round-1 need (SMD: qty per board × 2 + attrition, at least JLCPCB&#x27;s minimum; THT: `qty_round1` of `lcsc_round1.csv`); Basic ↔ Extended change against the previous `stock_check.csv`; out of stock / discontinued; minimum order quantity above the planned quantity; price change &gt; 10 %.
+
+| LCSC | Part | Where | Round-1 need | Stock 2026-11-22 (DB) | Stock today (DB / live) | Flag | Action |
+|---|---|---|---:|---:|---:|---|---|
+| C309280 | PJ-611C | LCSC loose | 2 | 1 524 | 1 492 / LCSC 1 120 | **LCSC minimum order 5** | cart forces 5 (+ USD 1.18); keep the extras as spares |
+| C393937 | SK12D07VG4 | LCSC loose | 6 | 98 124 | 95 613 / LCSC 92 700 | **LCSC minimum order 20** | cart forces 20 (+ USD 0.45) |
+| C2838125 | NJM4556AD | LCSC loose | 2 | 172 | 172 / **LCSC 74** | thin (already on the must-check list); LCSC&#x27;s own stock is lower than the JLCPCB library figure | 74 ≥ 37 × need: OK for round 1 and for the remaining 4 units; plan B unchanged |
+| C368502 | NMJ6HCD2 | LCSC loose | 2 | 405 | 369 / LCSC 369 | thin (already listed); price at qty 2 is USD 3.30 (1–9 tier), not the 2.83 of the 10-piece tier the estimate used | none |
+| C470474 | RK09L12B0A31 (Alps) | LCSC loose | 10 | 1 089 | 1 086 / LCSC 1 056 | **discontinued by Alps** (unchanged, `order_settings.md` §9); still listed and orderable | buy all 10 now, as planned |
+| C470470 | RK09L1220A1B (Alps) | LCSC loose | 5 | 1 111 | 1 111 / LCSC 1 074 | **discontinued by Alps** (unchanged); price fell 1.792 → 1.373 USD (DB) / 1.388 (LCSC) | buy all 5 now, as planned |
+| C14663, C81598, C17901, C545214 | 100n 0603, 1N4148W, 100R 1206, 0.75 A fuse | SMD | – | – | – | live attrition higher than the estimate table of `stock_check.py` (15/14/10/4 instead of 10/10/4/2 pieces) | cost effect &lt; USD 0.10; no action |
+
+Not flagged:
+- **Stock &lt; 2 × round-1 need:** none. Lowest SMD margin: OPA1679IDR (C2878631), live stock 2 279 for a need of 4 (285 × the doubled need). Lowest loose margin: NJM4556AD, 74 for a need of 2.
+- **Basic ↔ Extended changes:** none. All 76 lines keep their library type (database 2026-11-22 vs 2026-11-26, and live JLCPCB answer agrees: 65 `base`, 11 `expand`).
+- **Out of stock / not orderable:** none (live: `componentStatus = yes`, `isBuyComponent = 1` for all 93 numbers). LCSC&#x27;s product answer carries no lifecycle field, so &quot;discontinued&quot; is known only for the two Alps pots (manufacturer information recorded earlier).
+- **Price changes &gt; 10 %** (database 2026-11-22 → 2026-11-26, unit price at the 5-board quantity): C470470 1.792 → 1.373 USD (−23 %, the only one worth more than USD 0.20 per order); C15849 1 µF 0603 0.009 → 0.014, C1779 4.7 µF 0805 0.034 → 0.022, C23630 2.2 µF 0603 0.010 → 0.008, C25819 47 kΩ 0.005 → 0.004, C23178 470 kΩ 0.003 → 0.002 (each below USD 0.25 per order). All other changes ≤ 0.003 USD per piece.
+
+## 4. Cost effect (round 1)
+
+Same model as `orders/round1/README.md` (fees, VAT, clearance and shipping unchanged; Extended count unchanged, so the PCBA fees stay USD 43.89).
+
+| Basis | SMD parts, 2 boards | LCSC loose parts (`lcsc_round1.csv`) | Goods USD | Total ≈ CHF |
+|---|---:|---:|---:|---:|
+| `orders/round1/README.md` (DB 2026-11-22) | 31.96 | 35.09 | 125.94 | 156.9 |
+| DB 2026-11-26, same method | 31.73 | 33.02 | 123.64 | 154.7 |
+| Live 2026-11-26 (JLCPCB attrition / minimums, LCSC price ladder at the real quantity incl. the two LCSC minimums above) | 30.55 | 35.88 | 125.32 | 156.3 |
+
+The change is between −0.6 and −2.2 CHF (≤ 1.4 %). It is **not material**: the cost table of `orders/round1/README.md` was **not** changed. `jlcpcb/cost_estimate.md` (5-board estimate) still names the database build of 2026-11-22; its numbers move by less than USD 1 and were not regenerated either.
+
+## 5. Gate
+
+`.venv/bin/python scripts/phase.py check jlcpcb` after regenerating: **15 / 15 checks passed** (10 Extended types).
+
+## Verdict
+
+**Ready to order from the parts side.** BOM and CPL are consistent (76 lines, 358 placements, all top, no DNP); every part is in stock with at least 37 × the round-1 need; no library-type change; 10 Extended types (11 if C25190 is charged as Extended), under the limit of 15. In the LCSC cart, expect the minimum quantities of PJ-611C (5) and SK12D07VG4 (20). The Alps pots are discontinued but stocked; buy them in this order, as planned. Re-check on the order day if it falls later than 2026-11-27 (stock data are from 2026-11-26 16:03 UTC, DB, and 17:48 UTC, live).
+LCSC,MPN,manufacturer,comment,package,library_type,assembly,qty_per_board,attrition_est,min_qty_est,qty_needed,stock,unit_price_usd,ext_price_usd,status,checked_at,source,designators
+C2878631,OPA1679IDR,Texas Instruments,OPA1679IDR,SOIC-14,Extended,&quot;SMT, JLCPCB Economic PCBA, top side&quot;,2,0,0,10,2281,0.79,7.9,OK,2026-11-26,&quot;kicad-jlcpcb-tools parts database, build 2026-11-26T16:03 UTC&quot;,U101 U301
+C107671,PCM5102APWR,Texas Instruments,PCM5102APWR,TSSOP-20,Extended,&quot;SMT, JLCPCB Economic PCBA, top side&quot;,1,0,0,5,6353,1.491,7.455,OK,2026-11-26,&quot;kicad-jlcpcb-tools parts database, build 2026-11-26T16:03 UTC&quot;,U603
+C2040,RP2040,Raspberry Pi,RP2040,LQFN-56(7x7),Extended,&quot;SMT, JLCPCB Economic PCBA, top side&quot;,1,0,0,5,92299,1.087,5.435,OK,2026-11-26,&quot;kicad-jlcpcb-tools parts database, build 2026-11-26T16:03 UTC&quot;,U604
+C55513,PCM1808PWR,Texas Instruments,PCM1808PWR,TSSOP-14,Extended,&quot;SMT, JLCPCB Economic PCBA, top side&quot;,2,0,0,10,45295,0.522,5.22,OK,2026-11-26,&quot;kicad-jlcpcb-tools parts database, build 2026-11-26T16:03 UTC&quot;,U601 U602
+LCSC,MPN,manufacturer,value,where,assembly,qty_per_unit,spares,qty_to_order,stock_jlcpcb_library,unit_price_usd_est,ext_price_usd_est,status,note,checked_at,source,designators
+C368502,NMJ6HCD2,Neutrik,NMJ6HCD2,main board,hand-soldered by the user (bought loose from LCSC),2,0,10,369,2.826,28.26,OK,Neutrik NMJ6HCD2; second source: any franchised Neutrik distributor,2026-11-26,&quot;kicad-jlcpcb-tools parts database, build 2026-11-26T16:03 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,J101 J401
+C470474,RK09L12B0A31,ALPSALPINE,2x50k log (15A) RK09L12B0A31,main board,hand-soldered by the user (bought loose from LCSC),2,0,10,1086,1.547,15.47,OK,&quot;Alps lists the part as discontinued (distributor index: last-time buy 2025-10-31); stock on hand is enough for this build. No electrical drop-in exists, see order_settings.md section 9&quot;,2026-11-26,&quot;kicad-jlcpcb-tools parts database, build 2026-11-26T16:03 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,RV101 RV302</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Independent BOM/CPL/stock consistency</summary><pre>{
+ &quot;command&quot;: &quot;git diff --quiet HEAD -- jlcpcb/bom.csv jlcpcb/cpl.csv &amp;&amp; echo \&quot;bom/cpl unchanged vs HEAD\&quot;; .venv/bin/python - &lt;&lt;&#x27;EOF&#x27;\nimport csv,re,collections\nbom=list(csv.DictReader(open(&#x27;jlcpcb/bom.csv&#x27;,encoding=&#x27;utf-8-sig&#x27;)))\ncpl=list(csv.DictReader(open(&#x27;jlcpcb/cpl.csv&#x27;,encoding=&#x27;utf-8-sig&#x27;)))\nprint(bom[0].keys(), cpl[0].keys())\nrefs=[r.strip() for b in bom for r in b[&#x27;Designator&#x27;].split(&#x27;,&#x27;) if r.strip()]\nprint(&#x27;bom lines&#x27;,len(bom),&#x27;refs&#x27;,len(refs),&#x27;unique&#x27;,len(set(refs)))\nprint(&#x27;no lcsc&#x27;,[b for b in bom if not re.match(r&#x27;^C\\d+$&#x27;,b[&#x27;LCSC&#x27;].strip())])\nlc=[b[&#x27;LCSC&#x27;] for b in bom]; print(&#x27;dup lcsc&#x27;,[k for k,v in collections.Counter(lc).items() if v&gt;1])\nqbad=[b[&#x27;Designator&#x27;] for b in bom if int(b[&#x27;Quantity&#x27;])!=len([r for r in b[&#x27;Designator&#x27;].split(&#x27;,&#x27;) if r.strip()])]; print(&#x27;qty mismatch&#x27;,qbad)\ncr=[c[&#x27;Designator&#x27;] for c in cpl]; print(&#x27;cpl&#x27;,len(cr),len(set(cr)), &#x27;layers&#x27;,collections.Counter(c[&#x27;Layer&#x27;] for c in cpl))\nprint(&#x27;only bom&#x27;,set(refs)-set(cr),&#x27;only cpl&#x27;,set(cr)-set(refs))\nsc=list(csv.DictReader(open(&#x27;jlcpcb/stock_check.csv&#x27;)))\nscl={s[&#x27;LCSC&#x27;]:s for s in sc}\nprint(&#x27;stock rows&#x27;,len(sc),&#x27;missing&#x27;,set(lc)-set(scl), &#x27;extra&#x27;, set(scl)-set(lc))\nprint(&#x27;types&#x27;,collections.Counter(s[&#x27;library_type&#x27;] for s in sc))\nlow=[(s[&#x27;LCSC&#x27;],s[&#x27;stock&#x27;],s[&#x27;qty_needed&#x27;]) for s in sc if int(s[&#x27;stock&#x27;])&lt;2*int(s[&#x27;qty_needed&#x27;])]; print(&#x27;stock&lt;2x(5-board need)&#x27;,low)\nprint(&#x27;status&#x27;,collections.Counter(s[&#x27;status&#x27;] for s in sc))\nxs=[float(c[&#x27;Mid X&#x27;].replace(&#x27;mm&#x27;,&#x27;&#x27;)) for c in cpl]; ys=[float(c[&#x27;Mid Y&#x27;].replace(&#x27;mm&#x27;,&#x27;&#x27;)) for c in cpl]\nprint(&#x27;cpl x&#x27;,min(xs),max(xs),&#x27;y&#x27;,min(ys),max(ys))\nEOF&quot;,
+ &quot;description&quot;: &quot;Independent BOM/CPL/stock consistency&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>bom/cpl unchanged vs HEAD
+dict_keys([&#x27;Comment&#x27;, &#x27;Designator&#x27;, &#x27;Footprint&#x27;, &#x27;LCSC&#x27;, &#x27;Quantity&#x27;]) dict_keys([&#x27;Designator&#x27;, &#x27;Val&#x27;, &#x27;Package&#x27;, &#x27;Mid X&#x27;, &#x27;Mid Y&#x27;, &#x27;Rotation&#x27;, &#x27;Layer&#x27;])
+bom lines 76 refs 358 unique 358
+no lcsc []
+dup lcsc []
+qty mismatch []
+cpl 358 358 layers Counter({&#x27;top&#x27;: 358})
+only bom set() only cpl set()
+stock rows 76 missing set() extra set()
+types Counter({&#x27;Basic&#x27;: 65, &#x27;Extended&#x27;: 10, &#x27;Preferred Extended&#x27;: 1})
+stock&lt;2x(5-board need) []
+status Counter({&#x27;OK&#x27;: 76})
+cpl x 3.8 96.6 y -86.8 -2.2</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Check bottom-side footprints, size, tenting</summary><pre>{
+ &quot;command&quot;: &quot;python3 - &lt;&lt;&#x27;EOF&#x27;\nimport pcbnew\nb=pcbnew.LoadBoard(&#x27;hardware/bass-interface.kicad_pcb&#x27;)\nbs=[f.GetReference() for f in b.GetFootprints() if f.GetLayer()==pcbnew.B_Cu]\nprint(&#x27;bottom fps&#x27;,bs)\nbb=b.GetBoardEdgesBoundingBox(); print(bb.GetWidth()/1e6, bb.GetHeight()/1e6)\nds=b.GetDesignSettings()\nprint([ (n, getattr(ds,n)) for n in dir(ds) if &#x27;Tent&#x27; in n][:5])\nEOF\nsed -n 115,130p hardware/bass-interface.kicad_pcb; grep -c &#x27;(tenting&#x27; hardware/bass-interface.kicad_pcb&quot;,
+ &quot;description&quot;: &quot;Check bottom-side footprints, size, tenting&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>bottom fps []
+100.1 100.1
+[(&#x27;m_TentViasBack&#x27;, True), (&#x27;m_TentViasFront&#x27;, True)]
+			(copper_finish &quot;HAL lead-free&quot;)
+			(dielectric_constraints yes)
+		)
+		(pad_to_mask_clearance 0)
+		(allow_soldermask_bridges_in_footprints no)
+		(tenting
+			(front yes)
+			(back yes)
+		)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+1</pre></details>
+<details class="tool"><summary>tool: <b>Read</b> /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/inspection/silk_bottom_zoom.png</summary><pre>{
+ &quot;file_path&quot;: &quot;/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/inspection/silk_bottom_zoom.png&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>[image]</pre></details>
+<details class="sys"><summary>message from Claude Code (not typed by a person) · 2026-11-26 21:36 UTC</summary><pre>[Image: original 3630x1019, displayed at 2576x723. Multiply coordinates by 1.41 to map to original image.]</pre></details>
+<details class="tool"><summary>tool: <b>Read</b> /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/inspection/u101_easter_egg.png</summary><pre>{
+ &quot;file_path&quot;: &quot;/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/inspection/u101_easter_egg.png&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>[image]</pre></details>
+<details class="tool"><summary>tool: <b>Read</b> /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/inspection/silk_bottom.png</summary><pre>{
+ &quot;file_path&quot;: &quot;/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/inspection/silk_bottom.png&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>[image]</pre></details>
+<details class="sys"><summary>message from Claude Code (not typed by a person) · 2026-11-26 21:36 UTC</summary><pre>[Image: original 3003x3003, displayed at 1932x1932. Multiply coordinates by 1.55 to map to original image.]</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Inspect renders folder</summary><pre>{
+ &quot;command&quot;: &quot;ls -la renders/pcb_v1/; cat renders/pcb_v1/README.md; cat renders/pcb_v1/qc.json | head -80; .venv/bin/python -c \&quot;\nfrom PIL import Image;import glob\nfor f in sorted(glob.glob(&#x27;renders/pcb_v1/*.png&#x27;)):\n    im=Image.open(f);print(f,im.size)\&quot;&quot;,
+ &quot;description&quot;: &quot;Inspect renders folder&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>total 60812
+drwxrwxr-x 2 aleksandar aleksandar    4096 Nov 26 22:32 .
+drwxrwxr-x 4 aleksandar aleksandar    4096 Nov 26 22:32 ..
+-rw-rw-r-- 1 aleksandar aleksandar    7197 Nov 26 22:32 README.md
+-rw-rw-r-- 1 aleksandar aleksandar 4930793 Nov 26 20:03 angle_neutral.png
+-rw-rw-r-- 1 aleksandar aleksandar 5103022 Nov 26 19:51 angle_studio_dark.png
+-rw-rw-r-- 1 aleksandar aleksandar 8187184 Nov 26 22:07 bottom_neutral.png
+-rw-rw-r-- 1 aleksandar aleksandar 8910498 Nov 26 21:38 bottom_studio_dark.png
+-rw-rw-r-- 1 aleksandar aleksandar 4309054 Nov 26 21:11 closeup_neutral.png
+-rw-rw-r-- 1 aleksandar aleksandar 4396523 Nov 26 20:43 closeup_studio_dark.png
+-rw-rw-r-- 1 aleksandar aleksandar 4769785 Nov 26 22:31 iso_neutral.png
+-rw-rw-r-- 1 aleksandar aleksandar 4966082 Nov 26 22:21 iso_studio_dark.png
+-rw-rw-r-- 1 aleksandar aleksandar    3618 Nov 26 22:31 qc.json
+-rw-rw-r-- 1 aleksandar aleksandar    6364 Nov 26 22:31 render_settings.json
+-rw-rw-r-- 1 aleksandar aleksandar 8075371 Nov 26 19:40 top_neutral.png
+-rw-rw-r-- 1 aleksandar aleksandar 8576608 Nov 26 19:21 top_studio_dark.png
+# bass-(inter)face · prototype v1 — bare-PCB renders (round-1 order preparation)
+
+Rendered 2026-11-26. Main board only: no enclosure, panels or knobs. Green mask, lead-free HASL, as pcb2blender draws them.
+
+- **Source:** `hardware/bass-interface.kicad_pcb` with the round-1 silkscreen (`hardware/pcb_fix_report.md` §6). SHA-256 `0f6e5fcf…c2c691`, the same before the export and after the last render.
+- **Fresh export** to `out/pcb2blender/v1/bass-interface.pcb3d` (git-ignored), made with `renders/src/export_pcb3d.py`, which drives pcb2blender 2.17.5&#x27;s exporter headless (decision C-D02). The B.SilkS layer SVG in the new `.pcb3d` is 119 kB; in the old one it was 39 kB, so the new text is included.
+- **Renderer:** Blender 5.3.0, Cycles CPU, 24 samples (adaptive, threshold 0.01), OIDN denoiser, 8-bit PNG. The run took about 3.5 h on 8 cores.
+- **Scripts:** `renders/src/render_pcb_v1.py` for the renders, `renders/src/qc_pcb_v1.py` for the QC numbers. The commands are in `../README.md`.
+- **Per-image data:** cameras and the projected board-area polygons are in `render_settings.json`; the QC numbers are in `qc.json`.
+
+## Files
+
+| View | studio dark | neutral | Size | Camera |
+|---|---|---|---|---|
+| Top | `top_studio_dark.png` | `top_neutral.png` | 2400 × 2400 | Orthographic, straight down. Front edge (pots, J901) at the bottom. Auto-fit with a 3 % margin. |
+| Bottom | `bottom_studio_dark.png` | `bottom_neutral.png` | 2400 × 2400 | Board turned over about its front–rear axis, orthographic, front at the bottom. B.Silkscreen reads correctly as seen from below. |
+| 3/4 front | `angle_studio_dark.png` | `angle_neutral.png` | 2400 × 1600 | Perspective, 70 mm lens, from the front left (azimuth 240°, elevation 32°). Distance found by bisection so all parts fit with a 5 % margin. |
+| Isometric | `iso_studio_dark.png` | `iso_neutral.png` | 2400 × 1600 | True isometric (direction (1, −1, 1)), orthographic, from the front right, 5 % margin. |
+| RP2040 close-up | `closeup_studio_dark.png` | `closeup_neutral.png` | 2400 × 1600 | **U604** (RP2040, KiCad position 185.8 / 76.0 mm). Perspective, 70 mm lens, 75 mm from the chip, 18° elevation, from the front right (azimuth 335°, so no tall parts sit in the line of sight). Depth of field f/22, focused on U604. The out-of-focus background is the rear line jacks and the electrolytics. |
+
+## Light and exposure settings
+
+The earlier `renders/pcb_*.png` (from `render_pcb.py`) used:
+- view transform Standard, exposure −0.4;
+- a white world at strength 0.12;
+- area lights: key 6 W (size 0.5 m), fill 2 W, plus 1.5 W in the angle view.
+
+Both new sets use view transform **AgX** (look None, gamma 1.0) to protect highlights. All lights are square area lights aimed at the board centre. Their positions are given as azimuth (from +X towards +Y; front is −Y), elevation and distance.
+
+| Set | Exposure | World (background, ambient) | Backdrop plane | Lights |
+|---|---|---|---|---|
+| `studio_dark` | **−0.2 EV** | RGB 0.030 / 0.030 / 0.032, strength 1.0 | dark grey 0.045, roughness 0.9 | key 4.0 W, 0.60 m, from 225° / 50° / 0.45 m (front left, high, soft) · rim 3.0 W, 0.80 m, from 70° / 18° / 0.40 m (rear right, low) · fill 0.6 W, 0.80 m, from 330° / 35° / 0.50 m |
+| `neutral` | **−0.4 EV** | light grey 0.55, strength 0.35 | light grey 0.42, roughness 0.95 | two even soft lights of 2.2 W, 0.90 m each, from 200° / 60° / 0.50 m and 20° / 60° / 0.50 m |
+
+### How much darker than the earlier renders
+
+Brightness is compared as mean linear luminance in the centre 40 % × 40 % of the board. The earlier renders are clipped, so their real brightness is higher than measured and these differences are lower bounds.
+
+| View | studio dark | neutral |
+|---|---|---|
+| Top | 1.57 stops darker (0.198 vs 0.590) | 1.45 stops darker (0.216) |
+| Bottom | 1.80 stops darker (0.163 vs 0.569) | 1.53 stops darker (0.197) |
+
+The angle view is framed differently from the earlier `pcb_angle.png`, so its numbers can&#x27;t be compared directly.
+
+## Highlight clipping (QC)
+
+How the numbers are measured (`qc_pcb_v1.py`):
+- **Board area:** the projected bounding box of the bare board, clipped to the frame. In the close-up this is almost the whole frame.
+- **&quot;any ch ≥ 250&quot;:** the fraction of board-area pixels where any channel is ≥ 250.
+
+| Image | Board-area px | any ch ≥ 250 | all ch ≥ 254 | 99.9 % of max ch | max ch |
+|---|---|---|---|---|---|
+| `top_studio_dark.png` | 3 328 800 | **0.0000 %** | 0.0000 % | 213 | 221 |
+| `top_neutral.png` | 3 328 800 | **0.0000 %** | 0.0000 % | 202 | 206 |
+| `bottom_studio_dark.png` | 3 328 800 | **0.0000 %** | 0.0000 % | 199 | 221 |
+| `bottom_neutral.png` | 3 328 800 | **0.0000 %** | 0.0000 % | 202 | 207 |
+| `angle_studio_dark.png` | 1 360 467 | **0.0000 %** | 0.0000 % | 210 | 224 |
+| `angle_neutral.png` | 1 360 467 | **0.0000 %** | 0.0000 % | 184 | 193 |
+| `iso_studio_dark.png` | 1 125 559 | **0.0000 %** | 0.0000 % | 210 | 224 |
+| `iso_neutral.png` | 1 125 559 | **0.0000 %** | 0.0000 % | 185 | 192 |
+| `closeup_studio_dark.png` | 2 858 785 | **0.0000 %** | 0.0000 % | 192 | 217 |
+| `closeup_neutral.png` | 2 858 785 | **0.0000 %** | 0.0000 % | 176 | 189 |
+| *earlier* `renders/pcb_top.png` (centre 80 %) | 3 686 400 | 44.8 % | 22.5 % | 255 | 255 |
+| *earlier* `renders/pcb_bottom.png` | 3 686 400 | 55.8 % | 3.9 % | 255 | 255 |
+| *earlier* `renders/pcb_angle.png` | 2 457 600 | 41.9 % | 38.2 % | 255 | 255 |
+
+No pixel in any board area reaches 250. The brightest values (max channel 224) are on the jack shells, the HASL pads and the silkscreen.
+
+## Visual check (every image opened and inspected)
+
+- **All 10 images:** board and parts fully in frame. Text and HASL pads are not blown out.
+- **First isometric render:** the top of the XLR J503 touched the upper frame edge. Cause: the orthographic auto-fit scaled the vertical extent by the aspect ratio twice. I fixed that in `fit()` and re-rendered iso only; the other views were square (top, bottom), perspective (angle) or set by hand (close-up), so the bug didn&#x27;t affect them.
+- **Bottom silkscreen:** readable in both sets at full size. The 1.2 mm text is about 22 px tall (18.2 px per mm), the 0.18 mm strokes about 3 px. Checked lines:
+  - all six credit lines, from &quot;bass-(inter)face · prototype v1&quot; to &quot;2026-11&quot;;
+  - &quot;Designed in Zürich&quot;, with the ü correct;
+  - the Swiss cross, drawn as a silk square with the cross left open, so it shows in mask green.
+
+  In `neutral` the silk-to-mask contrast is lower than in `studio_dark` (light grey on light green), but still clearly readable.
+- **`hi :)` on F.Silkscreen** sits between the U101 pad rows, under the SOIC-14 body, so the package model hides it in every view. That matches the real board, where it can only be seen before assembly. `jlcpcb/inspection/u101_easter_egg.png` shows it from the Gerbers.
+
+## Limits of the pictures
+
+The same limits as the earlier renders apply (`docs/11_risks.md` D6):
+- U401 is drawn with its footprint&#x27;s DIP-8 socket model, although the part is soldered directly.
+- The hand-drawn DIN-327 (J503) and PJ-611C models are simple boxes with plain materials.
+- The RP2040 and the other ICs have no part markings.
+{
+ &quot;angle_neutral.png&quot;: {
+  &quot;size&quot;: [
+   2400,
+   1600
+  ],
+  &quot;pixels&quot;: 1360467,
+  &quot;clip_any250&quot;: 0.0,
+  &quot;clip_all254&quot;: 0.0,
+  &quot;p999_max&quot;: 184.0,
+  &quot;max&quot;: 193,
+  &quot;mean_lin&quot;: 0.12586709121426856,
+  &quot;whole_clip_any250&quot;: 0.0,
+  &quot;centre_mean_lin&quot;: 0.16889975274122423
+ },
+ &quot;angle_studio_dark.png&quot;: {
+  &quot;size&quot;: [
+   2400,
+   1600
+  ],
+  &quot;pixels&quot;: 1360467,
+  &quot;clip_any250&quot;: 0.0,
+  &quot;clip_all254&quot;: 0.0,
+  &quot;p999_max&quot;: 210.0,
+  &quot;max&quot;: 224,
+  &quot;mean_lin&quot;: 0.18928808673457032,
+  &quot;whole_clip_any250&quot;: 0.0,
+  &quot;centre_mean_lin&quot;: 0.262942750859114
+ },
+ &quot;bottom_neutral.png&quot;: {
+  &quot;size&quot;: [
+   2400,
+   2400
+  ],
+  &quot;pixels&quot;: 3328800,
+  &quot;clip_any250&quot;: 0.0,
+  &quot;clip_all254&quot;: 0.0,
+  &quot;p999_max&quot;: 202.0,
+  &quot;max&quot;: 207,
+  &quot;mean_lin&quot;: 0.19954286241963948,
+  &quot;whole_clip_any250&quot;: 0.0,
+  &quot;centre_mean_lin&quot;: 0.19685587962057938
+ },
+ &quot;bottom_studio_dark.png&quot;: {
+  &quot;size&quot;: [
+   2400,
+   2400
+  ],
+  &quot;pixels&quot;: 3328800,
+  &quot;clip_any250&quot;: 0.0,
+  &quot;clip_all254&quot;: 0.0,
+  &quot;p999_max&quot;: 199.0,
+  &quot;max&quot;: 221,
+  &quot;mean_lin&quot;: 0.16518253760309481,
+  &quot;whole_clip_any250&quot;: 0.0,
+  &quot;centre_mean_lin&quot;: 0.163373041458338
+ },
+ &quot;closeup_neutral.png&quot;: {
+  &quot;size&quot;: [
+   2400,
+   1600
+  ],
+  &quot;pixels&quot;: 2858785,
+  &quot;clip_any250&quot;: 0.0,
+  &quot;clip_all254&quot;: 0.0,
+  &quot;p999_max&quot;: 176.0,
+  &quot;max&quot;: 189,
+  &quot;mean_lin&quot;: 0.09684162092450568,
+  &quot;whole_clip_any250&quot;: 0.0,
+  &quot;centre_mean_lin&quot;: 0.14421556760092163
+ },
+ &quot;closeup_studio_dark.png&quot;: {
+  &quot;size&quot;: [
+   2400,
+   1600
+  ],
+  &quot;pixels&quot;: 2858785,
+  &quot;clip_any250&quot;: 0.0,
+  &quot;clip_all254&quot;: 0.0,
+  &quot;p999_max&quot;: 192.0,
+renders/pcb_v1/angle_neutral.png (2400, 1600)
+renders/pcb_v1/angle_studio_dark.png (2400, 1600)
+renders/pcb_v1/bottom_neutral.png (2400, 2400)
+renders/pcb_v1/bottom_studio_dark.png (2400, 2400)
+renders/pcb_v1/closeup_neutral.png (2400, 1600)
+renders/pcb_v1/closeup_studio_dark.png (2400, 1600)
+renders/pcb_v1/iso_neutral.png (2400, 1600)
+renders/pcb_v1/iso_studio_dark.png (2400, 1600)
+renders/pcb_v1/top_neutral.png (2400, 2400)
+renders/pcb_v1/top_studio_dark.png (2400, 2400)</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Make thumbnails and contact sheet of renders</summary><pre>{
+ &quot;command&quot;: &quot;S=/tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad; cd /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface &amp;&amp; sha256sum hardware/bass-interface.kicad_pcb; mkdir -p $S/th &amp;&amp; .venv/bin/python - &lt;&lt;EOF\nfrom PIL import Image;import glob,os\nfs=sorted(glob.glob(&#x27;renders/pcb_v1/*.png&#x27;))\nfor f in fs:\n    im=Image.open(f).convert(&#x27;RGB&#x27;); im.thumbnail((1000,1000)); im.save(&#x27;$S/th/&#x27;+os.path.basename(f)[:-4]+&#x27;.jpg&#x27;,quality=85)\n# contact sheet\nims=[Image.open(&#x27;$S/th/&#x27;+os.path.basename(f)[:-4]+&#x27;.jpg&#x27;) for f in fs]\nW=2*1000; H=sum(max(ims[i].size[1],ims[i+1].size[1]) for i in range(0,10,2))\nsheet=Image.new(&#x27;RGB&#x27;,(W,H),(255,0,255)); y=0\nfor i in range(0,10,2):\n    sheet.paste(ims[i],(0,y)); sheet.paste(ims[i+1],(1000,y)); y+=max(ims[i].size[1],ims[i+1].size[1])\nsheet.thumbnail((1600,4000)); sheet.save(&#x27;$S/sheet.jpg&#x27;,quality=85); print(sheet.size, [os.path.basename(f) for f in fs])\nfor n in [&#x27;bottom_studio_dark&#x27;,&#x27;bottom_neutral&#x27;]:\n    im=Image.open(&#x27;renders/pcb_v1/%s.png&#x27;%n).convert(&#x27;RGB&#x27;); im.crop((150,350,1500,800)).save(&#x27;$S/crop_%s.jpg&#x27;%n,quality=90)\nEOF&quot;,
+ &quot;description&quot;: &quot;Make thumbnails and contact sheet of renders&quot;,
+ &quot;timeout&quot;: 300000
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>0f6e5fcfd70d994bc56f0a0d5708efbc3e156f62369d3fc91550bc22f9b2c691  hardware/bass-interface.kicad_pcb
+(1600, 3201) [&#x27;angle_neutral.png&#x27;, &#x27;angle_studio_dark.png&#x27;, &#x27;bottom_neutral.png&#x27;, &#x27;bottom_studio_dark.png&#x27;, &#x27;closeup_neutral.png&#x27;, &#x27;closeup_studio_dark.png&#x27;, &#x27;iso_neutral.png&#x27;, &#x27;iso_studio_dark.png&#x27;, &#x27;top_neutral.png&#x27;, &#x27;top_studio_dark.png&#x27;]</pre></details>
+<details class="tool"><summary>tool: <b>Read</b> /tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad/sheet.jpg</summary><pre>{
+ &quot;file_path&quot;: &quot;/tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad/sheet.jpg&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>[image]</pre></details>
+<details class="sys"><summary>message from Claude Code (not typed by a person) · 2026-11-26 21:36 UTC</summary><pre>[Image: original 1600x3201, displayed at 1288x2576. Multiply coordinates by 1.24 to map to original image.]</pre></details>
+<details class="tool"><summary>tool: <b>Read</b> /tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad/crop_bottom_neutral.jpg</summary><pre>{
+ &quot;file_path&quot;: &quot;/tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad/crop_bottom_neutral.jpg&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>[image]</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Show doc diffs</summary><pre>{
+ &quot;command&quot;: &quot;git diff DECISIONS.md docs/11_risks.md docs/05_layout_notes.md renders/README.md jlcpcb/src/README.md | cut -c1-1500&quot;,
+ &quot;description&quot;: &quot;Show doc diffs&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>diff --git a/DECISIONS.md b/DECISIONS.md
+index 36084a0..1801bb5 100644
+--- a/DECISIONS.md
++++ b/DECISIONS.md
+@@ -260,6 +260,7 @@ IDs of this phase carry the prefix `C-F`. Source: `reviews/pcb.md` A2-1 / §8 it
+ | C-F02 | 2026-11-24 | pcb_fix | 25 | **In2.Cu split again with the identical MCP call of the delivered run** (`use_rules`, `keepouts`, `report`, `edge=1.0`, default `res`): `ok: true`, no warnings, zone areas identical to the digit; filled and stored by `finalize.sh`. The other resolutions re-run and all nine recorded (closes review A2-5) | Keeping the old zones (a supply via moved, so the stored plane no longer matched the tool&#x27;s partition); tuning `res` | CLAUDE.md / SPEC 25: regenerate with the tool when a power via moves | `hardware/splitplane_report.md` |
+ | C-F03 | 2026-11-24 | pcb_fix | 26, 29 | **JLCPCB package regenerated with the unchanged scripts of `jlcpcb/src/README.md`** (Gerbers, BOM / CPL, rotation check and table, stock, cost, Gerber read-back): only the C641 / C643 CPL rows and the copper / drill files change; BOM, stock and `rotation_check.md` identical | – | the package must match the board | `hardware/pcb_fix_report.md` §4 |
+ | C-F04 | 2026-11-24 | pcb_fix | 21 | **Optional items left: N1, A2-3, A2-4; C642 (pin 50) not moved.** C643&#x27;s silkscreen designator hidden (no room; F.Fab keeps it), visible designators 141 | Doing A2-4 (GND vias beside the LRCK vias): cuts In2.Cu between +3V3A and +5VA where the split is narrowest, needs a new keep-out round; N1 / A2-3 sit in the analog section, which this phase must not touch; C642 needs the QSPI escape re-laid | only &quot;cheap and safe&quot; changes before the order; all are minor in the review and covered by the test plan | `hardware/pcb_fix_report.md` §5 |
++| C-F05 | 2026-11-26 | pcb_fix (follow-up, silkscreen only) | 15, 16, 26, 31 | **Silkscreen added, nothing else changed.** B.SilkS: six-line credits block (`bass-(inter)face · prototype v1`, designer, kicad-splitplane, Claude, solder-mask line, `2026-11`; KiCad stroke font, 1.2 mm high / 1.0 mm wide, 0.18 mm stroke, mirrored, 2.0 mm pitch) with its top-left corner (seen from below) at KiCad (187.75, 59.5), extent x 132.9 … 187.6, y 59.3 … 70.8; beside it a 4 × 4 mm Swiss cross (filled square of four width-0 pinwheel polygons, cross open: 2.5 mm overall, arms 0.75 mm wide, 32-unit proportions) and `Designed in Zürich` (ü renders in the Gerber). F.SilkS: `hi :)` (1.0 mm / 0.15 mm) between the pad rows of **U101**, along the rows, 0.125 mm left of the footprint centre. Placement found by a search over the whole bottom side: ≥ 0.5 mm from every mask opening (measured 0.84 mm), ≥ 1 mm from every pad hole / NPTH (1.26 mm) and from the edge (12.5 mm); the minimum number of tented vias under strokes for this block is 25 (no via-free 38 × 11.5 mm area exists among 944 vias; vias are tented on both sides, so the brief allows text over them; none under the cross). Proof: raw diff of the board adds lines only; `hardware/layout/compare_boards.py` finds footprints, pads, tracks, vias, zones (with stored fills), nets, rules and outline identical. DRC 0 errors / 0 unconnected / 0 parity, warnings identical before / after (33 legend items, none new); ERC 0; only the two silkscreen Gerbers ch
+ 
+ ### measurement_kit, attempt 2 (2026-11-24, after `reviews/measurement_kit.md` attempt 1: B1, B2, M1, M2, m1–m5)
+ 
+@@ -298,3 +299,13 @@ IDs of this phase carry the prefix `C-V`. Deliverables: `sim/validation/` (`run_
+ | C-V13 | 2026-11-24 | sim_validation | 8 (review m3) | **Headphone-power allowance 5 % (was 10 %).** Uncertainty of P = V² / R at the THD-1 % point: load resistor measured to ±0.5 %, true-RMS meter at 31 Hz ±1 % of reading (±2 % in power), setting of the 1 % THD point repeatable to ±0.1 dB (±2.3 % in power): 4.8 % in sum, rounded to 5 %. A unit at 81 % of nominal is now OUTSIDE (self-test) | 10 % (accepted 81 % of nominal); 3 % RSS (would flag meter scatter) | Sum of the worst cases of the bench chain | `simval/metrics.py` |
+ | C-V14 | 2026-11-24 | sim_validation | deliverable 10 (review m4) | **`report.md` lists every one of the 163 targets:** simulated ones in the scalar table, all others in &quot;Targets not compared with the simulation&quot; with the kit&#x27;s measured value / status and the reason or the schematic-phase deck that covers them (e.g. A20-Zout → `lf_response.cir` `di_zout_ohm`, A24 → `mute.cir`, A25 → `meter_detector.cir`, converters → data sheets). Checked by the self-test | Simulating A20-Zout / A21 as well (A21 depends on phantom-power behaviour the models do not contain; Zout is covered by the schematic-phase deck) | Nothing may disappear from the report | `compare.py` `NOT_SIM_REASONS` |
+ | C-V15 | 2026-11-24 | sim_validation | 1 (review m5) | **A2-half is of kind `target`: judged against the test-plan window 20 … 30 dB only** (CONSISTENT / OUTSIDE). The simulated 26.7 dB is one point of the nominal 15A taper; neither the taper tolerance at mid-rotation nor the operator&#x27;s &quot;50 %&quot; setting is toleranced | A band from the fixed taper point ± 0.5 dB (would flag healthy units); a taper tolerance without a data-sheet source | The test plan&#x27;s acceptance is the only defensible criterion | `simval/metrics.py`, `compare.judge` |
++
++## Round-1 order scope (2026-11-26, round-1 preparation, no phase)
++
++IDs carry the prefix `C-R`. Files: `orders/round1/README.md`, `orders/round1/lcsc_round1.csv`, pointer in `jlcpcb/order_settings.md` (head). No design file changed.
++**Running cost estimate per finished unit: unchanged** (the design, the parts and the 5-unit order of `jlcpcb/cost_estimate.md` are unchanged; round 1 only splits the purchase).
++
++| ID | Date | Phase | SPEC | Decision | Alternatives considered | Reason | See |
++|---|---|---|---|---|---|---|---|
++| C-R01 | 2026-11-26 | round-1 order (no phase) | 26, 29, 30, 31, Cost | **Round 1 is the main PCB only**: PCB qty 5 (JLCPCB minimum), Economic PCBA qty 2, main-board through-hole parts for one unit plus the spares of `loose_parts.csv`, both Alps pot types for all 5 units (discontinued). No front panel PCB, no rear panel PCB, no box, knobs, feet, screws; their parts (SW901, SW902, D901–D906, J902) are removed from `lcsc_round1.csv` (6 lines; 11 remain, each checked against `loose_parts.csv`: LCSC number, MPN, designators on the main board, price). The panel functions (pad, headphone gain, meter and &quot;instrument connected&quot; LEDs) are tested by hand-wiring J901 without a circuit change (`orders/round1/README.md`, &quot;Consequence for testing&quot;) | Include the front panel PCB (5 pcs, USD 7.50 E) and its parts for one unit (USD 5.27 E) so that §1.3, A3, A25 and the toggles are tested as built (the previous version of the README) | **User decision.** Cost impact (estimates, model of `jlcpcb/src/cost_estimate.py`): round-1 outlay **CHF 157** instead of the README&#x27;s CHF 166 (that figure re-computed with the same model gives CHF 168.8; the difference is in the old file, its inputs were not recorded); variants: pots for 1 unit CHF 139, through-hole parts for 2 units CHF 165, all 5 boards at once (main board only) CHF 222. The panel PCBs then go into the later order with the box, which is a second shipment anyway, so no extra shipping or clearance arises from the deferral. Costs of the deferr
++| C-D04 | 2026-11-26 | round-1 order (no phase), renders | deliverable 12 | **Bare-PCB render set `renders/pcb_v1/`** from a freshly exported `.pcb3d` of the board with the round-1 silkscreen: same pcb2blender route as C-D02 (`export_pcb3d.py` unchanged), new script `renders/src/render_pcb_v1.py` (5 views × 2 light sets, **AgX** view transform, explicit exposure / light energies, auto-framing, board-area polygon written per image) and `renders/src/qc_pcb_v1.py` (highlight-clipping and brightness numbers per image). Exposure −0.2 (studio dark) / −0.4 (neutral) with AgX instead of Standard −0.4 and smaller light energies: board centre about 1.4–1.8 stops darker than the earlier `renders/pcb_*.png`, 0 % of board-area pixels with any channel ≥ 250 (earlier: 42–56 %) | extend `render_pcb.py` (would change the deliverable-12 renders); Filmic (AgX is Blender 5.3&#x27;s default and handles saturated green better); `kicad-cli pcb render` (not pcb2blender) | earlier renders clipped HASL pads, silkscreen and metal parts; a separate script keeps the deliverable-12 set reproducible as it is | `renders/pcb_v1/README.md`, `renders/README.md` |
+diff --git a/docs/05_layout_notes.md b/docs/05_layout_notes.md
+index 4d78eb2..9bc5752 100644
+--- a/docs/05_layout_notes.md
++++ b/docs/05_layout_notes.md
+@@ -336,6 +336,7 @@ J901 is the right-angle header `PinHeader_2x07_P1.27mm_Horizontal`, pins pointin
+ ## 11. Silkscreen, fiducials, assembly [26]
+ 
+ - **Product line on F.SilkS:** &quot;bass-(inter)face · prototype v1 · 2026-11-21&quot;, 1.3 mm high, in a strip kept free of parts (x 2–38, y 41.6–43.9). The same line 3 mm high and the date on B.SilkS, with &quot;FRONT&quot; / &quot;REAR&quot;.
++- **Added 2026-11-26 (pcb_fix follow-up, silkscreen only):** on B.SilkS a six-line credits block (board x 32.9–87.6, y 19.3–30.8, 1.2 mm stroke font) with a 4 × 4 mm Swiss cross (open cross) and &quot;Designed in Zürich&quot;; on F.SilkS &quot;hi :)&quot; between the pad rows of U101 (hidden under the part after assembly). Text crosses 25 tented vias; no pad, hole or edge within the limits. Details and proof that nothing else changed: `hardware/pcb_fix_report.md` §6.
+ - **Designators:** sizes and counts of the delivered board are in the paragraph &quot;Attempt 2&quot; at the end of this section. Through-hole parts (soldered by hand) are placed first and labelled, **except C102 (the film capacitor at the bass jack) and SW501 (the slide switch), for which no free place was found**; both are the only part of their kind on the board. Test points show their function.
+ - **Fiducials:** three on the top side, 1 mm copper in a 2 mm mask opening: (3.8, 25.4), (95.6, 4.0), (76.2, 97.0). JLCPCB adds its own tooling holes for Economic PCBA if it needs them; no part is closer than 2.2 mm to a board edge except the connectors that belong there.
+ - **Do not place:** X601, R629, R633 (DNP attribute; §9). Net ties NT701–NT706 and the 22 test pads are copper only.
+diff --git a/docs/11_risks.md b/docs/11_risks.md
+index e72da2a..24010f4 100644
+--- a/docs/11_risks.md
++++ b/docs/11_risks.md
+@@ -30,6 +30,8 @@
+ 
+ Also before ordering (lower stakes): read the polyfuse data sheet on JLCPCB&#x27;s part page once (J9); `jlcpcb/order_settings.md` §0 / §11 still list the JLCMC box order last — follow item 1 instead (enclosure review n4); obtain flat washers 9.2–9.5 × 13–16 × ≤ 1 mm for the pot nuts (N9, not in the cost estimate).
+ 
++**Round 1 (2026-11-26, DECISIONS.md C-R01): main PCB only, no panels, no box.** Must-checks 2–9 apply (must-check 5&#x27;s hand fix is done, the GUI look is still open); must-check 1 (box gate) does not, but it must be done before the remaining boards or the panels are ordered. Without the front panel PCB the pad, the headphone gain LOW, the six LEDs and test plan §1.3, §6 and §8 cannot be tested as built; the workaround is hand wiring on J901 (`orders/round1/README.md`). New handling risk R1-1: a bridge between J901 pin 7 (GND) and pin 8 (`+5V_L`) while hand-wiring shorts the LED supply — wire unpowered, check with the ohmmeter before power-up.
++
+ ## Status of every risk recorded by earlier phases (docs phase, 2026-11-23)
+ 
+ &quot;Open&quot; = still true and handled by the named action; &quot;closed&quot; = answered or removed; &quot;accepted&quot; = a consequence that stays; &quot;test&quot; = only the first unit can answer it (`docs/10_test_plan.md` section).
+diff --git a/jlcpcb/src/README.md b/jlcpcb/src/README.md
+index 6d49273..82bc9a1 100644
+--- a/jlcpcb/src/README.md
++++ b/jlcpcb/src/README.md
+@@ -30,7 +30,9 @@ cat parts-fts5.db.zip.* &gt; parts-fts5.db.zip &amp;&amp; unzip -o parts-fts5.db.zip    # t
+ ```
+ 
+ `partsdb.py` reads it (exact part numbers or full-text search). Build used for the delivered files:
+-2026-11-22 14:29 UTC, 7 173 603 parts, 351 of them Basic. The database has no &quot;Preferred Extended&quot; flag,
++2026-11-22 14:29 UTC, 7 173 603 parts, 351 of them Basic (Gerbers, BOM, CPL, `cost_estimate.md`);
++`stock_check.csv` / `loose_parts.csv` were regenerated for the pre-order check from build 2026-11-26 16:03 UTC,
++7 175 718 parts (`jlcpcb/preorder_stock_check.md`). The database has no &quot;Preferred Extended&quot; flag,
+ no attrition figures and no footprints; `stock_check.py` says where those come from.
+ 
+ ## Inputs kept here
+diff --git a/renders/README.md b/renders/README.md
+index c69583d..ec7f9f0 100644
+--- a/renders/README.md
++++ b/renders/README.md
+@@ -15,3 +15,18 @@ Blender 5.3.0 (Cycles, CPU, OIDN denoiser), rendered headless. Deliverable 12. D
+ Limits of the pictures (risk D6): the product renders use the fit-check meshes (board and parts from `enclosure/out/pcb_placed.step`, plain colours); the XLR insert is a stand-in; U401 appears with its footprint&#x27;s DIP-8 socket model although it is soldered directly; the two hand-drawn connector models (DIN-327, PJ-611C) get plain dark materials.
+ 
+ Rebuild: `bash renders/src/make_renders.sh` (downloads the importer&#x27;s wheels from PyPI and its pinned submodules once into the git-ignored `out/pcb2blender/`; the product renders need `enclosure/out/stl/`, written by `.venv/bin/python enclosure/export_meshes.py`). About 1–1.5 h on 8 cores.
++
++## Bare-PCB render set `pcb_v1/` (round-1 order preparation, 2026-11-26)
++
++Ten images of the main board only (no box, panels or knobs), from the board **with the round-1 silkscreen** (`hardware/pcb_fix_report.md` §6: credits block, Swiss cross and &quot;Designed in Zürich&quot; on B.Silkscreen; `hi :)` on F.Silkscreen under U101). Five views (top, bottom, angle, iso, closeup on the RP2040 U604) × two light sets (`studio_dark`, `neutral`), 2400 px on the long side, AgX view transform. Settings, exposure and highlight-clipping numbers: `pcb_v1/README.md`.
++
++Rebuild (fresh `.pcb3d` from the current board, then render; about 3.5 h on 8 cores at 24 samples):
++
++```
++python3 renders/src/export_pcb3d.py hardware/bass-interface.kicad_pcb out/pcb2blender/v1/bass-interface.pcb3d
++TMPDIR=$PWD/out/pcb2blender/tmp /snap/blender/current/blender -b --python renders/src/render_pcb_v1.py -- \
++    out/pcb2blender/v1/bass-interface.pcb3d renders/pcb_v1 24 2400
++.venv/bin/python renders/src/qc_pcb_v1.py renders/pcb_v1 --ref renders/pcb_top.png renders/pcb_bottom.png renders/pcb_angle.png
++```
++
++Optional arguments after the long side: a comma-separated view list (`top,bottom,angle,iso,closeup`) and a light-set list (`studio_dark,neutral`). The importer set-up (wheels, pinned submodules in `out/pcb2blender/`) is the same as for `make_renders.sh` steps 1–2.</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Check order_settings header and sha</summary><pre>{
+ &quot;command&quot;: &quot;sed -n 1,12p jlcpcb/order_settings.md | cut -c1-600; grep -rn -i &#x27;sha&#x27; jlcpcb/order_settings.md jlcpcb/cost_estimate.md | head; grep -n -i &#x27;qty\\|PCBA Qty&#x27; jlcpcb/order_settings.md | head&quot;,
+ &quot;description&quot;: &quot;Check order_settings header and sha&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre># bass-(inter)face · prototype v1 — JLCPCB / LCSC order settings (main board, Economic PCBA)
+
+| | |
+|---|---|
+| Product | bass-(inter)face |
+| Version | prototype v1 (cost-first revision) |
+| Document | JLCPCB order package: what to select on the order pages (SPEC 26–29) |
+| Date | 2026-11-23 (parts data: kicad-jlcpcb-tools parts database, build 2026-11-22) |
+| Board | `hardware/bass-interface.kicad_pcb`, sha256 `551eac73f331ecf4bdecbac0b7260de4c66ce95bd21a1565ad85df5f9d36e290` |
+| Files | `gerbers.zip`, `bom.csv`, `cpl.csv`, `stock_check.csv`, `loose_parts.csv`, `rotation_check.md`, `cost_estimate.md` in this folder |
+
+Nothing has been ordered, uploaded or paid for, and no quote was requested. Option names are those of jlcpcb.com as far as they are known from its public help pages; where the page words an option differently, choose by the value given here. Prices are in `cost_estimate.md`.
+jlcpcb/cost_estimate.md:33:| Swiss import VAT 8.1 % (this phase&#x27;s share of the parcel) | | 16.43 | 3.29 | calculated, section 6 |
+jlcpcb/cost_estimate.md:34:| Carrier&#x27;s clearance fee, CHF 16 + 3 % (this phase&#x27;s share) | | 20.78 | 4.16 | **E**, section 6 |
+jlcpcb/cost_estimate.md:37:Running total for the finished unit, with the planning values of the architecture phase for everything the enclosure phase owns (panel PCBs USD 12, knobs USD 7.50, feet USD 2 in the same parcel; boxes USD 14.88 plus USD 15 shipping; their share of VAT and clearance): CHF 46.47 for 5 = CHF 9.29 per unit.
+jlcpcb/cost_estimate.md:124:- **Swiss import VAT 8.1 %** on goods plus shipping. For the whole parcel (USD 262.91 with the enclosure phase&#x27;s items): CHF 17.89; this phase&#x27;s share CHF 16.43. No customs duty: Switzerland abolished duties on industrial goods on 2024-01-01.
+jlcpcb/cost_estimate.md:125:- **Clearance fee: CHF 16 + 3 % of the value** (the postal tariff used since the architecture phase; express carriers charge a comparable fixed fee). Whole parcel CHF 22.63, this phase&#x27;s share CHF 20.78. **Estimate**: the real fee depends on the carrier chosen at checkout. If JLCPCB offers a duty-paid method for Switzerland at checkout, compare it: it replaces VAT-on-delivery and the clearance fee.
+jlcpcb/order_settings.md:9:| Board | `hardware/bass-interface.kicad_pcb`, sha256 `551eac73f331ecf4bdecbac0b7260de4c66ce95bd21a1565ad85df5f9d36e290` |
+jlcpcb/order_settings.md:183:| **Alps RK09L12B0A31** (Gain, Volume; 2 × 50 kΩ log) | Listed as obsolete by a distributor index (last-time buy 2025-10-31, last shipment 2026-01-31); not in Alps&#x27; current RK09L list. JLCPCB&#x27;s library holds 1 089 pieces | Enough for this build: order now, and take 2 spares if a later repair matters. **No electrical drop-in exists** in Alps&#x27; current list: every current RK09L dual is 10 kΩ. Mechanical drop-in (same footprint, horizontal, 15 mm flat shaft, M9 bushing): **RK09L12B0A4S** (2 × 10 kΩ log 15A, no detent, C28224284, 20 in the library). It changes the Gain law and the load on the stages that drive the pots, so it needs a schematic revision, not just another order line |
+jlcpcb/order_settings.md:184:| **Alps RK09L1220A1B** (Mix; 2 × 100 kΩ linear) | **No centre detent** (distributor description: &quot;dual unit, horizontal, 15 mm, without detent, 100 kΩ B&quot;); RS lists it as discontinued; not in Alps&#x27; current list. Library stock 1 111 | Enough for this build. Mechanical drop-in with a centre detent: **RK09L122002H** (2 × 10 kΩ linear 1B, 15 mm flat shaft, centre detent, C25481564, 14 in the library); it also needs a schematic check (the cross-fader then loads the sources with 10 kΩ instead of 100 kΩ) |
+14:&gt; **Round 1 (first order, 2026-11-26): see `orders/round1/README.md`.** Round 1 is the **main PCB only** (PCB qty 5, PCBA qty 2, main-board through-hole parts for one unit, Alps pots for five; user decision, DECISIONS.md C-R01). In round 1 skip everything this document says about the front and rear panel PCBs, the box (JLCMC, order C) and the enclosure items of the LCSC order: §0 items A2, A3 and C, §1 step 1, §6 rows of the front panel PCB, §7 steps 2 and 5, §11 steps 1 (box), 9, 10 (&quot;three items&quot;) and 13. The rest of this document is for the full 5-unit order and stays as it is.
+62:| PCB Qty | **5** | minimum |
+97:| **PCBA Qty** | **5** | all boards |
+144:Quantities to order for 5 units, with a few spares of the cheap parts, are in `loose_parts.csv` (column `qty_to_order`). LCSC may round a quantity up to its minimum or multiple: accept it. Not on the list: a DIP-8 socket for U401 (optional; soldering the NJM4556AD directly gives the better heat path, a socket is only needed for plan B of section 9) and wire for the two toggle switches.</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Identify stale sha256</summary><pre>{
+ &quot;command&quot;: &quot;git show HEAD:hardware/bass-interface.kicad_pcb | sha256sum; git log --oneline -3 -- jlcpcb/order_settings.md; git show 15bf9e6:hardware/bass-interface.kicad_pcb | sha256sum; grep -rn &#x27;551eac\\|0f6e5fcf&#x27; --include=*.md . 2&gt;/dev/null | grep -v &#x27;^./Claude outputs&#x27; | cut -c1-200&quot;,
+ &quot;description&quot;: &quot;Identify stale sha256&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>62ec4eabc350f319de0b038dbf75af48909bf41bd23c6772f7ac8d268733e148  -
+15a3aae enclosure: JLCMC BR9210 box, front/rear panel PCBs with ground pours, J902 THT socket (C-J14), review attempt 2 PASS
+acdf50b jlcpcb: Economic PCBA order package, 10-11 Extended types, CHF 47.7/unit board order
+93e3027 jlcpcb: apply minor review notes (documentation only)
+62ec4eabc350f319de0b038dbf75af48909bf41bd23c6772f7ac8d268733e148  -
+reviews/jlcpcb.md:9:| Board | `hardware/bass-interface.kicad_pcb`, sha256 `551eac73…36e290` (same as stated in `order_settings.md`; `git status` shows no change in `hardware/` against HEAD 1a44f58) |
+renders/pcb_v1/README.md:5:- **Source:** `hardware/bass-interface.kicad_pcb` with the round-1 silkscreen (`hardware/pcb_fix_report.md` §6). SHA-256 `0f6e5fcf…c2c691`, the same before the export and af
+jlcpcb/order_settings.md:9:| Board | `hardware/bass-interface.kicad_pcb`, sha256 `551eac73f331ecf4bdecbac0b7260de4c66ce95bd21a1565ad85df5f9d36e290` |</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Compare stock files to HEAD, round1 vs loose</summary><pre>{
+ &quot;command&quot;: &quot;.venv/bin/python - &lt;&lt;&#x27;EOF&#x27;\nimport csv,io,subprocess\ndef load(t): return {r[&#x27;LCSC&#x27;]:r for r in csv.DictReader(io.StringIO(t))}\nfor f in [&#x27;jlcpcb/loose_parts.csv&#x27;,&#x27;jlcpcb/stock_check.csv&#x27;]:\n    a=load(subprocess.run([&#x27;git&#x27;,&#x27;show&#x27;,&#x27;HEAD:&#x27;+f],capture_output=True,text=True).stdout); b=load(open(f).read())\n    print(f,len(a),len(b),set(a)^set(b))\n    ch={}\n    for k in a:\n        for c in a[k]:\n            if a[k][c]!=b[k].get(c): ch[c]=ch.get(c,0)+1\n    print(&#x27; changed columns&#x27;,ch)\n    if &#x27;library_type&#x27; in ch: print([ (k,a[k][&#x27;library_type&#x27;],b[k][&#x27;library_type&#x27;]) for k in a if a[k][&#x27;library_type&#x27;]!=b[k][&#x27;library_type&#x27;]])\nb=load(open(&#x27;jlcpcb/loose_parts.csv&#x27;).read())\nr1=load(open(&#x27;orders/round1/lcsc_round1.csv&#x27;).read())\nfor k,v in r1.items(): print(k,v[&#x27;qty_round1&#x27;],&#x27;stock&#x27;,b[k][&#x27;stock_jlcpcb_library&#x27;],&#x27;qty5&#x27;,b[k][&#x27;qty_to_order&#x27;],&#x27;perunit&#x27;,b[k][&#x27;qty_per_unit&#x27;],b[k][&#x27;designators&#x27;]==v[&#x27;designators&#x27;],b[k][&#x27;MPN&#x27;]==v[&#x27;MPN&#x27;])\nEOF\n.venv/bin/python -c \&quot;\nimport json;d=json.load(open(&#x27;/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/src/preorder_live_2026-11-26.json&#x27;));print(type(d), list(d)[:5] if isinstance(d,dict) else len(d))\&quot;&quot;,
+ &quot;description&quot;: &quot;Compare stock files to HEAD, round1 vs loose&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>jlcpcb/loose_parts.csv 17 17 set()
+ changed columns {&#x27;stock_jlcpcb_library&#x27;: 14, &#x27;unit_price_usd_est&#x27;: 10, &#x27;ext_price_usd_est&#x27;: 10, &#x27;checked_at&#x27;: 17, &#x27;source&#x27;: 17}
+jlcpcb/stock_check.csv 76 76 set()
+ changed columns {&#x27;stock&#x27;: 76, &#x27;checked_at&#x27;: 76, &#x27;source&#x27;: 76, &#x27;unit_price_usd&#x27;: 15, &#x27;ext_price_usd&#x27;: 15}
+C368502 2 stock 369 qty5 10 perunit 2 True True
+C470474 10 stock 1086 qty5 10 perunit 2 True True
+C470470 5 stock 1111 qty5 5 perunit 1 True True
+C309280 2 stock 1492 qty5 10 perunit 2 True True
+C309324 1 stock 1163 qty5 5 perunit 1 True True
+C2838125 2 stock 172 qty5 6 perunit 1 True True
+C2881827 2 stock 652 qty5 6 perunit 1 True True
+C359195 5 stock 305 qty5 13 perunit 2 True True
+C43823 10 stock 7705 qty5 30 perunit 5 True True
+C600429 3 stock 6810 qty5 7 perunit 1 True True
+C393937 6 stock 95613 qty5 10 perunit 1 True True
+&lt;class &#x27;dict&#x27;&gt; [&#x27;C545214&#x27;, &#x27;C22765&#x27;, &#x27;C22843&#x27;, &#x27;C4177&#x27;, &#x27;C22775&#x27;]</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Inspect live stock JSON</summary><pre>{
+ &quot;command&quot;: &quot;.venv/bin/python - &lt;&lt;&#x27;EOF&#x27;\nimport json\nd=json.load(open(&#x27;jlcpcb/src/preorder_live_2026-11-26.json&#x27;))\nprint(len(d))\nfor k in [&#x27;C309280&#x27;,&#x27;C393937&#x27;,&#x27;C2838125&#x27;,&#x27;C2878631&#x27;]:\n    print(k, json.dumps(d[k])[:600])\nEOF&quot;,
+ &quot;description&quot;: &quot;Inspect live stock JSON&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>93
+C309280 {&quot;fetched_utc&quot;: &quot;2026-11-26T17:48:45Z&quot;, &quot;jlc&quot;: {&quot;componentModelEn&quot;: &quot;PJ-611C&quot;, &quot;componentLibraryType&quot;: &quot;expand&quot;, &quot;stockCount&quot;: 1492, &quot;componentStatus&quot;: &quot;yes&quot;, &quot;lossNumber&quot;: 0, &quot;leastNumber&quot;: 2, &quot;leastPatchNumber&quot;: 2, &quot;assemblyProcess&quot;: &quot;THT&quot;, &quot;assemblyMode&quot;: &quot;manualWeld&quot;, &quot;isBuyComponent&quot;: &quot;1&quot;, &quot;noBuyReason&quot;: null, &quot;componentAlternativesCode&quot;: null, &quot;specialComponentFee&quot;: 0.0, &quot;prices&quot;: [[1, 49, 0.3896], [50, 299, 0.3077], [300, 599, 0.2668], [600, 2399, 0.2226], [2400, 5099, 0.203], [5100, -1, 0.1915]]}, &quot;lcsc&quot;: {&quot;productModel&quot;: &quot;PJ-611C&quot;, &quot;stockNumber&quot;: 1120, &quot;minBuyNumber&quot;: 5, &quot;isDiscontinu
+C393937 {&quot;fetched_utc&quot;: &quot;2026-11-26T17:48:53Z&quot;, &quot;jlc&quot;: {&quot;componentModelEn&quot;: &quot;SK12D07VG4&quot;, &quot;componentLibraryType&quot;: &quot;expand&quot;, &quot;stockCount&quot;: 95611, &quot;componentStatus&quot;: &quot;yes&quot;, &quot;lossNumber&quot;: 0, &quot;leastNumber&quot;: 2, &quot;leastPatchNumber&quot;: 2, &quot;assemblyProcess&quot;: &quot;THT&quot;, &quot;assemblyMode&quot;: &quot;manualWeld&quot;, &quot;isBuyComponent&quot;: &quot;1&quot;, &quot;noBuyReason&quot;: null, &quot;componentAlternativesCode&quot;: null, &quot;specialComponentFee&quot;: 0.0, &quot;prices&quot;: [[1, 199, 0.0325], [200, 599, 0.0257], [600, 1999, 0.022], [2000, 9999, 0.0197], [10000, 19999, 0.0177], [20000, -1, 0.0167]]}, &quot;lcsc&quot;: {&quot;productModel&quot;: &quot;SK12D07VG4&quot;, &quot;stockNumber&quot;: 92700, &quot;minBuyNumber&quot;: 2
+C2838125 {&quot;fetched_utc&quot;: &quot;2026-11-26T17:48:47Z&quot;, &quot;jlc&quot;: {&quot;componentModelEn&quot;: &quot;NJM4556AD&quot;, &quot;componentLibraryType&quot;: &quot;expand&quot;, &quot;stockCount&quot;: 172, &quot;componentStatus&quot;: &quot;yes&quot;, &quot;lossNumber&quot;: 0, &quot;leastNumber&quot;: 2, &quot;leastPatchNumber&quot;: 2, &quot;assemblyProcess&quot;: &quot;THT&quot;, &quot;assemblyMode&quot;: &quot;manualWeld&quot;, &quot;isBuyComponent&quot;: &quot;1&quot;, &quot;noBuyReason&quot;: null, &quot;componentAlternativesCode&quot;: null, &quot;specialComponentFee&quot;: 0.0, &quot;prices&quot;: [[1, 9, 0.4763], [10, 49, 0.3748], [50, 99, 0.3241], [100, 499, 0.2684], [500, 999, 0.2455], [1000, -1, 0.2308]]}, &quot;lcsc&quot;: {&quot;productModel&quot;: &quot;NJM4556AD&quot;, &quot;stockNumber&quot;: 74, &quot;minBuyNumber&quot;: 1, &quot;isDiscontinued&quot;: 
+C2878631 {&quot;fetched_utc&quot;: &quot;2026-11-26T17:48:35Z&quot;, &quot;jlc&quot;: {&quot;componentModelEn&quot;: &quot;OPA1679IDR&quot;, &quot;componentLibraryType&quot;: &quot;expand&quot;, &quot;stockCount&quot;: 2279, &quot;componentStatus&quot;: &quot;yes&quot;, &quot;lossNumber&quot;: 0, &quot;leastNumber&quot;: 1, &quot;leastPatchNumber&quot;: 0, &quot;assemblyProcess&quot;: &quot;SMT&quot;, &quot;assemblyMode&quot;: &quot;smtWeld&quot;, &quot;isBuyComponent&quot;: &quot;1&quot;, &quot;noBuyReason&quot;: null, &quot;componentAlternativesCode&quot;: &quot;&quot;, &quot;specialComponentFee&quot;: 0.0, &quot;prices&quot;: [[1, 9, 0.964], [10, 29, 0.7905], [30, 99, 0.7021], [100, 499, 0.6154], [500, 999, 0.5647], [1000, -1, 0.5368]]}}</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Compare all-severity DRC HEAD vs current</summary><pre>{
+ &quot;command&quot;: &quot;S=/tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/aa6992ad-426f-40de-a526-4e0302aa7586/scratchpad; cd /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface &amp;&amp; rm -rf $S/h &amp;&amp; mkdir -p $S/h &amp;&amp; git show HEAD:hardware/bass-interface.kicad_pcb &gt; $S/h/bass-interface.kicad_pcb &amp;&amp; cp hardware/bass-interface.kicad_pro hardware/bass-interface.kicad_dru hardware/fp-lib-table $S/h/ &amp;&amp; cp -r hardware/lib $S/h/ 2&gt;/dev/null; kicad-cli pcb drc --format json --refill-zones -o $S/drc_head_all.json $S/h/bass-interface.kicad_pcb &gt;/dev/null; kicad-cli pcb drc --format json --refill-zones -o $S/drc_new_all.json $S/w/bass-interface.kicad_pcb &gt; /dev/null; .venv/bin/python - &lt;&lt;EOF\nimport json,collections\nfor f in [&#x27;$S/drc_head_all.json&#x27;,&#x27;$S/drc_new_all.json&#x27;]:\n    d=json.load(open(f)); v=d[&#x27;violations&#x27;]\n    print(f.split(&#x27;/&#x27;)[-1], len(v), collections.Counter((x[&#x27;type&#x27;],x[&#x27;severity&#x27;]) for x in v), len(d.get(&#x27;unconnected_items&#x27;,[])))\na=json.load(open(&#x27;$S/drc_head_all.json&#x27;))[&#x27;violations&#x27;];b=json.load(open(&#x27;$S/drc_new_all.json&#x27;))[&#x27;violations&#x27;]\nsa={(x[&#x27;type&#x27;],x[&#x27;description&#x27;],tuple(i[&#x27;description&#x27;] for i in x[&#x27;items&#x27;])) for x in a}\nsb={(x[&#x27;type&#x27;],x[&#x27;description&#x27;],tuple(i[&#x27;description&#x27;] for i in x[&#x27;items&#x27;])) for x in b}\nprint(&#x27;new only&#x27;,sb-sa); print(&#x27;gone&#x27;,sa-sb)\nEOF&quot;,
+ &quot;description&quot;: &quot;Compare all-severity DRC HEAD vs current&quot;,
+ &quot;timeout&quot;: 600000
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>drc_head_all.json 33 Counter({(&#x27;silk_edge_clearance&#x27;, &#x27;warning&#x27;): 19, (&#x27;silk_over_copper&#x27;, &#x27;warning&#x27;): 8, (&#x27;silk_overlap&#x27;, &#x27;warning&#x27;): 6}) 0
+drc_new_all.json 44 Counter({(&#x27;silk_edge_clearance&#x27;, &#x27;warning&#x27;): 19, (&#x27;lib_footprint_issues&#x27;, &#x27;warning&#x27;): 11, (&#x27;silk_over_copper&#x27;, &#x27;warning&#x27;): 8, (&#x27;silk_overlap&#x27;, &#x27;warning&#x27;): 6}) 0
+new only {(&#x27;lib_footprint_issues&#x27;, &quot;The footprint library &#x27;bassface&#x27; is not enabled in the current configuration&quot;, (&#x27;Footprint RV302&#x27;,)), (&#x27;lib_footprint_issues&#x27;, &quot;The footprint library &#x27;bassface_ee&#x27; is not enabled in the current configuration&quot;, (&#x27;Footprint L701&#x27;,)), (&#x27;lib_footprint_issues&#x27;, &quot;The footprint library &#x27;bassface&#x27; is not enabled in the current configuration&quot;, (&#x27;Footprint J503&#x27;,)), (&#x27;lib_footprint_issues&#x27;, &quot;The footprint library &#x27;bassface&#x27; is not enabled in the current configuration&quot;, (&#x27;Footprint J502&#x27;,)), (&#x27;lib_footprint_issues&#x27;, &quot;The footprint library &#x27;bassface&#x27; is not enabled in the current configuration&quot;, (&#x27;Footprint RV101&#x27;,)), (&#x27;lib_footprint_issues&#x27;, &quot;The footprint library &#x27;bassface&#x27; is not enabled in the current configuration&quot;, (&#x27;Footprint RV301&#x27;,)), (&#x27;lib_footprint_issues&#x27;, &quot;The footprint library &#x27;bassface_ee&#x27; is not enabled in the current configuration&quot;, (&#x27;Footprint SW501&#x27;,)), (&#x27;lib_footprint_issues&#x27;, &quot;The footprint library &#x27;bassface&#x27; is not enabled in the current configuration&quot;, (&#x27;Footprint J501&#x27;,)), (&#x27;lib_footprint_issues&#x27;, &quot;The footprint library &#x27;bassface&#x27; is not enabled in the current configuration&quot;, (&#x27;Footprint J901&#x27;,)), (&#x27;lib_footprint_issues&#x27;, &quot;The footprint library &#x27;bassface&#x27; is not enabled in the current configuration&quot;, (&#x27;Footprint J401&#x27;,)), (&#x27;lib_footprint_issues&#x27;, &quot;The footprint library &#x27;bassface&#x27; is not enabled in the current configuration&quot;, (&#x27;Footprint J101&#x27;,))}
+gone set()</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Check for existing doc and via counts</summary><pre>{
+ &quot;command&quot;: &quot;ls docs/14* 2&gt;&amp;1; grep -c &#x27;&#x27; hardware/bass-interface.kicad_pcb &gt;/dev/null; git show acdf50b:hardware/bass-interface.kicad_pcb | grep -c &#x27;^\\s*(via&#x27;; grep -c &#x27;^\\s*(via&#x27; hardware/bass-interface.kicad_pcb&quot;,
+ &quot;description&quot;: &quot;Check for existing doc and via counts&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>ls: cannot access &#x27;docs/14*&#x27;: No such file or directory
+950
+951</pre></details>
+<details class="tool"><summary>tool: <b>Write</b> /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/docs/14_preorder_check.md</summary><pre>{
+ &quot;file_path&quot;: &quot;/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/docs/14_preorder_check.md&quot;,
+ &quot;content&quot;: &quot;# 14 · Pre-order check, order round 1 (prototype v1)\n\nIndependent review before the round-1 order of **bass-(inter)face · prototype v1**. Scope (user decision C-R01): main PCB only, PCB qty 5, Economic PCBA qty 2, main-board through-hole parts for one unit, Alps pots for five units. No box, no front panel, no rear panel.\n\nDate: 2026-11-26. Reviewed: the uncommitted working tree on top of `071f29e`. Nothing was committed, ordered or uploaded. This file is the only one I wrote. Scratch outputs are in the session scratchpad; the DRC and ERC reports are in `out/drc_preorder.json` and `out/erc_preorder.json`.\n\n## 1. What I checked and what I found\n\n| # | Item | Result | Evidence (re-run by me unless stated) |\n|---|---|---|---|\n| A1 | DRC, errors only, `--schematic-parity --refill-zones` | ✅ 0 violations, 0 unconnected, 0 parity issues, exit 0 | `kicad-cli` 10.0.8 → `out/drc_preorder.json` |\n| A2 | ERC, errors only | ✅ 0 violations, exit 0 | `out/erc_preorder.json` |\n| A3 | DRC or zone refill writes the board? | ✅ no | sha256 of `.kicad_pcb`, `.kicad_pro` and all 10 `.kicad_sch` are the same before and after DRC, ERC and the phase checks. `git status` is unchanged. |\n| A4 | `scripts/phase.py check pcb` / `jlcpcb` / `pcb_fix` | ✅ 13/13, 15/15, 34/34 | re-run |\n| A5 | Only silkscreen changed in `.kicad_pcb` | ✅ | `git diff`: 2 hunks, 0 removed lines, only 12 added items: 4 `gr_poly` on B.SilkS, 7 `gr_text` on B.SilkS, 1 `gr_text` on F.SilkS. |\n| A6 | Gerbers: only silk layers differ from HEAD | ✅ | I unzipped the HEAD and current `gerbers.zip` and compared them with `G04`/`%TF` lines ignored. Only `B_Silkscreen.gbo` and `F_Silkscreen.gto` differ. Copper (4 layers), mask, paste, outline, PTH and NPTH are identical. Same file list. |\n| A7 | `gerbers.zip` matches the current board | ✅ | Fresh export with the exact flags of `export_gerbers.sh` into scratch. All 11 Gerber layers match the zip, comments excluded. |\n| A8 | DRC warnings (all severities) before and after | ✅ the same 33 pre-existing silk warnings (19 edge clearance, 8 silk over copper, 6 overlap). None is new. | HEAD board vs current board, scratch copies. 11 extra `lib_footprint_issues` came from my scratch copy without `lib/`; they are not on the real board. |\n| A9 | `.kicad_pro` change | ✅ harmless | Semantic JSON diff: keys reordered, net classes reordered (all 5 classes identical by name), and one added default key `min_groove_width: 0.0`. No rule or net-class value changed. |\n| A10 | Text sizes, font, mirror | ✅ | via pcbnew: all 7 B-side texts are 1.2 mm high, 1.0 mm wide, 0.18 mm stroke, KiCad stroke font (no TTF), not bold or italic, `mirror` true, justify left/top. Anchor at x 187.75 with the text extending towards smaller x, so it reads left to right from below. `hi :)` is 1.0 / 1.0 / 0.15 mm, not mirrored, F.SilkS. |\n| A11 | Exact strings | ✅ | `bass-(inter)face · prototype v1`, `designed by Aleksandar Tuzlak`, `power plane made with kicad-splitplane`, `made using Claude`, `If you can read this, the solder mask is working`, `2026-11`, `Designed in Zürich`, `hi :)`. The ü is present in the Gerber read-back. |\n| A12 | Clearances, B side (shapely on pcbnew polygons) | ✅ | nearest pad copper 0.837 mm (J502 TN); nearest pad/NPTH hole edge 1.262 mm (C505); board edge 12.37 mm; existing silk 12.9 mm |\n| A13 | Clearances, `hi :)` | ✅ | inside U101&#x27;s F.CrtYd. Nearest pad 0.613 mm (pads 3/4/5); right row 0.715 mm. Glyph bbox centre x = 131.149 vs row midpoint 131.20, i.e. 0.05 mm off centre, effectively centred. Along the rows (90°). It does not cross any via drill (0.063 mm clear) but it does cross 2 tented via annuli. |\n| A14 | Swiss cross | ✅ | Square 137.9…141.9 × 59.5…63.5 = 4.0 × 4.0 mm. The cross is left open: 2.5 mm overall, arms 0.75 mm wide, arm length 0.875 mm, so 0.875 / 0.75 = 7/6 (1/6 longer than wide). The 4 pinwheel polygons cover exactly the square minus the cross: I checked each quadrant and arm gap, there are no overlaps or holes. No via under the cross. |\n| A15 | Bottom text over vias | ⚠️ 25 via drills and 27 via annuli lie under strokes | See finding N1. Vias are tented on both sides (`tenting front yes / back yes`). The mask Gerbers are unchanged, so there are no openings there. |\n| A16 | Gerber read-back images | ✅ | `silk_bottom.png` and `silk_bottom_zoom.png`: read correctly from below, ü correct, cross open, nothing on pads. `u101_easter_egg.png`: between the rows, clear of the pads. |\n| D1 | BOM ↔ CPL | ✅ | 76 BOM lines, 358 designators (all unique), Quantity column = designator count on every line, 76 distinct LCSC numbers all `C\\d+`. CPL has 358 unique rows, all `top`, identical set to the BOM. `bom.csv` and `cpl.csv` are byte-identical to HEAD. |\n| D2 | Stock file coverage | ✅ | `stock_check.csv` has the same 76 LCSC numbers as the BOM: 65 Basic, 10 Extended, 1 Preferred Extended (C25190). Every row is `OK`. Stock ≥ 2 × the 5-board need on every line. Compared with HEAD, only stock, price, date and source changed; `library_type` is unchanged on all 76 lines and all 17 loose lines. |\n| D3 | Live stock snapshot | ✅ plausible (not re-queried) | `preorder_live_2026-11-26.json` has 93 entries (76 + 17). Spot checks match `preorder_stock_check.md`, e.g. PJ-611C LCSC `minBuyNumber` 5, SK12D07VG4 20, NJM4556AD LCSC stock 74, OPA1679 2 279. I did not query JLCPCB or LCSC again. |\n| D4 | Extended ≤ 15; ≤ 100 × 100 mm; top side only | ✅ | 10 Extended (11 if C25190 is charged as Extended). Edge.Cuts 100.0 × 100.0 mm (100.1 including line width). 0 footprints on B.Cu. |\n| B1 | Round-1 docs: no front panel or box items | ✅ | `lcsc_round1.csv` has 11 lines, all `main board`. The 6 front-panel lines (SW901/SW902/J902/D901–D906) are removed. Each remaining row matches `loose_parts.csv` in MPN and designators. The README \&quot;What to order\&quot; lists only the main board. `order_settings.md` has a round-1 banner listing the sections to skip; I checked each section reference against the file and they point to the right items. |\n| B2 | Quantities | ✅ | PCB 5, PCBA 2 (README table and \&quot;Settings that differ\&quot;) |\n| B3 | Cost arithmetic | ✅ | Loose parts 10.674 + 24.42 = 35.09 USD. PCBA fees 8.18 + 1.53 + 30.70 + 3.03 + 0.45 = 43.89. Goods 125.94 USD = 105.79 CHF. VAT 8.1 % × 126.79 = 10.27. Clearance 16 + 3.80 = 19.80. Total 105.79 + 21.00 + 10.27 + 19.80 = **156.86 CHF**. Everything is marked as an estimate. I did not recompute the SMD line (31.96); the pre-order check gives 30.55–31.73 from newer data. |\n| B4 | LCSC MOQs reflected? | ⚠️ only in `jlcpcb/preorder_stock_check.md` | See N2 |\n| B5 | Testing without the front panel | ✅ documented | README \&quot;Consequence for testing\&quot;: J901 hand-wiring table, affected test-plan sections, J901 pin-7/8 short warning (also risk R1-1 in `docs/11_risks.md`). The skipped box gate and its consequence are stated. |\n| C1 | Renders: 10 PNGs, sizes | ✅ | 4 square images at 2400 × 2400, 6 at 2400 × 1600. Views: top, bottom, angle, iso, RP2040 close-up, each in 2 light sets. |\n| C2 | Renders: content and look | ✅ | I opened all 10. PCB only, nothing cut off. Studio dark has a dark grey background; neutral has a light grey background with soft light. The bottom view is mirrored correctly (USB-C and rear jacks on the mirrored side) and all six credit lines plus \&quot;Designed in Zürich\&quot; are legible at 100 %. Close-up is on U604 with U604 in focus. `qc.json`: 0 % of board pixels have any channel ≥ 250 (max 224). |\n| C3 | Render source | ✅ | The board sha256 `0f6e5fcf…c2c691` named in `renders/pcb_v1/README.md` equals the current board. |\n| G1 | \&quot;prototype v1\&quot; | ✅ | on both board sides (old and new silk), round-1 README, order_settings, renders README |\n| G2 | Nothing measured invented | ✅ | Stock values are fetched data with timestamps. All costs are marked E / FEE / DB. No bench values. |\n| G3 | Decisions recorded | ✅ | C-F05, C-R01 and C-D04 are present with date, SPEC numbers, alternatives and reasons. Risks updated. |\n\n## 2. Findings\n\n### Blocking (NO-GO)\n\nNone.\n\n### Non-blocking. Fix before clicking \&quot;order\&quot; (documentation only, minutes)\n\n**N0. Stale board hash in the order documents.** `orders/round1/README.md`, step 2 of \&quot;Before you click order\&quot;, tells you to upload only files generated from \&quot;the board you order (sha256 of the board in `jlcpcb/order_settings.md`, header table)\&quot;. That header still says `551eac73…36e290`. This hash belongs to neither HEAD (`62ec4eab…`) nor the current board (`0f6e5fcf…c2c691`); it has been stale since phase `pcb_fix`. The same step still says \&quot;`jlcpcb/` is being regenerated\&quot;, but the regeneration is finished. The uploaded files themselves are correct (A6, A7). The danger is that a careful check gives a false \&quot;mismatch\&quot;, or that a stale package later passes unnoticed.\n*Fix:* in `jlcpcb/order_settings.md`, set the header to sha256 `0f6e5fcfd70d994bc56f0a0d5708efbc3e156f62369d3fc91550bc22f9b2c691` and date 2026-11-26. In the README, replace \&quot;is being regenerated\&quot; with \&quot;was regenerated (`hardware/pcb_fix_report.md` §6)\&quot;. While editing, change \&quot;all 943 vias\&quot; in `order_settings.md` §3 to 944.\n\n### Non-blocking recommendations\n\n**N1. The bottom credits block crosses 25 tented via holes (and 27 via annuli).** It meets the stated hard limits: pads ≥ 0.5 mm, pad, NPTH and mounting holes ≥ 1 mm, edge ≥ 1 mm. It does not meet a literal reading of \&quot;≥ 1 mm from holes\&quot; if via holes count as holes. Printability assessment:\n- The vias are tented on both sides and the mask Gerbers have no openings there. JLCPCB prints the legend on the mask and does not clip it at tented vias.\n- Worst case: a tent that is not fully closed leaves a dot of about 0.3 mm with missing or uneven ink inside a 1.2 mm glyph. That is cosmetic only. The Gerber read-back and the renders show the text legible with the via dots inside it.\n- Nothing is electrically affected: the legend is not conductive and the vias stay tented.\n- The search for a via-free area of 38 × 11.5 mm is documented (none exists among 944 vias). The cross itself is via-free.\n\n*Acceptable for a prototype.* If perfect lettering matters, the only cheap alternative is smaller text. I don&#x27;t recommend it, because 1.2 mm is already the minimum the brief allows.\n\n**N2. LCSC minimum order quantities are not in the round-1 order files.** PJ-611C has a minimum of 5 (CSV: 2) and SK12D07VG4 a minimum of 20 (CSV: 6). This is recorded only in `jlcpcb/preorder_stock_check.md`. `orders/round1/lcsc_round1.csv` and the README cost table still use 2 and 6. The cost effect is +USD 1.63, and NMJ6HCD2 is +USD 0.95 at the 1–9 price tier. The pre-order check shows the total stays within ±1.4 %. If the CSV is pasted into LCSC&#x27;s BOM tool as it is, the cart rounds up or warns.\n*Fix:* set `qty_round1` to 5 and 20 in the CSV, and add one sentence about the MOQs to the README \&quot;What to order\&quot; table.\n\n**N3. The `order_settings.md` banner does not name §4 \&quot;PCBA Qty 5\&quot; or the §0 \&quot;assemble all 5\&quot; advice** among the items that differ in round 1. The banner text itself says \&quot;PCBA qty 2\&quot; and the README says it explicitly, so the risk is low. *Fix:* add \&quot;§4 PCBA Qty → 2\&quot; to the banner.\n\n**N4. Renders are slightly darker than asked for.** The brief asked for studio dark at 1–1.5 stops below the old renders. The measured value is 1.57 stops (top) and 1.80 stops (bottom), and these are lower bounds because the old renders clip. They are not underexposed: the board is clearly readable. Purely cosmetic. If you want to change it, raise studio dark&#x27;s exposure by about 0.3 EV in a later re-render. `hi :)` is hidden under U101 in all renders, as on a real assembled board. That is documented.\n\n**N5. Hygiene before committing.** Several untracked items are not part of this change: `Claude outputs/`, `exports/`, `docs/15_*.pdf`, `docs/16_*.pdf`, `docs/article_src/`, `docs/report_src/`, `docs/ai_process/`. Don&#x27;t sweep them in with `git add -A` by accident. Do commit the new scripts and inspection images together with the board: `add_silk_round1.py`, `compare_boards.py`, `render_silk_inspection.py`, `render_pcb_v1.py`, `qc_pcb_v1.py`, `jlcpcb/inspection/*`.\n\n**N6. Items still open from the must-check list, already documented.** These are not new findings; I list them here for completeness:\n- One look at the board in KiCad&#x27;s GUI.\n- Run JLCPCB&#x27;s impedance calculator for the USB pair.\n- Check the 35 polarised placements in JLCPCB&#x27;s placement preview.\n- Do the 1:1 print fit check of the jacks, pots, XLR and slide switch.\n- Re-check stock if the order is placed after 2026-11-27.\n- The box gate (must-check 1) is skipped on purpose. The round-1 boards are valid for electrical tests, but their jack positions assume the JLCMC box.\n\n## 3. Verdict\n\nThe board change is silkscreen only, and I proved it three ways: file diff, Gerber diff and a fresh re-export. DRC, ERC and the three phase checks are clean. The silk geometry meets the brief. BOM, CPL and stock are consistent and within the JLCPCB Economic PCBA limits. The round-1 scope, quantities and cost arithmetic are correct, and the renders meet the brief. The only things to touch before clicking \&quot;order\&quot; are the stale hash and wording in the order documents (N0), and optionally the MOQ quantities in the CSV (N2). Neither affects what JLCPCB manufactures.\n\nVERDICT: GO\n&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>File created successfully at: /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/docs/14_preorder_check.md (file state is current in your context — no need to Read it back)</pre></details>
+<details class="tool"><summary>tool: <b>SubagentHandback</b> </summary><pre>{
+ &quot;message&quot;: &quot;**Verdict: GO.** I found nothing blocking. One small document fix should be done before clicking \&quot;order\&quot; (N0 below). The report is `/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/docs/14_preorder_check.md` and ends with `VERDICT: GO`. I committed nothing and edited no other file. The DRC and ERC reports are in `/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/out/drc_preorder.json` and `/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/out/erc_preorder.json`.\n\n**What I re-ran and confirmed:**\n- **DRC and ERC:** DRC (with `--schematic-parity --refill-zones`) has 0 violations, 0 unconnected items and 0 parity issues. ERC has 0 errors.\n- **Board not rewritten:** the sha256 of the board, project and all schematics is the same before and after the runs, so the zone refill did not write the board file.\n- **Phase checks:** pcb 13/13, jlcpcb 15/15, pcb_fix 34/34.\n- **Only silkscreen changed:**\n  - The board `git diff` has 0 removed lines and adds 12 silk items only.\n  - Comparing the HEAD and new `gerbers.zip`, only the two silkscreen files differ. Copper, mask, paste, outline and drill files are identical.\n  - A fresh export with the flags of `export_gerbers.sh` matches the zip.\n  - DRC warnings at all severities are the same 33 old silkscreen warnings before and after; none is new.\n- **`.kicad_pro` change is harmless:** it is a key and net-class reorder plus the default `min_groove_width: 0`. All rule and net-class values are identical.\n- **Silk geometry (measured from the board file):**\n  - B-side text is 1.2 / 1.0 / 0.18 mm, KiCad stroke font, mirrored, and reads correctly from below.\n  - Nearest pad is 0.84 mm away, nearest pad or NPTH hole 1.26 mm, board edge 12.4 mm.\n  - The Swiss cross is 4.0 × 4.0 mm, with the cross 2.5 mm overall and arms 0.75 mm wide and 0.875 mm long (= 7/6). The four polygons tile the square minus the cross exactly.\n  - `hi :)` is 1.0 / 0.15 mm, inside U101&#x27;s courtyard, 0.05 mm off the centre between the pad rows, and at least 0.61 mm from every pad.\n- **BOM and CPL:** 76 lines, 358 unique designators that match between the two files, all on top, all with LCSC numbers. Both files are byte-identical to HEAD.\n- **Stock and part limits:** stock covers all 76 BOM numbers plus the 17 loose parts. No part has less than 2× the need, and no Basic/Extended type changed. There are 10 Extended types (11 if the 27 Ω resistor C25190 is charged as Extended). The board is 100 × 100 mm with nothing on the bottom. I spot-checked the saved live stock data but did not query JLCPCB or LCSC again.\n- **Round-1 order files:** no front-panel or box items remain, quantities are PCB 5 and PCBA 2, and the cost adds up to CHF 156.86. The consequences for testing without the front panel are documented.\n- **Renders:** I opened all 10. They show the PCB only, framed correctly, at the right sizes, with 0 % clipped highlights on the board. The bottom text is readable.\n\n**Findings (none blocking):**\n- **N0 – fix before ordering (minutes):** `orders/round1/README.md` tells the user to check the board&#x27;s sha256 against the header of `jlcpcb/order_settings.md`. That header still says `551eac73…`, which matches neither HEAD nor the current board. Set it to `0f6e5fcfd70d994bc56f0a0d5708efbc3e156f62369d3fc91550bc22f9b2c691` and update the date. Also:\n  - In the README, change \&quot;jlcpcb/ is being regenerated\&quot; to \&quot;was regenerated\&quot;.\n  - In `order_settings.md` §3, change \&quot;943 vias\&quot; to 944.\n- **N1 – the bottom text crosses 25 tented via holes:** this is acceptable. The vias are tented with no mask openings, so the worst case is a 0.3 mm dot of uneven ink inside a letter; it is cosmetic and nothing electrical is affected. It does not meet a literal \&quot;≥ 1 mm from holes\&quot; if via holes count as holes.\n- **N2 – LCSC minimum quantities are missing from the order files:** PJ-611C has a minimum of 5 and SK12D07VG4 a minimum of 20. Only `jlcpcb/preorder_stock_check.md` mentions this; `lcsc_round1.csv` and the README still use 2 and 6. The cost effect is +USD 1.63. Fix: update the CSV quantities and add a note in the README.\n- **N3:** the round-1 banner in `order_settings.md` does not explicitly override §4 \&quot;PCBA Qty 5\&quot; or the \&quot;assemble all 5\&quot; advice in §0. Add \&quot;§4 PCBA Qty → 2\&quot; to the banner.\n- **N4:** the studio-dark renders are 1.57–1.80 stops darker than the old ones, against the requested 1–1.5. This is cosmetic only.\n- **N5:** before committing, keep the untracked items out of `git add -A`: `Claude outputs/`, `exports/`, the PDFs, and `docs/article_src`, `docs/report_src`, `docs/ai_process`. Commit the new scripts and inspection images together with the board change.\n- **N6:** the existing must-checks are still open, as already documented:\n  - one look at the board in KiCad&#x27;s GUI;\n  - JLCPCB&#x27;s impedance calculator for the USB pair;\n  - the 35 placements to check in JLCPCB&#x27;s placement preview;\n  - the 1:1 printout fit check of jacks, pots, XLR and slide switch;\n  - a stock re-check if ordering after 2026-11-27.\n\n  The box check is skipped on purpose for round 1.&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>{&quot;success&quot;:true,&quot;message&quot;:&quot;Report delivered to your caller.&quot;}</pre></details>

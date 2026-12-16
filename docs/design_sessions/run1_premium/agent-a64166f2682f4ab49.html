@@ -1,0 +1,158 @@
+<!doctype html><meta charset=utf-8><title>reviewer · Run 1 (premium spec)</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:2em auto;padding:0 1em;color:#1d1d1f}
+.m{margin:1.1em 0;padding:.6em .9em;border-radius:8px}.you{background:#e8f0fe;border-left:4px solid #1a56db}
+.cl{background:#f6f6f7}.orc{background:#fff7e6;border-left:4px solid #d97706}.sys{color:#666;font-size:13px}
+.who{font-weight:600;font-size:13px;color:#444}.t{color:#888;font-weight:400;margin-left:.5em}
+pre{white-space:pre-wrap;word-break:break-word;margin:.3em 0;font:13px/1.45 ui-monospace,monospace}
+.txt{white-space:pre-wrap}details{margin:.3em 0}summary{cursor:pointer;color:#555;font-size:13px}
+.tool{border-left:3px solid #bbb;padding-left:.6em}a{color:#1a56db}h1{font-size:22px}table{border-collapse:collapse}
+td,th{border:1px solid #ddd;padding:.3em .6em;font-size:14px;text-align:left}
+.rd{background:#000;color:#000;border-radius:2px;letter-spacing:-1px}</style>
+<p class="sys">bass-(inter)face prototype v1 · record of the design sessions · <a href="https://people.ee.ethz.ch/~atuzlak/ai-hardware/">project page</a> · <a href="https://github.com/atuzlak/bass-interface">repository</a></p><p><a href="index.html">← Run 1 (premium spec)</a></p><h1>Agent: reviewer</h1><p>Review enclosure phase · started 2026-11-20 09:29 UTC</p><div class="m orc"><div class="who">Orchestrator → this agent <span class="t">2026-11-20 09:29 UTC</span></div><div class="txt">Review phase: enclosure (attempt 1) of the bass-(inter)face prototype v1 design run in /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface. Today is 2026-11-20. Sandbox is off; stay inside the project; no sudo, no pushes, no logins/orders/uploads (public read-only web pages are fine). Modify nothing except reviews/enclosure.md (scratch under out/review_enclosure/).
+
+Read: SPEC.md (design philosophy — Compact, Cost, Branding, Version marking; Front panel and Back panel lists; req 22–23, 30–32; deliverable 8), CLAUDE.md (Enclosure hard rule; Version rule; file contract), docs/03_enclosure_concept.md, docs/08_enclosure_notes.md, DECISIONS.md (D-180+), hardware/panel_positions.json, docs/05_layout_notes.md §6, reviews/pcb.md §8 &quot;Enclosure phase&quot; hand-over, docs/11_risks.md. Review enclosure/ sources (params.py, parts.py, pcb.py, fit.py, labels.py, drawings.py, hardware.py, build.py, render_mockup.py), enclosure/out/ (enclosure.step, pcb_placed.step, hardware.step, fit_report.md/json, DXF/SVG/PDF drawings, label layouts, mockup_front.png, mockup_back.png) and enclosure/order/ (four part STEPs, per-part PDFs, drawings.pdf, marking SVG/DXF, order_settings.md, cost_estimate.md, hardware_parts.csv). The orchestrator ran `.venv/bin/python scripts/phase.py check enclosure`: 14/14 (intersection 0.00 mm³, bounding box 120.0 × 100.0 × 40.0 mm) — re-run it.
+
+Verify independently (CadQuery in .venv; LOOK at the mockup PNGs and drawings):
+1. Fit, without trusting the report: load enclosure.step and pcb_placed.step; confirm pcb_placed.step really contains both board sections with all connector/pot/switch/jack bodies at the transforms documented in panel_positions.json (compare against hardware/step/main.step and front.step — no bodies dropped, shrunk or shifted to make the check pass; solid counts and bounding boxes); recompute the intersection volume; measure real clearances: every panel hole vs. the part passing through it (jack bushings, pot shafts/bushings, toggle bushings Ø, USB-C shell, XLR body and its screw holes, slide switch, LED/light-pipe holes vs LED positions), radial misalignment between each hole axis and the part axis, lid-to-XLR (tallest part Z ≈ 36.6), board edges to walls, standoffs/screws to components and to copper, FFC path (1.0 mm gap under the front board, bend), front-board panel-face parts (J301, R224, C206, pot bodies) vs. the front panel inner face, the Thru jack&#x27;s insulated oversize hole, and also check hardware.step (screws, standoffs, feet, knobs) against both the enclosure and the PCB. Can the unit actually be assembled in the documented order (jacks with fixed bushings through a rear panel, front board with pots/toggles through the front panel, boards into the tray)?
+2. Front panel usability and SPEC layout: order left→right (bass column: pad toggle on top, input jack low near the bottom edge, &quot;instrument connected&quot; LED next to the jack; Gain pot with a 5-LED vertical meter; Mix; Volume large; headphone column: gain toggle on top, phones jack low), knobs in the upper/middle area, jacks at the bottom, no buttons. Measure knob-to-knob and knob-to-LED/toggle gaps with the real knob diameters from hardware_parts.csv: in the orchestrator&#x27;s look at mockup_front.png the Mix knob appears to overlap/hide part of the meter LED column and the Gain/Mix knobs look crowded against it, the meter LEDs render white rather than 3 green/1 amber/1 red, and no &quot;instrument connected&quot; LED is visible next to the input jack — determine from the geometry (LED hole positions vs knob outlines, viewing angle) whether the meter is actually visible in use and whether &quot;comfortable knob spacing&quot; (a protected property in the SPEC philosophy) holds, or whether these are render artefacts. Labels: product name on the front, minimal consistent labelling, correct for the three-position phones toggle and the pad toggle direction (per the PCB/schematic lever-to-function mapping), nothing hidden under knobs/nuts.
+3. Back panel: USB-C, Line L/R, Sub, XLR DI + ground-lift switch, Thru — all present and labelled; plug/nut clearance at 16.25 mm pitch; USB-C opening for plug overmoulds; chassis bonding (bare rings at Line L/R/Sub and XLR screws; Thru insulated) specified in the drawings.
+4. Manufacturability at JLCCNC: check the stated design rules against JLCCNC&#x27;s published CNC guidelines (fetch the pages): min wall thickness, internal corner radii vs. pocket depth/tool, thread sizes/depth, hole sizes, tolerances, part size limits, bead blast + anodise + laser marking availability on 6061 and masking of bare areas; each of the four parts machinable in a sensible number of setups; drawings carry critical dimensions, tolerances, threads, finish, masking and marking positions, and a title block with &quot;bass-(inter)face · prototype v1&quot;; one STEP per part matches the assembly; marking artwork is vector and usable (text as outlines or a named font).
+5. Version marking: &quot;prototype v1&quot; discreetly on the enclosure (bottom), not on the front; in every drawing/document.
+6. Dimensions and philosophy: final size 120 × 40 × 100 mm vs. the SPEC upper limit (~120 × 40 front, ~100 deep) — stated with what limits them; mass and stability (tipping with cables, rubber feet) recomputed from the STEP volumes × density; cost estimate plausible and labelled as an estimate (no login quote), with drivers and savings considered; hardware_parts.csv complete (screws, standoffs, nylon shoulder washers, feet, knobs, light pipes, FFC cable) with sources.
+7. Parametric source: build regenerates the outputs; hole positions come from hardware/panel_positions.json (no hand-copied numbers that can drift).
+
+Write reviews/enclosure.md: summary, requirement table (front/back panel lists, 22–23, 30–32, philosophy items, deliverable 8), measured clearance table, findings by severity (blocking = cannot be assembled, a control/indicator unusable or hidden, a SPEC panel element missing/wrong, not manufacturable by JLCCNC as drawn, fit check passing only by omission, missing deliverable; otherwise non-blocking) each with part/feature/coordinates and a concrete fix, hand-over items for the docs and final phases. Last non-empty line exactly `VERDICT: PASS` or `VERDICT: FAIL`. Report the verdict and blocking findings.</div></div>
+<details class="sys"><summary>message from Claude Code (not typed by a person) · 2026-11-20 09:29 UTC</summary><pre>&lt;system-reminder&gt;
+Your final report is delivered through SubagentHandback: when your work is complete, call SubagentHandback({message: &lt;your full report&gt;}). The call ends your run, so make it your last step. Only a SubagentHandback call reaches your caller as your result; plain text you write at the end is not delivered.
+&lt;/system-reminder&gt;</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> List sizes of relevant files</summary><pre>{
+ &quot;command&quot;: &quot;wc -c SPEC.md DECISIONS.md docs/*.md reviews/*.md hardware/panel_positions.json enclosure/*.py enclosure/README.md &amp;&amp; ls -la enclosure enclosure/out enclosure/order enclosure/build hardware/step 2&gt;&amp;1 | head -150&quot;,
+ &quot;description&quot;: &quot;List sizes of relevant files&quot;
+}</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Run enclosure phase check</summary><pre>{
+ &quot;command&quot;: &quot;.venv/bin/python scripts/phase.py check enclosure 2&gt;&amp;1 | tail -40&quot;,
+ &quot;description&quot;: &quot;Run enclosure phase check&quot;,
+ &quot;timeout&quot;: 600000
+}</pre></details>
+<details class="tool"><summary>result</summary><pre> 13502 SPEC.md
+107320 DECISIONS.md
+ 32128 docs/00_assumptions.md
+  7978 docs/01_block_diagram.md
+ 57849 docs/02_architecture.md
+ 20044 docs/03_enclosure_concept.md
+ 68459 docs/04_schematic_notes.md
+ 51464 docs/05_layout_notes.md
+ 25300 docs/08_enclosure_notes.md
+ 46777 docs/11_risks.md
+ 23417 docs/toolchain.md
+ 12859 reviews/architecture.md
+ 19222 reviews/firmware.md
+ 21391 reviews/jlcpcb.md
+ 14420 reviews/pcb.md
+ 13674 reviews/schematic.md
+ 22596 hardware/panel_positions.json
+  7531 enclosure/build.py
+ 36440 enclosure/drawings.py
+ 23613 enclosure/fit.py
+  5155 enclosure/hardware.py
+  5614 enclosure/labels.py
+  8874 enclosure/params.py
+ 11002 enclosure/parts.py
+ 11092 enclosure/pcb.py
+  7123 enclosure/render_mockup.py
+  2133 enclosure/README.md
+676977 total
+enclosure:
+total 160
+drwxrwxr-x  7 aleksandar aleksandar  4096 Nov 20 10:19 .
+drwxr-xr-x 17 aleksandar aleksandar  4096 Nov 20 10:19 ..
+-rw-rw-r--  1 aleksandar aleksandar  2133 Nov 20 10:18 README.md
+drwxrwxr-x  2 aleksandar aleksandar  4096 Nov 20 10:20 __pycache__
+drwxrwxr-x  2 aleksandar aleksandar  4096 Nov 20 10:12 build
+-rw-rw-r--  1 aleksandar aleksandar  7531 Nov 20 10:22 build.py
+drwxrwxr-x  4 aleksandar aleksandar  4096 Nov 12 14:55 concept
+-rw-rw-r--  1 aleksandar aleksandar 36440 Nov 20 10:19 drawings.py
+-rw-rw-r--  1 aleksandar aleksandar 23613 Nov 20 10:15 fit.py
+-rw-rw-r--  1 aleksandar aleksandar  5155 Nov 20 10:15 hardware.py
+-rw-rw-r--  1 aleksandar aleksandar  5614 Nov 20 10:19 labels.py
+drwxrwxr-x  2 aleksandar aleksandar  4096 Nov 20 10:19 order
+drwxrwxr-x  3 aleksandar aleksandar  4096 Nov 20 10:22 out
+-rw-rw-r--  1 aleksandar aleksandar  8874 Nov 20 10:19 params.py
+-rw-rw-r--  1 aleksandar aleksandar 11002 Nov 20 10:15 parts.py
+-rw-rw-r--  1 aleksandar aleksandar 11092 Nov 20 10:15 pcb.py
+-rw-rw-r--  1 aleksandar aleksandar  7123 Nov 20 10:22 render_mockup.py
+
+enclosure/build:
+total 36
+drwxrwxr-x 2 aleksandar aleksandar 4096 Nov 20 10:12 .
+drwxrwxr-x 7 aleksandar aleksandar 4096 Nov 20 10:19 ..
+-rw-rw-r-- 1 aleksandar aleksandar 1045 Nov 20 09:43 inspect_bottom.py
+-rw-rw-r-- 1 aleksandar aleksandar  567 Nov 20 10:05 inspect_front_zone.py
+-rw-rw-r-- 1 aleksandar aleksandar  910 Nov 20 09:20 inspect_pcb.py
+-rw-rw-r-- 1 aleksandar aleksandar 1122 Nov 20 09:36 inspect_xlr.py
+-rw-rw-r-- 1 aleksandar aleksandar 2908 Nov 20 09:31 slice_pcb.py
+-rw-rw-r-- 1 aleksandar aleksandar  731 Nov 20 10:12 time_dist.py
+-rw-rw-r-- 1 aleksandar aleksandar  711 Nov 20 09:55 try1.py
+
+enclosure/order:
+total 2768
+drwxrwxr-x 2 aleksandar aleksandar   4096 Nov 20 10:19 .
+drwxrwxr-x 7 aleksandar aleksandar   4096 Nov 20 10:19 ..
+-rw-rw-r-- 1 aleksandar aleksandar 117518 Nov 20 10:29 BIF-P1-01_tray.pdf
+-rw-rw-r-- 1 aleksandar aleksandar 169199 Nov 20 10:21 BIF-P1-01_tray.step
+-rw-rw-r-- 1 aleksandar aleksandar 275539 Nov 20 10:29 BIF-P1-01_tray_marking.dxf
+-rw-rw-r-- 1 aleksandar aleksandar  79969 Nov 20 10:29 BIF-P1-01_tray_marking.svg
+-rw-rw-r-- 1 aleksandar aleksandar  53265 Nov 20 10:29 BIF-P1-02_lid.pdf
+-rw-rw-r-- 1 aleksandar aleksandar 124357 Nov 20 10:21 BIF-P1-02_lid.step
+-rw-rw-r-- 1 aleksandar aleksandar 185932 Nov 20 10:29 BIF-P1-03_front_panel.pdf
+-rw-rw-r-- 1 aleksandar aleksandar 239737 Nov 20 10:21 BIF-P1-03_front_panel.step
+-rw-rw-r-- 1 aleksandar aleksandar 375703 Nov 20 10:29 BIF-P1-03_front_panel_marking.dxf
+-rw-rw-r-- 1 aleksandar aleksandar 137187 Nov 20 10:29 BIF-P1-03_front_panel_marking.svg
+-rw-rw-r-- 1 aleksandar aleksandar 126468 Nov 20 10:29 BIF-P1-04_rear_panel.pdf
+-rw-rw-r-- 1 aleksandar aleksandar 178240 Nov 20 10:21 BIF-P1-04_rear_panel.step
+-rw-rw-r-- 1 aleksandar aleksandar 203626 Nov 20 10:29 BIF-P1-04_rear_panel_marking.dxf
+-rw-rw-r-- 1 aleksandar aleksandar  70613 Nov 20 10:29 BIF-P1-04_rear_panel_marking.svg
+-rw-rw-r-- 1 aleksandar aleksandar   6177 Nov 20 10:04 cost_estimate.md
+-rw-rw-r-- 1 aleksandar aleksandar 433514 Nov 20 10:29 drawings.pdf
+-rw-rw-r-- 1 aleksandar aleksandar   4859 Nov 20 10:15 hardware_parts.csv
+-rw-rw-r-- 1 aleksandar aleksandar   7679 Nov 20 10:19 order_settings.md
+
+enclosure/out:
+total 129536
+drwxrwxr-x 3 aleksandar aleksandar      4096 Nov 20 10:22 .
+drwxrwxr-x 7 aleksandar aleksandar      4096 Nov 20 10:19 ..
+-rw-rw-r-- 1 aleksandar aleksandar    730624 Nov 20 10:20 enclosure.step
+-rw-rw-r-- 1 aleksandar aleksandar     39705 Nov 20 10:29 fit_report.json
+-rw-rw-r-- 1 aleksandar aleksandar     17187 Nov 20 10:29 fit_report.md
+-rw-rw-r-- 1 aleksandar aleksandar    101376 Nov 20 10:29 front_panel_drawing.pdf
+-rw-rw-r-- 1 aleksandar aleksandar    634039 Nov 20 10:29 front_panel_drawing.svg
+-rw-rw-r-- 1 aleksandar aleksandar     63198 Nov 20 10:29 front_panel_drilling.dxf
+-rw-rw-r-- 1 aleksandar aleksandar     32740 Nov 20 10:29 front_panel_drilling.svg
+-rw-rw-r-- 1 aleksandar aleksandar    740424 Nov 20 10:21 hardware.step
+-rw-rw-r-- 1 aleksandar aleksandar     80383 Nov 20 10:29 label_layout_bottom.pdf
+-rw-rw-r-- 1 aleksandar aleksandar    298171 Nov 20 10:29 label_layout_bottom.png
+-rw-rw-r-- 1 aleksandar aleksandar     79941 Nov 20 10:29 label_layout_bottom.svg
+-rw-rw-r-- 1 aleksandar aleksandar    114666 Nov 20 10:29 label_layout_front.pdf
+-rw-rw-r-- 1 aleksandar aleksandar    379875 Nov 20 10:29 label_layout_front.png
+-rw-rw-r-- 1 aleksandar aleksandar    137178 Nov 20 10:29 label_layout_front.svg
+-rw-rw-r-- 1 aleksandar aleksandar     75240 Nov 20 10:29 label_layout_rear.pdf
+-rw-rw-r-- 1 aleksandar aleksandar    307590 Nov 20 10:29 label_layout_rear.png
+-rw-rw-r-- 1 aleksandar aleksandar     70586 Nov 20 10:29 label_layout_rear.svg
+-rw-rw-r-- 1 aleksandar aleksandar   1409787 Nov 20 10:22 mockup_back.png
+-rw-rw-r-- 1 aleksandar aleksandar   1887874 Nov 12 15:24 mockup_concept.png
+-rw-rw-r-- 1 aleksandar aleksandar   1395634 Nov 12 15:24 mockup_concept_back.png
+-rw-rw-r-- 1 aleksandar aleksandar   1418075 Nov 12 15:21 mockup_concept_front.png
+-rw-rw-r-- 1 aleksandar aleksandar   1439501 Nov 20 10:21 mockup_front.png
+-rw-rw-r-- 1 aleksandar aleksandar      6444 Nov 20 10:20 pcb_measured.json
+-rw-rw-r-- 1 aleksandar aleksandar 120490325 Nov 20 10:21 pcb_placed.step
+-rw-rw-r-- 1 aleksandar aleksandar     82112 Nov 20 10:29 rear_panel_drawing.pdf
+-rw-rw-r-- 1 aleksandar aleksandar    471214 Nov 20 10:29 rear_panel_drawing.svg
+-rw-rw-r-- 1 aleksandar aleksandar     56375 Nov 20 10:29 rear_panel_drilling.dxf
+-rw-rw-r-- 1 aleksandar aleksandar     20371 Nov 20 10:29 rear_panel_drilling.svg
+drwxrwxr-x 2 aleksandar aleksandar      4096 Nov 20 10:13 stl
+
+hardware/step:
+total 23424
+drwxrwxr-x 2 aleksandar aleksandar     4096 Nov 20 08:54 .
+drwxrwxr-x 6 aleksandar aleksandar     4096 Nov 20 10:02 ..
+-rw-rw-r-- 1 aleksandar aleksandar 10971737 Nov 20 08:54 front.step
+-rw-rw-r-- 1 aleksandar aleksandar 13003896 Nov 20 08:54 main.step</pre></details>

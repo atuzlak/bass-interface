@@ -1,0 +1,987 @@
+<!doctype html><meta charset=utf-8><title>jlcpcb-release · Run 2 (cost-first)</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:2em auto;padding:0 1em;color:#1d1d1f}
+.m{margin:1.1em 0;padding:.6em .9em;border-radius:8px}.you{background:#e8f0fe;border-left:4px solid #1a56db}
+.cl{background:#f6f6f7}.orc{background:#fff7e6;border-left:4px solid #d97706}.sys{color:#666;font-size:13px}
+.who{font-weight:600;font-size:13px;color:#444}.t{color:#888;font-weight:400;margin-left:.5em}
+pre{white-space:pre-wrap;word-break:break-word;margin:.3em 0;font:13px/1.45 ui-monospace,monospace}
+.txt{white-space:pre-wrap}details{margin:.3em 0}summary{cursor:pointer;color:#555;font-size:13px}
+.tool{border-left:3px solid #bbb;padding-left:.6em}a{color:#1a56db}h1{font-size:22px}table{border-collapse:collapse}
+td,th{border:1px solid #ddd;padding:.3em .6em;font-size:14px;text-align:left}
+.rd{background:#000;color:#000;border-radius:2px;letter-spacing:-1px}</style>
+<p class="sys">bass-(inter)face prototype v1 · record of the design sessions · <a href="https://people.ee.ethz.ch/~atuzlak/ai-hardware/">project page</a> · <a href="https://github.com/atuzlak/bass-interface">repository</a></p><p><a href="index.html">← Run 2 (cost-first)</a></p><h1>Agent: jlcpcb-release</h1><p>Apply J902 socket swap in jlcpcb · started 2026-11-23 15:24 UTC</p><div class="m orc"><div class="who">Orchestrator → this agent <span class="t">2026-11-23 15:24 UTC</span></div><div class="txt">Small follow-up in the `jlcpcb` phase of the bass-(inter)face run in /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface. The phase is done and committed (reviews/jlcpcb.md PASS); the enclosure phase&#x27;s review found that front-panel socket J902 must be a straight through-hole part, not the SMD part in the order list. Apply this substitution through the phase&#x27;s own generator scripts (jlcpcb/src: stock_check.py, cost_estimate.py, make_bom_cpl.py, bom_substitutions.csv — read jlcpcb/src/README.md first), not by hand-editing outputs:
+
+`J902: C3975133 (HCTL PM127-2-07-S-4.3, SMD) ×6 @ USD 0.314 = 1.884 → C2684726 (XKB Connection X1321FV-2x07-C43D24, straight THT, 2×7 1.27 mm) ×6 @ USD 0.569 = 3.414; +USD 1.53 (≈ +CHF 0.28/unit incl. VAT)`. Stock 262 and price from the local kicad-jlcpcb-tools parts database in out/jlcpcb_partsdb/ (build 2026-11-22): re-read them there read-only and label them as estimates like the other loose parts.
+
+Update consistently: jlcpcb/loose_parts.csv, jlcpcb/cost_estimate.md (total for the order and per unit; keep the existing structure), jlcpcb/order_settings.md (front-panel parts table), stock_check.csv if it lists it, and add one decision entry to DECISIONS.md in the jlcpcb section (C-J14: reason = enclosure review M2, panel needs a through-hole socket soldered from outside; see enclosure/order/hardware_parts.csv item 14 and docs/08_enclosure_notes.md) and the running-cost row. J902 is not on the main board, so gerbers.zip, bom.csv and cpl.csv must not change: confirm by checksum before/after.
+
+Rules: only local files; no network access needed — do not contact any vendor, do not run support/jlc_parts.py or jlcpcb/src/fetch_ee_footprints.py. Don&#x27;t touch scripts/, SPEC.md, hardware/, enclosure/, reviews/. Python via .venv/bin/python. Finish with `.venv/bin/python scripts/phase.py check jlcpcb` passing; don&#x27;t run `phase.py done`, don&#x27;t commit. Report the changed files, the new order total and per-unit figure, and the checksums.</div></div>
+<details class="sys"><summary>message from Claude Code (not typed by a person) · 2026-11-23 15:24 UTC</summary><pre>&lt;system-reminder&gt;
+Your final report is delivered through SubagentHandback: when your work is complete, call SubagentHandback({message: &lt;your full report&gt;}). The call ends your run, so make it your last step. Only a SubagentHandback call reaches your caller as your result; plain text you write at the end is not delivered. Do not also send the report with SendMessage: your caller would get it twice.
+&lt;/system-reminder&gt;</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Read generator README, list files, checksum outputs, find J902 references</summary><pre>{
+ &quot;command&quot;: &quot;cat jlcpcb/src/README.md &amp;&amp; ls jlcpcb jlcpcb/src out/jlcpcb_partsdb &amp;&amp; sha256sum jlcpcb/gerbers.zip jlcpcb/bom.csv jlcpcb/cpl.csv &amp;&amp; grep -rn \&quot;J902\\|C3975133\&quot; jlcpcb/ DECISIONS.md --include=* | grep -v \&quot;\\.zip\&quot; | head -50&quot;,
+ &quot;description&quot;: &quot;Read generator README, list files, checksum outputs, find J902 references&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre># bass-(inter)face · prototype v1 — how the JLCPCB package is generated
+
+Version: prototype v1 (cost-first revision) · 2026-11-23. Everything in `jlcpcb/` is generated from
+`hardware/bass-interface.kicad_pcb` (read from a temporary copy; `hardware/` is never written to).
+After any board change run all steps again, in this order, from the project root.
+
+| Step | Command | Writes |
+|---|---|---|
+| 0. Parts database | see below | `out/jlcpcb_partsdb/parts-fts5.db` (5.4 GB, not in git) |
+| 1. Gerber + drill | `TMPDIR=&lt;writable dir&gt; jlcpcb/src/export_gerbers.sh` | `jlcpcb/gerbers.zip`, `src/drill_report.txt` |
+| 2. BOM + CPL | `python3 jlcpcb/src/make_bom_cpl.py` (system Python: needs KiCad&#x27;s `pcbnew`) | `jlcpcb/bom.csv`, `jlcpcb/cpl.csv`, `src/applied_corrections.csv`, `src/excluded_parts.csv` |
+| 3. Rotation check | `python3 jlcpcb/src/rotation_check.py [--propose]` | `src/rotation_check.json` |
+| 4. Rotation table | `python3 jlcpcb/src/rotation_report.py` | `jlcpcb/rotation_check.md` |
+| 5. Stock | `.venv/bin/python jlcpcb/src/stock_check.py` | `jlcpcb/stock_check.csv`, `jlcpcb/loose_parts.csv`, `src/stock_summary.json` |
+| 6. Cost | `.venv/bin/python jlcpcb/src/cost_estimate.py` | prints the numbers of `jlcpcb/cost_estimate.md` |
+| 7. Gerber read-back | `.venv/bin/python jlcpcb/src/render_gerbers.py` (gerbonara) | `jlcpcb/inspection/*.png`, layer and object counts |
+| 8. Gate | `.venv/bin/python scripts/phase.py check jlcpcb` | – |
+
+## Step 0: the parts database of kicad-jlcpcb-tools
+
+The plugin downloads its parts database as a split zip from its documented public location
+(`library.py`: `https://bouni.github.io/kicad-jlcpcb-tools/`, rebuilt daily by the plugin&#x27;s GitHub workflow).
+The same files are fetched here by hand, because the plugin&#x27;s downloader is part of its wxPython window:
+
+```
+mkdir -p out/jlcpcb_partsdb &amp;&amp; cd out/jlcpcb_partsdb
+n=$(curl -s https://bouni.github.io/kicad-jlcpcb-tools/chunk_num_fts5.txt)      # 12 on 2026-11-23
+for i in $(seq -f %03g 1 $n); do curl -sSfO https://bouni.github.io/kicad-jlcpcb-tools/parts-fts5.db.zip.$i; done
+cat parts-fts5.db.zip.* &gt; parts-fts5.db.zip &amp;&amp; unzip -o parts-fts5.db.zip    # then delete the zip parts
+```
+
+`partsdb.py` reads it (exact part numbers or full-text search). Build used for the delivered files:
+2026-11-22 14:29 UTC, 7 173 603 parts, 351 of them Basic. The database has no &quot;Preferred Extended&quot; flag,
+no attrition figures and no footprints; `stock_check.py` says where those come from.
+
+## Inputs kept here
+
+| File | What |
+|---|---|
+| `cpl_rotations_db.csv` | JLCKicadTools rotation database, the file kicad-jlcpcb-tools downloads (copy of 2026-11-20) |
+| `rotation_overrides.csv` | per-part rules of this board (replace a database rule for one LCSC number) |
+| `bom_substitutions.csv` | parts ordered under another LCSC number than the board field (cost swaps; DECISIONS.md C-J03) |
+| `ee_footprints/*.json` | JLCPCB / EasyEDA library footprints downloaded on 2026-11-20 for the premium design; the files of 56 part types of this board are used by `rotation_check.py`. Nothing was downloaded in this run |
+| `rotation_notes.md` | notes section of the rotation table |
+
+## Why scripts of our own
+
+- **BOM / CPL:** kicad-jlcpcb-tools is a wxPython dialog. `make_bom_cpl.py` runs its `Fabrication` class unchanged
+  (BOM grouping, positions, rotation and offset corrections, DNP handling); only the window and the parts table are replaced.
+- **Gerbers:** `kicad-cli` with JLCPCB&#x27;s settings (Protel extensions, no X2, mask subtracted from silkscreen, Excellon
+  metric, PTH and NPTH separate, slots as routed holes, drill / place origin as the plugin uses it).
+- **Rotation check:** nothing in the tools compares a CPL with JLCPCB&#x27;s library footprints without querying EasyEDA&#x27;s
+  interface (the plugin&#x27;s new `jlcfootprint` module does, but needs those answers); `rotation_check.py` works on the cached drawings.
+- **Stock and cost:** the parts database is the plugin&#x27;s; the lookup around it and the fee arithmetic are ours.
+
+## Left over from the premium design (not used, to be deleted by the user)
+
+`fetch_ee_footprints.py` and `ee_from_repo.py` (they query EasyEDA&#x27;s interface, which this run does not use) and the
+`ee_footprints/*.json` files of parts that are no longer on the board. They could not be removed in this run
+(the run&#x27;s safety check refused the removal command); they have no effect on the package.
+jlcpcb:
+bom.csv
+cost_estimate.md
+cpl.csv
+gerbers.zip
+inspection
+loose_parts.csv
+order_settings.md
+rotation_check.md
+src
+stock_check.csv
+
+jlcpcb/src:
+README.md
+__pycache__
+applied_corrections.csv
+bom_substitutions.csv
+cost_estimate.py
+cpl_rotations_db.csv
+drill_report.txt
+ee_footprints
+ee_from_repo.py
+excluded_parts.csv
+export_gerbers.sh
+fetch_ee_footprints.py
+make_bom_cpl.py
+partsdb.py
+render_gerbers.py
+rotation_check.json
+rotation_check.py
+rotation_notes.md
+rotation_overrides.csv
+rotation_report.py
+stock_check.py
+stock_summary.json
+
+out/jlcpcb_partsdb:
+download.log
+parts-fts5.db
+55009311f04cd01650bf3befe19c2a199da779f34315485a89382785081f86f5  jlcpcb/gerbers.zip
+465230766a3608c7da7fe0da3e18710f9f1ee620a20267834931da5d5c096272  jlcpcb/bom.csv
+4bd94738b4c7fa9edede20d67797a7ab33a74d728323f1da4f29167b7cbd2d8a  jlcpcb/cpl.csv
+jlcpcb/cost_estimate.md:105:| Socket 2 × 7, 1.27 mm, SMD | C3975133 | 6 | 0.314 | 1.88 | front panel |
+jlcpcb/loose_parts.csv:11:C3975133,PM127-2-07-S-4.3,HCTL,2x7 1.27mm socket PM127-2-07-S-4.3,front panel PCB,hand-soldered by the user (bought loose from LCSC),1,1,6,1296,0.314,1.884,OK,&quot;fine-pitch socket, hand-soldered: one spare&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,J902
+jlcpcb/order_settings.md:140:| Front panel PCB | J902 | 2 × 7 socket, 1.27 mm, SMD, PM127-2-07-S-4.3 | C3975133 | 1 |
+jlcpcb/src/stock_check.py:55:    &quot;C3975133&quot;: (1, &quot;fine-pitch socket, hand-soldered: one spare&quot;),
+DECISIONS.md:19:| 2026-11-23 | enclosure, attempt 2 | **CHF 62.1** (target ≤ 60: missed by CHF 2.1; hard limit 80 kept); CHF 59.1 if knobs are found at LCSC at the planned price; CHF 81.8 with the worst cases of both orders at once | `enclosure/order/cost_estimate.md`: JLCPCB / LCSC order CHF 47.71 + J902 substitution 0.28 (through-hole socket, to be applied by the jlcpcb phase) + enclosure **CHF 14.14**: box 2.50 R, JLCMC shipping 2.52 E, LCSC fasteners 0.17 L/E, two panel PCBs with their VAT / clearance share 3.08 E, knobs from RS Switzerland with delivery and VAT 4.37 E, DIY feet and tape 1.50 E |
+DECISIONS.md:100:| C-061 | 2026-11-20 | schematic | Front panel | **Panel connector 2 × 7 pins** (1.27 mm, right-angle header C2881827, SMD socket C3975133) instead of 2 × 6 | 2 × 6 with +5V and a DC LED line as shields | Three audio lines and six LED lines need four ground pins to be separated on all sides; 9.3 mm in the 11 mm gap | 04 §10 |
+DECISIONS.md:196:| C-E05 | 2026-11-23 | enclosure | 23, 31 | **J902 is a through-hole socket soldered from the outside face; the footprint also keeps SMD pads for the upper row.** An SMD socket&#x27;s lower lead row would lie 0.1–1.1 mm below the board&#x27;s top face, on the strip where the board&#x27;s front edge meets the panel | SMD socket with trimmed lower leads (not solderable by hand); a notch in the board&#x27;s front edge (board change, not allowed in this phase); a cable (no room: 5 mm between header and panel) | Works without touching the board; the socket aligns itself when soldered with the panel mounted; price: 14 small solder joints visible between the Mix and Volume knobs. **The parts list still has the SMD socket C3975133** (handed to the docs phase / user) | 08 §4.3, OS §5 |
+DECISIONS.md:212:| C-E14 | 2026-11-23 | enclosure | 23, 29, 31 | **J902 = XKB Connection X1321FV-2x07-C43D24 (LCSC C2684726)**, straight through-hole 2 × 7 socket, 1.27 mm, body 4.3 mm, pins 0.45 mm square × 2.4 mm, gold; 6 pieces at USD 0.569 (L, stock 262 on 2026-11-22). Its drawing (read on the public LCSC datasheet page) gives hole 0.70 mm, names the X1321W wafer — the series of header J901 — as its mate. Panel footprint reduced to 14 plated holes of 0.70 mm with 1.0 mm pads (the SMD pads of attempt 1&#x27;s hybrid footprint removed). Substitution for C3975133 to be applied by the jlcpcb phase (+ USD 1.53) | HCTL PM127-2-07-Z-4.3-G0 (C5380276, USD 0.241, stock 1 248): drawing not obtainable from a public page; SMD C3975133 with bent leads (attempt 1&#x27;s emergency path, dropped) | The only through-hole candidate whose drawing could be read; same maker and mating series as J901 | OS §5, 08 §4.3, `hardware_parts.csv` 14 |
+DECISIONS.md:214:| C-E16 | 2026-11-23 | enclosure | 31 | **Tracks of the outside face near the pot nuts (review m8): not rerouted; a flat washer of at least 13 mm outer diameter under each pot nut is required, never a serrated one.** The ten signals must pass round the ends of the socket J902, whose end pads are 6.2 mm from the Mix and Volume axes, so a 7 mm keep-out cannot be met without moving the socket (board change) | Rerouting outside 7 mm (impossible in the 6.75 mm corridor between the axes&#x27; 7 mm circles at the socket&#x27;s ends); moving tracks to the inside face (bare pot rings and the board edge are there) | The mask under a flat washer is loaded evenly; risk N9 keeps the inspection step | 08 §4.4, `hardware_parts.csv` 11 |</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Read stock_check.py, substitutions and loose parts</summary><pre>{
+ &quot;command&quot;: &quot;cat jlcpcb/src/stock_check.py &amp;&amp; cat jlcpcb/src/bom_substitutions.csv &amp;&amp; cat jlcpcb/loose_parts.csv &amp;&amp; grep -n \&quot;C3975133\\|loose\\|LOOSE\&quot; jlcpcb/src/cost_estimate.py jlcpcb/src/make_bom_cpl.py | head -40&quot;,
+ &quot;description&quot;: &quot;Read stock_check.py, substitutions and loose parts&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>#!/usr/bin/env python3
+&quot;&quot;&quot;bass-(inter)face · prototype v1 (cost-first revision) — stock, library type and price of every
+line of jlcpcb/bom.csv (parts JLCPCB assembles) and of the loose, hand-soldered parts.
+
+Source: the parts database of kicad-jlcpcb-tools (partsdb.py; the file the plugin downloads from
+its public location, build date in the output). No vendor endpoint is queried.
+
+Writes
+  jlcpcb/stock_check.csv    one row per BOM line: what the phase check reads
+  jlcpcb/loose_parts.csv    the LCSC order list: through-hole parts of the main board and the parts
+                            of the front panel PCB, all soldered by hand (no feeder fee, no assembly fee)
+  jlcpcb/src/stock_summary.json   totals for cost_estimate.py
+
+What the database does not hold, and how it is filled in (all marked as estimates in the files):
+  * JLCPCB&#x27;s &quot;Preferred Extended&quot; flag: taken from docs/02_parts_availability.csv (library snapshot
+    of 2026-11-18 / 20); only C25190 is concerned.
+  * attrition and minimum quantities: JLCPCB&#x27;s figures recorded on 2026-11-20 for the same package
+    class (git show premium-v1:jlcpcb/stock_check.csv), table ATTRITION below.
+  * LCSC&#x27;s own warehouse stock and minimum order quantities of the loose parts: the JLCPCB assembly
+    library stock is used as the indicator; the LCSC cart shows the binding figures.
+
+Usage: .venv/bin/python jlcpcb/src/stock_check.py
+&quot;&quot;&quot;
+import csv
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = Path(__file__).resolve().parent
+sys.path.insert(0, str(SRC))
+import partsdb  # noqa: E402
+
+BOARDS = 5
+
+# (attrition pieces, minimum pieces) per order, by JLCPCB package label and library type
+ATTRITION = {
+    (&quot;0603&quot;, &quot;Basic&quot;): (10, 20), (&quot;0603&quot;, &quot;Extended&quot;): (10, 20),
+    (&quot;0805&quot;, &quot;Basic&quot;): (10, 20),
+    (&quot;1206&quot;, &quot;Basic&quot;): (4, 5), (&quot;1206&quot;, &quot;Extended&quot;): (2, 5),
+    (&quot;SOD-123&quot;, &quot;Basic&quot;): (10, 20),
+    (&quot;SOT-23&quot;, &quot;Basic&quot;): (5, 10), (&quot;SOT-23-3L&quot;, &quot;Basic&quot;): (5, 10),
+    (&quot;SOT-23-6L&quot;, &quot;Extended&quot;): (2, 5), (&quot;SOT-89-3&quot;, &quot;Basic&quot;): (2, 5),
+    (&quot;SMD,4x4mm&quot;, &quot;Extended&quot;): (4, 5), (&quot;SMD3225-4P&quot;, &quot;Basic&quot;): (2, 5),
+    (&quot;SOIC-8&quot;, &quot;Basic&quot;): (1, 0), (&quot;SO-8&quot;, &quot;Basic&quot;): (1, 0),
+    (&quot;VSSOP-8-0.65mm&quot;, &quot;Extended&quot;): (0, 2), (&quot;SMD&quot;, &quot;Extended&quot;): (0, 2),
+}  # every other package (SOIC, TSSOP, QFN, SOP-8 Extended): (0, 0)
+
+# spare pieces ordered with the loose parts (cheap parts only), and why
+SPARES = {
+    &quot;C43823&quot;: (5, &quot;electrolytic, cheap&quot;), &quot;C359195&quot;: (3, &quot;electrolytic, cheap&quot;), &quot;C600429&quot;: (2, &quot;film capacitor, cheap&quot;),
+    &quot;C125106&quot;: (10, &quot;reverse-mount LED, hand-soldered: spares&quot;), &quot;C284942&quot;: (5, &quot;reverse-mount LED: spares&quot;),
+    &quot;C125107&quot;: (5, &quot;reverse-mount LED: spares&quot;), &quot;C393937&quot;: (5, &quot;slide switch, cheap&quot;),
+    &quot;C2838125&quot;: (1, &quot;DIP-8, thin stock: one spare&quot;), &quot;C2881827&quot;: (1, &quot;fine-pitch header: one spare&quot;),
+    &quot;C3975133&quot;: (1, &quot;fine-pitch socket, hand-soldered: one spare&quot;),
+}
+LOOSE_NOTE = {
+    &quot;C470474&quot;: &quot;Alps lists the part as discontinued (distributor index: last-time buy 2025-10-31); stock on hand is enough for this build. No electrical drop-in exists, see order_settings.md section 9&quot;,
+    &quot;C470470&quot;: &quot;no centre detent (distributor description &#x27;without detent&#x27;); not in Alps&#x27; current list (RS: discontinued); stock on hand is enough for this build&quot;,
+    &quot;C2838125&quot;: &quot;thin stock; plan B: NJM4556AD from a franchised distributor, see cost_estimate.md section 7&quot;,
+    &quot;C368502&quot;: &quot;Neutrik NMJ6HCD2; second source: any franchised Neutrik distributor&quot;,
+}
+
+
+def preferred_flags():
+    out = set()
+    p = ROOT / &quot;docs&quot; / &quot;02_parts_availability.csv&quot;
+    if p.is_file():
+        for r in csv.DictReader(open(p, encoding=&quot;utf-8&quot;)):
+            if &quot;preferred&quot; in (r.get(&quot;library&quot;) or &quot;&quot;).lower():
+                out.add(r[&quot;LCSC&quot;])
+    return out
+
+
+def main():
+    con = partsdb.connect()
+    meta = partsdb.meta(con)
+    dbdate = meta[&quot;date&quot;]
+    src = f&quot;kicad-jlcpcb-tools parts database, build {meta[&#x27;last_update&#x27;][:16]} UTC&quot;
+    pref = preferred_flags()
+
+    # ---- assembled parts -------------------------------------------------------------------
+    bom = list(csv.DictReader(open(ROOT / &quot;jlcpcb/bom.csv&quot;, encoding=&quot;utf-8&quot;)))
+    db = partsdb.get([b[&quot;LCSC&quot;] for b in bom], con)
+    rows, tot = [], 0.0
+    for b in bom:
+        code, refs = b[&quot;LCSC&quot;], b[&quot;Designator&quot;].split(&quot;,&quot;)
+        d = db.get(code)
+        if d is None:
+            rows.append({&quot;LCSC&quot;: code, &quot;MPN&quot;: &quot;NOT IN DATABASE&quot;, &quot;qty_needed&quot;: len(refs) * BOARDS, &quot;stock&quot;: 0,
+                         &quot;library_type&quot;: &quot;not found&quot;, &quot;status&quot;: &quot;NOT FOUND&quot;, &quot;checked_at&quot;: dbdate,
+                         &quot;designators&quot;: &quot; &quot;.join(refs)})
+            continue
+        lib = d[&quot;Library Type&quot;]
+        att, least = ATTRITION.get((d[&quot;Package&quot;], lib), (0, 0))
+        need = max(len(refs) * BOARDS + att, least)
+        if lib == &quot;Extended&quot; and code in pref:
+            lib = &quot;Preferred Extended&quot;
+        stock = int(d[&quot;Stock&quot;])
+        unit = partsdb.price_at(d[&quot;Price&quot;], need)
+        tot += unit * need
+        rows.append({
+            &quot;LCSC&quot;: code, &quot;MPN&quot;: d[&quot;MFR.Part&quot;], &quot;manufacturer&quot;: d[&quot;Manufacturer&quot;], &quot;comment&quot;: b[&quot;Comment&quot;],
+            &quot;package&quot;: d[&quot;Package&quot;], &quot;library_type&quot;: lib, &quot;assembly&quot;: &quot;SMT, JLCPCB Economic PCBA, top side&quot;,
+            &quot;qty_per_board&quot;: len(refs), &quot;attrition_est&quot;: att, &quot;min_qty_est&quot;: least, &quot;qty_needed&quot;: need,
+            &quot;stock&quot;: stock, &quot;unit_price_usd&quot;: unit, &quot;ext_price_usd&quot;: round(unit * need, 4),
+            &quot;status&quot;: &quot;OK&quot; if stock &gt;= 20 * need else (&quot;OK - thin stock&quot; if stock &gt;= need else &quot;SHORT&quot;),
+            &quot;checked_at&quot;: dbdate, &quot;source&quot;: src + (&quot;; Preferred flag from the library snapshot of 2026-11-18 (docs/02_parts_availability.csv), not in the database&quot; if lib.startswith(&quot;Preferred&quot;) else &quot;&quot;),
+            &quot;designators&quot;: &quot; &quot;.join(refs),
+        })
+    order = {&quot;Extended&quot;: 0, &quot;Preferred Extended&quot;: 1, &quot;Basic&quot;: 2}
+    rows.sort(key=lambda r: (order.get(r[&quot;library_type&quot;], 9), -float(r.get(&quot;ext_price_usd&quot;) or 0)))
+    cols = [&quot;LCSC&quot;, &quot;MPN&quot;, &quot;manufacturer&quot;, &quot;comment&quot;, &quot;package&quot;, &quot;library_type&quot;, &quot;assembly&quot;, &quot;qty_per_board&quot;,
+            &quot;attrition_est&quot;, &quot;min_qty_est&quot;, &quot;qty_needed&quot;, &quot;stock&quot;, &quot;unit_price_usd&quot;, &quot;ext_price_usd&quot;, &quot;status&quot;,
+            &quot;checked_at&quot;, &quot;source&quot;, &quot;designators&quot;]
+    with open(ROOT / &quot;jlcpcb/stock_check.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as fh:
+        w = csv.DictWriter(fh, fieldnames=cols)
+        w.writeheader()
+        w.writerows(rows)
+
+    # ---- loose parts ------------------------------------------------------------------------
+    loose_in = [r for r in csv.DictReader(open(ROOT / &quot;hardware/bom_schematic.csv&quot;, encoding=&quot;utf-8&quot;))
+                if &quot;hand-soldered&quot; in r[&quot;assembly&quot;]]
+    ldb = partsdb.get([r[&quot;LCSC&quot;] for r in loose_in], con)
+    lrows, ltot = [], 0.0
+    for r in loose_in:
+        code = r[&quot;LCSC&quot;]
+        d = ldb[code]
+        n = int(r[&quot;qty_per_unit&quot;])
+        spare, why = SPARES.get(code, (0, &quot;&quot;))
+        qty = n * BOARDS + spare
+        unit = partsdb.price_at(d[&quot;Price&quot;], qty)
+        stock = int(d[&quot;Stock&quot;])
+        ltot += unit * qty
+        lrows.append({
+            &quot;LCSC&quot;: code, &quot;MPN&quot;: d[&quot;MFR.Part&quot;], &quot;manufacturer&quot;: d[&quot;Manufacturer&quot;], &quot;value&quot;: r[&quot;value&quot;],
+            &quot;where&quot;: &quot;front panel PCB&quot; if &quot;front panel&quot; in r[&quot;assembly&quot;] else &quot;main board&quot;,
+            &quot;assembly&quot;: &quot;hand-soldered by the user (bought loose from LCSC)&quot;,
+            &quot;qty_per_unit&quot;: n, &quot;spares&quot;: spare, &quot;qty_to_order&quot;: qty,
+            &quot;stock_jlcpcb_library&quot;: stock, &quot;unit_price_usd_est&quot;: unit, &quot;ext_price_usd_est&quot;: round(unit * qty, 3),
+            &quot;status&quot;: &quot;OK&quot; if stock &gt;= 20 * qty else (&quot;OK - thin stock&quot; if stock &gt;= qty else &quot;SHORT&quot;),
+            &quot;note&quot;: &quot;; &quot;.join(x for x in (LOOSE_NOTE.get(code, &quot;&quot;), why) if x),
+            &quot;checked_at&quot;: dbdate,
+            &quot;source&quot;: src + &quot; (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,
+            &quot;designators&quot;: r[&quot;designators&quot;],
+        })
+    lrows.sort(key=lambda x: -x[&quot;ext_price_usd_est&quot;])
+    with open(ROOT / &quot;jlcpcb/loose_parts.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as fh:
+        w = csv.DictWriter(fh, fieldnames=list(lrows[0].keys()))
+        w.writeheader()
+        w.writerows(lrows)
+
+    def group(kind):
+        g = [r for r in rows if r[&quot;library_type&quot;] == kind]
+        return {&quot;types&quot;: len(g), &quot;pieces&quot;: sum(r[&quot;qty_needed&quot;] for r in g),
+                &quot;usd&quot;: round(sum(r[&quot;ext_price_usd&quot;] for r in g), 2)}
+
+    fitted = sum(float(r[&quot;unit_price_usd&quot;]) * int(r[&quot;qty_per_board&quot;]) for r in rows)
+    summary = {
+        &quot;database&quot;: meta, &quot;boards&quot;: BOARDS, &quot;bom_lines&quot;: len(rows),
+        &quot;extended&quot;: group(&quot;Extended&quot;), &quot;preferred_extended&quot;: group(&quot;Preferred Extended&quot;), &quot;basic&quot;: group(&quot;Basic&quot;),
+        &quot;extended_list&quot;: [(r[&quot;LCSC&quot;], r[&quot;MPN&quot;]) for r in rows if r[&quot;library_type&quot;] == &quot;Extended&quot;],
+        &quot;smd_parts_usd_5_boards_incl_attrition&quot;: round(tot, 2),
+        &quot;smd_parts_usd_per_board_fitted&quot;: round(fitted, 3),
+        &quot;smd_placements_per_board&quot;: sum(int(r[&quot;qty_per_board&quot;]) for r in rows),
+        &quot;loose_lines&quot;: len(lrows), &quot;loose_usd_5_units_incl_spares&quot;: round(ltot, 2),
+        &quot;loose_usd_per_unit_fitted&quot;: round(sum(x[&quot;unit_price_usd_est&quot;] * x[&quot;qty_per_unit&quot;] for x in lrows), 3),
+        &quot;loose_main_usd_5&quot;: round(sum(x[&quot;ext_price_usd_est&quot;] for x in lrows if x[&quot;where&quot;] == &quot;main board&quot;), 2),
+        &quot;loose_panel_usd_5&quot;: round(sum(x[&quot;ext_price_usd_est&quot;] for x in lrows if x[&quot;where&quot;] != &quot;main board&quot;), 2),
+        &quot;not_ok&quot;: [r[&quot;LCSC&quot;] for r in rows + lrows if not r[&quot;status&quot;].startswith(&quot;OK&quot;)],
+        &quot;thin&quot;: [r[&quot;LCSC&quot;] for r in rows + lrows if r[&quot;status&quot;] == &quot;OK - thin stock&quot;],
+    }
+    json.dump(summary, open(SRC / &quot;stock_summary.json&quot;, &quot;w&quot;), indent=1)
+    print(json.dumps({k: v for k, v in summary.items() if k != &quot;database&quot;}, indent=1))
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+# bass-(inter)face · prototype v1 - parts ordered under another LCSC number than the one stored in the board / schematic field &quot;LCSC&quot;
+# (cost swaps of the JLCPCB phase; the board file is not changed). Decision in DECISIONS.md.
+Board LCSC,Order LCSC,Order comment,Decision,Reason
+C2079,C71136,78L05G-AB3-R (UTC),C-J03,&quot;Basic instead of Extended (no feeder fee, USD 3.07 per order); same SOT-89 pin-out O-G-I, 5 V 100 mA, output 4.90-5.10 V&quot;
+LCSC,MPN,manufacturer,value,where,assembly,qty_per_unit,spares,qty_to_order,stock_jlcpcb_library,unit_price_usd_est,ext_price_usd_est,status,note,checked_at,source,designators
+C368502,NMJ6HCD2,Neutrik,NMJ6HCD2,main board,hand-soldered by the user (bought loose from LCSC),2,0,10,405,2.825,28.25,OK,Neutrik NMJ6HCD2; second source: any franchised Neutrik distributor,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,J101 J401
+C470474,RK09L12B0A31,ALPSALPINE,2x50k log (15A) RK09L12B0A31,main board,hand-soldered by the user (bought loose from LCSC),2,0,10,1089,1.546,15.46,OK,&quot;Alps lists the part as discontinued (distributor index: last-time buy 2025-10-31); stock on hand is enough for this build. No electrical drop-in exists, see order_settings.md section 9&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,RV101 RV302
+C470470,RK09L1220A1B,ALPSALPINE,2x100k lin (1B) RK09L1220A1B,main board,hand-soldered by the user (bought loose from LCSC),1,0,5,1111,1.792,8.96,OK,no centre detent (distributor description &#x27;without detent&#x27;); not in Alps&#x27; current list (RS: discontinued); stock on hand is enough for this build,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,RV301
+C496169,2MS1T1B1M1QES-5,Dailywell,2MS1T1B1M1QES,front panel PCB,hand-soldered by the user (bought loose from LCSC),1,0,5,3738,1.495,7.475,OK,,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,SW901
+C496170,2MD1T1B1M1QES-5,Dailywell,2MD1T1B1M1QES,front panel PCB,hand-soldered by the user (bought loose from LCSC),1,0,5,492,1.415,7.075,OK,,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,SW902
+C309280,PJ-611C,HOOYA,PJ-611C,main board,hand-soldered by the user (bought loose from LCSC),2,0,10,1524,0.389,3.89,OK,,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,J501 J502
+C309324,DIN-327,HOOYA,DIN-327,main board,hand-soldered by the user (bought loose from LCSC),1,0,5,1263,0.663,3.315,OK,,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,J503
+C2838125,NJM4556AD,JRC,NJM4556AD,main board,hand-soldered by the user (bought loose from LCSC),1,1,6,172,0.476,2.856,OK,&quot;thin stock; plan B: NJM4556AD from a franchised distributor, see cost_estimate.md section 7; DIP-8, thin stock: one spare&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,U401
+C2881827,X1321WR-2x07J-C40D18,XKB Connection,2x7 1.27mm RA X1321WR-2x07J-C40D18,main board,hand-soldered by the user (bought loose from LCSC),1,1,6,657,0.388,2.328,OK,fine-pitch header: one spare,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,J901
+C3975133,PM127-2-07-S-4.3,HCTL,2x7 1.27mm socket PM127-2-07-S-4.3,front panel PCB,hand-soldered by the user (bought loose from LCSC),1,1,6,1296,0.314,1.884,OK,&quot;fine-pitch socket, hand-soldered: one spare&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,J902
+C359195,NXH63V47M6.3*11 LO,SamYoung Electronics,47u 63V,main board,hand-soldered by the user (bought loose from LCSC),2,3,13,310,0.141,1.833,OK,&quot;electrolytic, cheap&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,C505 C507
+C43823,GR477M016F12RR0VL4FP0,CX(Dongguan Chengxing Elec),470u 16V,main board,hand-soldered by the user (bought loose from LCSC),5,5,30,1205,0.046,1.38,OK,&quot;electrolytic, cheap&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,C407 C409 C722 C725 C731
+C125106,LTST-C230KGKT,Lite-On,green LTST-C230KGKT,front panel PCB,hand-soldered by the user (bought loose from LCSC),4,10,30,20897,0.04,1.2,OK,&quot;reverse-mount LED, hand-soldered: spares&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,D901 D902 D903 D906
+C600429,R82DC3100DQ50J,KEMET,100n 63V film,main board,hand-soldered by the user (bought loose from LCSC),1,2,7,7422,0.166,1.162,OK,&quot;film capacitor, cheap&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,C102
+C284942,LTST-C230KFKT,Lite-On,orange LTST-C230KFKT,front panel PCB,hand-soldered by the user (bought loose from LCSC),1,5,10,713,0.061,0.61,OK,reverse-mount LED: spares,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,D904
+C125107,LTST-C230KRKT,Lite-On,red LTST-C230KRKT,front panel PCB,hand-soldered by the user (bought loose from LCSC),1,5,10,52858,0.048,0.48,OK,reverse-mount LED: spares,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,D905
+C393937,SK12D07VG4,SHOU HAN,SK12D07VG4,main board,hand-soldered by the user (bought loose from LCSC),1,5,10,98124,0.032,0.32,OK,&quot;slide switch, cheap&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,SW501
+jlcpcb/src/make_bom_cpl.py:6:through-hole parts (hand-soldered by the user, bought loose: jlcpcb/loose_parts.csv), and
+jlcpcb/src/make_bom_cpl.py:76:                  &quot;through-hole, hand-soldered (loose part)&quot; if hand else
+jlcpcb/src/cost_estimate.py:31:    loose = S[&quot;loose_usd_5_units_incl_spares&quot;]
+jlcpcb/src/cost_estimate.py:32:    goods = pcb + fees + smd + loose + extra
+jlcpcb/src/cost_estimate.py:37:    return dict(pcb=pcb, fees=fees, smd=smd, loose=loose, extra=extra, ship=ship, goods=goods,
+jlcpcb/src/cost_estimate.py:55:    line(f&quot;Loose parts from LCSC, hand-soldered, incl. spares ({S[&#x27;loose_lines&#x27;]} lines) (E)&quot;, n[&quot;loose&quot;])
+jlcpcb/src/cost_estimate.py:70:        (&quot;all loose-part prices +30 %&quot;, dict(extra=0.3 * S[&quot;loose_usd_5_units_incl_spares&quot;])),
+jlcpcb/src/cost_estimate.py:72:        (&quot;worst case: PCB 30, shipping 35, loose parts +30 %, 15 Extended types&quot;, dict(pcb=30.0, ship=35.0, ext=15, extra=0.3 * S[&quot;loose_usd_5_units_incl_spares&quot;])),</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Inspect substitution handling and cost script</summary><pre>{
+ &quot;command&quot;: &quot;grep -n \&quot;subst\\|SUBST\&quot; -i jlcpcb/src/make_bom_cpl.py jlcpcb/src/stock_check.py jlcpcb/src/cost_estimate.py; cat jlcpcb/src/cost_estimate.py; sed -n 1,40p jlcpcb/src/partsdb.py; grep -n \&quot;J902\\|C3975133\\|C2684726\&quot; hardware/bom_schematic.csv&quot;,
+ &quot;description&quot;: &quot;Inspect substitution handling and cost script&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>jlcpcb/src/make_bom_cpl.py:63:    with open(SRC / &quot;bom_substitutions.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as fh:
+#!/usr/bin/env python3
+&quot;&quot;&quot;bass-(inter)face · prototype v1 (cost-first revision) — cost of the JLCPCB / LCSC order, 5 units.
+
+Own script (project arithmetic; same structure as support/cost_estimate.py of the architecture phase).
+Inputs: src/stock_summary.json (part totals from the kicad-jlcpcb-tools parts database), JLCPCB&#x27;s
+published Economic PCBA fees (help page &quot;PCB Assembly Cost&quot;, last updated 2026-10-22, read 2026-11-23),
+and estimates (E) for what only the quote page shows: bare board price, shipping, clearance.
+The box, the panel PCBs, knobs, screws and feet are costed by the enclosure phase
+(enclosure/order/cost_estimate.md); the planning values of the architecture phase stand in for them
+here only to show a per-unit total.
+Usage: .venv/bin/python jlcpcb/src/cost_estimate.py
+&quot;&quot;&quot;
+import json
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parent
+S = json.load(open(SRC / &quot;stock_summary.json&quot;))
+UNITS = 5
+USD_CHF = 0.84      # E, as in support/cost_estimate.py
+VAT = 0.081
+JOINTS = 946        # SMD pads of the 358 placed parts (counted on the board; USB-C shell legs included)
+THT_JOINTS = 97     # plated pins of the 19 through-hole parts of the main board
+FEE = dict(setup=8.18, stencil=1.53, extended=3.07, joint=0.0016, confirm=0.45,
+           manual_joint=0.0164, hand_labour=3.58)
+
+
+def jlc(pcb=15.0, ship=25.0, ext=None, extra=0.0, enclosure_in_parcel=21.5):
+    ext = S[&quot;extended&quot;][&quot;types&quot;] if ext is None else ext
+    fees = FEE[&quot;setup&quot;] + FEE[&quot;stencil&quot;] + ext * FEE[&quot;extended&quot;] + JOINTS * UNITS * FEE[&quot;joint&quot;] + FEE[&quot;confirm&quot;]
+    smd = S[&quot;smd_parts_usd_5_boards_incl_attrition&quot;]
+    loose = S[&quot;loose_usd_5_units_incl_spares&quot;]
+    goods = pcb + fees + smd + loose + extra
+    parcel = goods + enclosure_in_parcel + ship                 # value the import VAT is charged on
+    vat_all = parcel * USD_CHF * VAT
+    clear_all = 16.0 + 0.03 * parcel * USD_CHF
+    share = (goods + ship) / parcel                             # this phase&#x27;s share of VAT and clearance
+    return dict(pcb=pcb, fees=fees, smd=smd, loose=loose, extra=extra, ship=ship, goods=goods,
+                vat=vat_all * share, clear=clear_all * share, vat_all=vat_all, clear_all=clear_all,
+                total_chf=(goods + ship) * USD_CHF + (vat_all + clear_all) * share,
+                parcel_total_chf=parcel * USD_CHF + vat_all + clear_all)
+
+
+def line(name, usd, chf=None):
+    chf = usd * USD_CHF if chf is None else chf
+    u = f&quot;{usd:8.2f}&quot; if usd is not None else &quot; &quot; * 8
+    print(f&quot;{name:76s} {u} USD {chf:8.2f} CHF {chf / UNITS:6.2f} CHF/unit&quot;)
+
+
+def main():
+    n = jlc()
+    ext = S[&quot;extended&quot;][&quot;types&quot;]
+    line(&quot;Main PCB, 5 pcs, 4 layers, 100 x 100 mm, 1.6 mm, lead-free HASL (E, 7-30)&quot;, n[&quot;pcb&quot;])
+    line(f&quot;Economic PCBA fees: setup 8.18, stencil 1.53, {ext} x 3.07 Extended, {JOINTS * UNITS} joints, confirm 0.45&quot;, n[&quot;fees&quot;])
+    line(f&quot;SMD parts, 5 boards incl. attrition and minimum quantities ({S[&#x27;bom_lines&#x27;]} lines)&quot;, n[&quot;smd&quot;])
+    line(f&quot;Loose parts from LCSC, hand-soldered, incl. spares ({S[&#x27;loose_lines&#x27;]} lines) (E)&quot;, n[&quot;loose&quot;])
+    line(&quot;Shipping of the combined JLCPCB + LCSC parcel to Switzerland (E, 15-35)&quot;, n[&quot;ship&quot;])
+    line(&quot;Swiss import VAT 8.1 %, share of this phase&#x27;s goods&quot;, None, n[&quot;vat&quot;])
+    line(&quot;Clearance fee (CHF 16 + 3 %), share of this phase&#x27;s goods (E)&quot;, None, n[&quot;clear&quot;])
+    print(f&quot;JLCPCB phase total: {n[&#x27;total_chf&#x27;]:.2f} CHF = {n[&#x27;total_chf&#x27;] / UNITS:.2f} CHF per unit&quot;)
+    box = (2.9757 * 5 + 15.0) * USD_CHF
+    rest = 21.5 * USD_CHF + (n[&quot;vat_all&quot;] - n[&quot;vat&quot;]) + (n[&quot;clear_all&quot;] - n[&quot;clear&quot;]) + box
+    print(f&quot;enclosure-phase planning values (panels 12, knobs 7.5, feet 2 USD in the same parcel; box 14.88 + 15 USD shipping): {rest:.2f} CHF = {rest / UNITS:.2f} CHF per unit&quot;)
+    tot = n[&quot;total_chf&quot;] + rest
+    print(f&quot;FINISHED UNIT, planning total: {tot:.2f} CHF = {tot / UNITS:.2f} CHF per unit&quot;)
+    print()
+    for name, kw in [
+        (&quot;27R resistor not Preferred Extended (+1 feeder fee)&quot;, dict(ext=ext + 1)),
+        (&quot;ENIG instead of lead-free HASL (E, +18 USD)&quot;, dict(pcb=33.0)),
+        (&quot;NJM4556AD from a franchised distributor instead of LCSC (E: 6 x 1.5 USD + 9 USD shipping, minus LCSC line)&quot;, dict(extra=6 * 1.5 + 9 - 2.86)),
+        (&quot;all loose-part prices +30 %&quot;, dict(extra=0.3 * S[&quot;loose_usd_5_units_incl_spares&quot;])),
+        (&quot;PCB 30 USD, shipping 35 USD (top of both ranges)&quot;, dict(pcb=30.0, ship=35.0)),
+        (&quot;worst case: PCB 30, shipping 35, loose parts +30 %, 15 Extended types&quot;, dict(pcb=30.0, ship=35.0, ext=15, extra=0.3 * S[&quot;loose_usd_5_units_incl_spares&quot;])),
+        (&quot;best case: PCB 7, shipping 15&quot;, dict(pcb=7.0, ship=15.0)),
+    ]:
+        v = jlc(**kw)
+        print(f&quot;{name:108s} {v[&#x27;total_chf&#x27;] / UNITS:6.2f} CHF/unit  ({(v[&#x27;total_chf&#x27;] - n[&#x27;total_chf&#x27;]) / UNITS:+.2f})&quot;)
+    print()
+    # through-hole parts assembled by JLCPCB instead of by hand (main board only: 11 part types, 19 parts)
+    tht_types = 11
+    tht = tht_types * FEE[&quot;extended&quot;] + FEE[&quot;hand_labour&quot;] + THT_JOINTS * UNITS * FEE[&quot;manual_joint&quot;]
+    print(f&quot;JLCPCB through-hole assembly instead of hand soldering: {tht_types} more Extended types x 3.07 + labour 3.58 + &quot;
+          f&quot;{THT_JOINTS * UNITS} joints x 0.0164 = {tht:.2f} USD = {tht * USD_CHF / UNITS:.2f} CHF per unit more, &quot;
+          f&quot;and {ext + tht_types} Extended types (limit 15)&quot;)
+    one_saved = FEE[&quot;extended&quot;] * USD_CHF * (1 + VAT + 0.03) / UNITS
+    print(f&quot;one Extended type less saves {one_saved:.2f} CHF per unit&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+#!/usr/bin/env python3
+&quot;&quot;&quot;bass-(inter)face · prototype v1 — lookup in the kicad-jlcpcb-tools parts database.
+
+The database is the file the plugin itself downloads (parts-fts5.db, split zip on
+https://bouni.github.io/kicad-jlcpcb-tools/, rebuilt daily by the plugin&#x27;s GitHub workflow).
+It is 5.4 GB and therefore kept outside git in out/jlcpcb_partsdb/ (README.md says how to fetch it).
+Columns: LCSC Part, First Category, Second Category, MFR.Part, Package, Solder Joint, Manufacturer,
+Library Type, Description, Datasheet, Price, Stock.
+
+Usage: .venv/bin/python jlcpcb/src/partsdb.py C2500 C2040 ...      (exact part numbers)
+       .venv/bin/python jlcpcb/src/partsdb.py --search &quot;78L05 SOT-89&quot;   (full-text, all words)
+&quot;&quot;&quot;
+import sqlite3
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DB = ROOT / &quot;out&quot; / &quot;jlcpcb_partsdb&quot; / &quot;parts-fts5.db&quot;
+COLS = [&quot;LCSC Part&quot;, &quot;First Category&quot;, &quot;Second Category&quot;, &quot;MFR.Part&quot;, &quot;Package&quot;, &quot;Solder Joint&quot;, &quot;Manufacturer&quot;,
+        &quot;Library Type&quot;, &quot;Description&quot;, &quot;Datasheet&quot;, &quot;Price&quot;, &quot;Stock&quot;]
+
+
+def connect():
+    return sqlite3.connect(f&quot;file:{DB}?mode=ro&quot;, uri=True)
+
+
+def meta(con=None):
+    con = con or connect()
+    return dict(zip([&quot;filename&quot;, &quot;size&quot;, &quot;partcount&quot;, &quot;date&quot;, &quot;last_update&quot;], con.execute(&quot;select * from meta&quot;).fetchone()))
+
+
+def get(codes, con=None):
+    &quot;&quot;&quot;exact lookup; returns {code: row dict}&quot;&quot;&quot;
+    con = con or connect()
+    out = {}
+    for code in codes:
+        q = &#x27;select * from parts where parts match ?&#x27;
+        for row in con.execute(q, (f&#x27;&quot;LCSC Part&quot; : &quot;{code}&quot;&#x27;,)):
+            if row[0] == code:
+                out[code] = dict(zip(COLS, row))
+94:C3975133,PM127-2-07-S-4.3,HCTL,2x7 1.27mm socket PM127-2-07-S-4.3,Connector_PinSocket_1.27mm:PinSocket_2x07_P1.27mm_Vertical_SMD,&quot;hand-soldered, front panel PCB&quot;,&quot;n/a (LCSC, hand-soldered)&quot;,,,0.25,1,2026-11-20,public part page; stock and price not shown there (estimate in est_price_usd),J902</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Check make_bom_cpl substitutions, DB lookup, cost md</summary><pre>{
+ &quot;command&quot;: &quot;sed -n 50,90p jlcpcb/src/make_bom_cpl.py; .venv/bin/python jlcpcb/src/partsdb.py C2684726 C3975133; sed -n 80,160p jlcpcb/cost_estimate.md&quot;,
+ &quot;description&quot;: &quot;Check make_bom_cpl substitutions, DB lookup, cost md&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>    return fab, cd, store
+
+
+def main():
+    import pcbnew
+
+    fabmod, cd, storemod = load_plugin()
+    tmp = Path(tempfile.mkdtemp(prefix=&quot;bassface_jlc_&quot;))
+    for ext in (&quot;.kicad_pcb&quot;, &quot;.kicad_pro&quot;, &quot;.kicad_dru&quot;):
+        shutil.copy(BOARD.with_suffix(ext), tmp / (BOARD.stem + ext))
+    board = pcbnew.LoadBoard(str(tmp / BOARD.name))
+
+    subs = {}
+    with open(SRC / &quot;bom_substitutions.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as fh:
+        for row in csv.DictReader(r for r in fh if not r.startswith(&quot;#&quot;)):
+            subs[row[&quot;Board LCSC&quot;]] = (row[&quot;Order LCSC&quot;], row[&quot;Order comment&quot;])
+    parts = []
+    excluded = []
+    for fp in board.Footprints():
+        att = fp.GetAttributes()
+        f = fp.GetFieldsText()
+        lcsc = str(f[&quot;LCSC&quot;]) if &quot;LCSC&quot; in f else &quot;&quot;
+        no_part = bool(att &amp; pcbnew.FP_EXCLUDE_FROM_BOM) or bool(att &amp; pcbnew.FP_EXCLUDE_FROM_POS_FILES)
+        hand = bool(att &amp; pcbnew.FP_THROUGH_HOLE)
+        reason = (&quot;no part (net tie / test pad / fiducial)&quot; if no_part else
+                  &quot;DNP (do not place)&quot; if fp.IsDNP() else
+                  &quot;through-hole, hand-soldered (loose part)&quot; if hand else
+                  &quot;no LCSC number&quot; if not re.fullmatch(r&quot;C\d+&quot;, lcsc) else &quot;&quot;)
+        if reason:
+            excluded.append((str(fp.GetReference()), str(fp.GetValue()), str(fp.GetFPID().GetLibItemName()), lcsc, reason))
+        if hand:
+            # store-level flag only: the board file is not changed
+            parts.append({&quot;reference&quot;: str(fp.GetReference()), &quot;value&quot;: str(fp.GetValue()),
+                          &quot;footprint&quot;: str(fp.GetFPID().GetLibItemName()), &quot;lcsc&quot;: lcsc,
+                          &quot;exclude_from_bom&quot;: 1, &quot;exclude_from_pos&quot;: 1, &quot;is_dnp&quot;: bool(fp.IsDNP())})
+            continue
+        value = str(fp.GetValue())
+        if lcsc in subs:
+            lcsc, value = subs[lcsc]
+        parts.append({
+            &quot;reference&quot;: str(fp.GetReference()),
+{&#x27;filename&#x27;: &#x27;cache.sqlite3&#x27;, &#x27;size&#x27;: <span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>, &#x27;partcount&#x27;: 7173603, &#x27;date&#x27;: &#x27;2026-11-22&#x27;, &#x27;last_update&#x27;: &#x27;2026-11-22T14:29:05.003609&#x27;}
+C2684726 | X1321FV-2x07-C43D24 | Plugin,P=1.27mm | XKB Connection | Extended | 262 | 1-9:0.569,10-29:0.450,30-99:0.399,100-499:0.335,500-999:0.306,1000-:0.290 | 0 | -40℃~+105℃ 1.27mm 1.27mm 14P 1A 2 250V 2x7P 4.3mm Brass Gold Square Hole Through Hole Top 
+C3975133 | PM127-2-07-S-4.3 | SMD,P=1.27mm | HCTL | Extended | 1296 | 1-59:0.314,60-197:0.250,198-593:0.218,594-2969:0.183,2970-6005:0.168,6006-:0.159 | 0 | -40℃~+105℃ 1.27mm 1.27mm 14P 1A 2 2x7P 4.3mm Phosphor bronze Square Hole Surface Mount,Ver
+
+## 5. Through-hole and panel parts: soldered by hand
+
+**Decision (SPEC 26): no through-hole part is assembled by JLCPCB.**
+
+| | USD for 5 | CHF per unit |
+|---|---:|---:|
+| Hand soldering by the user: 19 parts and 97 joints per main board | 0.00 | 0.00 |
+| JLCPCB through-hole assembly: 11 more Extended part types × 3.07 + hand-soldering labour 3.58 + 485 joints × 0.0164 | 45.30 | 7.61 |
+
+JLCPCB&#x27;s assembly would also raise the Extended count to 21 (limit 15), and the parts themselves cost the same. Hand soldering is cheaper for every single part, because each through-hole type brings its own USD 3.07 fee (CHF 0.57 per unit with tax) for one to five joints&#x27; worth of work.
+
+`loose_parts.csv` is the LCSC order list (17 lines; quantities for 5 units with spares of the cheap parts):
+
+| Part | LCSC | Qty | Unit USD | USD | |
+|---|---|---:|---:|---:|---|
+| Neutrik NMJ6HCD2 jack | C368502 | 10 | 2.825 | 28.25 | main board |
+| Alps RK09L12B0A31, 2 × 50 kΩ log | C470474 | 10 | 1.546 | 15.46 | main board |
+| Alps RK09L1220A1B, 2 × 100 kΩ lin | C470470 | 5 | 1.792 | 8.96 | main board |
+| Dailywell toggle SPDT 2MS1T1B1M1QES | C496169 | 5 | 1.495 | 7.48 | front panel |
+| Dailywell toggle DPDT 2MD1T1B1M1QES | C496170 | 5 | 1.415 | 7.08 | front panel |
+| HOOYA PJ-611C jack | C309280 | 10 | 0.389 | 3.89 | main board |
+| HOOYA DIN-327 XLR | C309324 | 5 | 0.663 | 3.32 | main board |
+| NJM4556AD, DIP-8 | C2838125 | 6 | 0.476 | 2.86 | main board |
+| Header 2 × 7, 1.27 mm, right angle | C2881827 | 6 | 0.388 | 2.33 | main board |
+| Socket 2 × 7, 1.27 mm, SMD | C3975133 | 6 | 0.314 | 1.88 | front panel |
+| 47 µF / 63 V | C359195 | 13 | 0.141 | 1.83 | main board |
+| 470 µF / 16 V | C43823 | 30 | 0.046 | 1.38 | main board |
+| LED green, reverse mount | C125106 | 30 | 0.040 | 1.20 | front panel |
+| 100 nF / 63 V film | C600429 | 7 | 0.166 | 1.16 | main board |
+| LED orange, reverse mount | C284942 | 10 | 0.061 | 0.61 | front panel |
+| LED red, reverse mount | C125107 | 10 | 0.048 | 0.48 | front panel |
+| Slide switch SK12D07VG4 | C393937 | 10 | 0.032 | 0.32 | main board |
+| **Loose parts, 5 units** | | | | **88.48** | main board 69.75, front panel 18.72 |
+
+Fitted value per unit: USD 17.04 (main board 13.55, front panel parts 3.49).
+
+**All loose-part prices are estimates**: they are the prices of JLCPCB&#x27;s assembly library, which normally follow LCSC&#x27;s. LCSC&#x27;s own price, stock, minimum quantity and multiple could not be read (its public pages show none without a browser session); the LCSC cart is binding. A change of ± 30 % on the whole list is ± CHF 5.0 per unit. Stock in JLCPCB&#x27;s library is sufficient for every line; supply notes for the pots, the NJM4556AD and the Neutrik jack are in `order_settings.md` section 9.
+
+## 6. Shipping, VAT, clearance (estimates)
+
+- **One parcel** for JLCPCB order (main boards, panel PCBs) and the LCSC parts (`order_settings.md` section 7): about 0.8 kg. **USD 25 is an estimate (range 15–35)**; the checkout shows the methods and prices for the Swiss address.
+- **Swiss import VAT 8.1 %** on goods plus shipping. For the whole parcel (USD 261.38 with the enclosure phase&#x27;s items): CHF 17.78; this phase&#x27;s share CHF 16.32. No customs duty: Switzerland abolished duties on industrial goods on 2024-01-01.
+- **Clearance fee: CHF 16 + 3 % of the value** (the postal tariff used since the architecture phase; express carriers charge a comparable fixed fee). Whole parcel CHF 22.59, this phase&#x27;s share CHF 20.73. **Estimate**: the real fee depends on the carrier chosen at checkout. If JLCPCB offers a duty-paid method for Switzerland at checkout, compare it: it replaces VAT-on-delivery and the clearance fee.
+- The box (JLCMC) is a separate parcel and is in the enclosure estimate.
+
+## 7. What can change the figure
+
+| Case | CHF per unit | Change |
+|---|---:|---:|
+| Estimate (this document) | 47.71 | |
+| Best case: bare boards USD 7, shipping USD 15 | 44.33 | −3.38 |
+| 27 Ω resistor charged as Extended | 48.29 | +0.58 |
+| ENIG instead of lead-free HASL (estimate + USD 18; `order_settings.md` section 10) | 51.09 | +3.38 |
+| NJM4556AD not available at LCSC: 6 pieces from a franchised distributor (estimate USD 1.50 each + USD 9 shipping, delivered duty paid) | 50.55 | +2.84 |
+| All loose-part prices 30 % higher | 52.69 | +4.98 |
+| Bare boards USD 30 and shipping USD 35 (top of both ranges) | 52.40 | +4.69 |
+| **Worst case**: boards 30, shipping 35, loose parts + 30 %, 15 Extended types | **60.25** | +12.54 |
+
+With the enclosure planning value of CHF 9.30 the worst case of this order gives CHF 69.6 per finished unit: above the target, below the hard limit of CHF 80. (The enclosure phase states its own worst case.)
+
+## 8. Global Sourcing
+
+Not needed: every assembled part is in JLCPCB&#x27;s own library and in stock, and the loose parts are in LCSC&#x27;s catalogue. There is therefore no `global_sourcing.csv`. If a part runs out before the order, the fallbacks in `order_settings.md` section 9 come first; Global Sourcing (JLCPCB buys the part from a distributor, with its handling fee and one to two weeks of delay) would only be the last step for an assembled IC.
+
+## 9. Savings taken and rejected in this phase
+
+| | Per unit | Decision |
+|---|---:|---|
+| **78L05: UTC 78L05G-AB3-R (C71136, Basic) instead of CJ78L05 (C2079, Extended)** | − CHF 0.57 | **taken** (C-J03): same SOT-89 pin order (output, ground, input), same ratings, output 4.90–5.10 V (± 2 %; the usual 78L05 figure is ± 4 %) |
+| Hand soldering of all through-hole parts instead of JLCPCB assembly | − CHF 7.61 | **taken** (confirms C-026) |
+| Economic instead of Standard PCBA | about − CHF 21 | **taken** (confirms C-029) |
+| Basic replacement for the 10 µH inductor, the polyfuse, the USB ESD array, the flash, the USB-C receptacle | − CHF 0.57 each | rejected: the Basic library (351 parts in the database) has no power inductor, no resettable fuse, no SOT-23-6 ESD array and no USB-C receptacle; the only Basic flash is a 128 Mbit part in the wide SOIC-8 that does not fit the footprint and costs USD 2 more |
+| 22 Ω or 33 Ω (Basic) instead of 27 Ω for the USB series resistors | 0 or − CHF 0.57 | rejected: 27 Ω is the RP2040&#x27;s specified value; the part is expected to be free of the feeder fee anyway |
+| Assembling only 2 of the 5 boards | none per finished unit | rejected: 5 units are the build |
+| Leaded HASL | about − CHF 0.2 (estimate) | rejected: RoHS (SPEC 27, 33) |
+| No &quot;Confirm Parts Placement&quot; | − CHF 0.08 | rejected: 35 polarised placements could not be verified in this run |
+| ENIG | + CHF 3.4 | not taken; fallback if JLCPCB asks for it |</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Baseline cost output and first part of cost md</summary><pre>{
+ &quot;command&quot;: &quot;.venv/bin/python jlcpcb/src/cost_estimate.py &gt; /tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/3531bd12-8fb0-40c9-8918-544b7ae40a03/scratchpad/cost_before.txt; cat /tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/3531bd12-8fb0-40c9-8918-544b7ae40a03/scratchpad/cost_before.txt; cp jlcpcb/src/stock_summary.json /tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/3531bd12-8fb0-40c9-8918-544b7ae40a03/scratchpad/summary_before.json; sed -n 1,79p jlcpcb/cost_estimate.md&quot;,
+ &quot;description&quot;: &quot;Baseline cost output and first part of cost md&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>Main PCB, 5 pcs, 4 layers, 100 x 100 mm, 1.6 mm, lead-free HASL (E, 7-30)       15.00 USD    12.60 CHF   2.52 CHF/unit
+Economic PCBA fees: setup 8.18, stencil 1.53, 10 x 3.07 Extended, 4730 joints, confirm 0.45    48.43 USD    40.68 CHF   8.14 CHF/unit
+SMD parts, 5 boards incl. attrition and minimum quantities (76 lines)           62.97 USD    52.89 CHF  10.58 CHF/unit
+Loose parts from LCSC, hand-soldered, incl. spares (17 lines) (E)               88.48 USD    74.32 CHF  14.86 CHF/unit
+Shipping of the combined JLCPCB + LCSC parcel to Switzerland (E, 15-35)         25.00 USD    21.00 CHF   4.20 CHF/unit
+Swiss import VAT 8.1 %, share of this phase&#x27;s goods                                   USD    16.32 CHF   3.26 CHF/unit
+Clearance fee (CHF 16 + 3 %), share of this phase&#x27;s goods (E)                         USD    20.73 CHF   4.15 CHF/unit
+JLCPCB phase total: 238.55 CHF = 47.71 CHF per unit
+enclosure-phase planning values (panels 12, knobs 7.5, feet 2 USD in the same parcel; box 14.88 + 15 USD shipping): 46.48 CHF = 9.30 CHF per unit
+FINISHED UNIT, planning total: 285.03 CHF = 57.01 CHF per unit
+
+27R resistor not Preferred Extended (+1 feeder fee)                                                           48.29 CHF/unit  (+0.58)
+ENIG instead of lead-free HASL (E, +18 USD)                                                                   51.09 CHF/unit  (+3.38)
+NJM4556AD from a franchised distributor instead of LCSC (E: 6 x 1.5 USD + 9 USD shipping, minus LCSC line)    50.55 CHF/unit  (+2.84)
+all loose-part prices +30 %                                                                                   52.69 CHF/unit  (+4.98)
+PCB 30 USD, shipping 35 USD (top of both ranges)                                                              52.40 CHF/unit  (+4.69)
+worst case: PCB 30, shipping 35, loose parts +30 %, 15 Extended types                                         60.25 CHF/unit  (+12.54)
+best case: PCB 7, shipping 15                                                                                 44.33 CHF/unit  (-3.38)
+
+JLCPCB through-hole assembly instead of hand soldering: 11 more Extended types x 3.07 + labour 3.58 + 485 joints x 0.0164 = 45.30 USD = 7.61 CHF per unit more, and 21 Extended types (limit 15)
+one Extended type less saves 0.57 CHF per unit
+# bass-(inter)face · prototype v1 — cost estimate for the JLCPCB / LCSC order (5 units)
+
+| | |
+|---|---|
+| Product | bass-(inter)face |
+| Version | prototype v1 (cost-first revision) |
+| Document | JLCPCB order package: cost estimate (SPEC 26, 29, deliverable 6, philosophy &quot;Cost&quot;) |
+| Date | 2026-11-23 |
+| Scope | Main board: 5 PCBs with Economic PCBA, the loose parts soldered by hand (main board and front panel PCB), shipping to Switzerland, Swiss import VAT and clearance. **Not in this document:** box, panel PCBs, knobs, screws, feet: `enclosure/order/cost_estimate.md`. The docs phase adds both up in `docs/cost_summary.json` |
+| Reproduce | `.venv/bin/python jlcpcb/src/stock_check.py &amp;&amp; .venv/bin/python jlcpcb/src/cost_estimate.py` |
+
+Exchange rate used: 1 USD = 0.84 CHF (estimate, as in the architecture phase). Nothing was ordered and no quote was requested (nothing may be uploaded in this run).
+
+**What is confirmed and what is an estimate**
+
+| Mark | Meaning |
+|---|---|
+| **DB** | Read from the parts database of kicad-jlcpcb-tools (build 2026-11-22 14:29 UTC, 7 173 603 parts): price breaks, stock and Basic / Extended of JLCPCB&#x27;s assembly library. Not a quote: the quote page is binding |
+| **FEE** | JLCPCB&#x27;s published fee (help page &quot;PCB Assembly Cost: What Does the Price Include?&quot;, last updated 2026-10-22, read 2026-11-23) multiplied by a count taken from the board |
+| **E** | Estimate. No public page gives the figure: bare-board price, shipping, clearance fee, attrition quantities, LCSC&#x27;s own prices for the loose parts |
+
+## 1. Summary
+
+| Item | USD | CHF | CHF per unit | Source |
+|---|---:|---:|---:|---|
+| Main PCB, 5 pcs, 4 layers, 100 × 100 mm, 1.6 mm, lead-free HASL, green | 15.00 | 12.60 | 2.52 | **E** (range 7–30), section 2 |
+| Economic PCBA fees: setup, stencil, 10 Extended types, 4 730 joints, placement confirmation | 48.43 | 40.68 | 8.14 | **FEE**, section 3 |
+| SMD parts for 5 boards, with attrition and minimum quantities (76 lines) | 62.97 | 52.89 | 10.58 | **DB** prices, **E** attrition, section 4 |
+| Loose parts from LCSC, soldered by hand, with spares (17 lines) | 88.48 | 74.32 | 14.86 | **E** (JLCPCB library prices as indicator), section 5 |
+| Through-hole assembly by JLCPCB | 0.00 | 0.00 | 0.00 | not used, section 5 |
+| Global Sourcing fees | 0.00 | 0.00 | 0.00 | not needed, section 8 |
+| Shipping of the combined JLCPCB + LCSC parcel to Switzerland | 25.00 | 21.00 | 4.20 | **E** (range 15–35), section 6 |
+| Swiss import VAT 8.1 % (this phase&#x27;s share of the parcel) | | 16.32 | 3.26 | calculated, section 6 |
+| Carrier&#x27;s clearance fee, CHF 16 + 3 % (this phase&#x27;s share) | | 20.73 | 4.15 | **E**, section 6 |
+| **JLCPCB phase total** | **239.88** | **238.55** | **47.71** | |
+
+Running total for the finished unit, with the planning values of the architecture phase for everything the enclosure phase owns (panel PCBs USD 12, knobs USD 7.50, feet USD 2 in the same parcel; boxes USD 14.88 plus USD 15 shipping; their share of VAT and clearance): CHF 46.48 for 5 = CHF 9.30 per unit.
+
+**Finished unit: CHF 57.0 (target ≤ 60, hard limit 80).** Before this phase: CHF 57.6. The enclosure phase replaces the CHF 9.30 by its own figure.
+
+Cost drivers of this order: loose through-hole parts 31 % (the two Neutrik jacks alone CHF 4.7 per unit, the three pots CHF 4.1), SMD parts 22 %, shipping + VAT + clearance 24 %, assembly fees 17 % (of which the ten Extended feeder fees CHF 5.2 per unit), bare board 5 %.
+
+## 2. Bare board (estimate)
+
+4 layers, 100 × 100 mm, 1.6 mm, stack-up JLC04161H-7628 with impedance control, lead-free HASL, green, 1 oz / 0.5 oz, tented vias, smallest hole 0.3 mm, tracks 0.15 mm: all inside the standard capability, no surcharge item is known. JLCPCB publishes no price table (its notice of 2026-08-03 on the price adjustment for 1-, 2- and 4-layer boards points to the quote page), so **USD 15 is an estimate, range USD 7–30**. Read the real figure from the quote page (`order_settings.md` step 8).
+
+## 3. Assembly fees: Economic PCBA, top side
+
+| Fee | Unit price (USD) | Count | USD |
+|---|---|---|---:|
+| Setup fee | 8.18 | 1 | 8.18 |
+| Stencil | 1.53 | 1 | 1.53 |
+| Feeder loading, Extended part types | 3.07 | **10** | 30.70 |
+| Feeder loading, Basic and Preferred Extended | 0 | 65 + 1 | 0.00 |
+| SMT assembly | 0.0016 per joint | 946 joints × 5 | 7.57 |
+| Confirm parts placement | 0.45 | 1 | 0.45 |
+| Packing | free for Economic | | 0.00 |
+| **Assembly fees** | | | **48.43** |
+
+- Joints: one per SMD pad of the 358 placed parts, counted on the board (946, the four shell legs of the USB-C receptacle included; the schematic phase estimated 944).
+- **Extended types: 10** (limit 15, SPEC 26): OPA1679IDR, PCM5102APWR, RP2040, PCM1808PWR, TPS61085DGKR, P25Q16SH-SSH-IR, USBLC6-2SC6, TYPE-C-31-M-12, SMD1206P075TFT, SWPA4030S100MT. One less than before this phase: the 78L05 is now a Basic part (section 9).
+- The 27 Ω resistor C25190 is counted as Preferred Extended (no feeder fee in Economic PCBA, JLCPCB &quot;PCB assembly FAQs&quot;). The flag comes from the library snapshot of 2026-11-18; the parts database has no such flag. If the quote shows it as Extended: + USD 3.07 (section 7).
+- Not charged in Economic PCBA: fixtures, handling fee, rails. No X-ray (no BGA).
+
+## 4. SMD parts (assembled by JLCPCB)
+
+`stock_check.csv` holds every BOM line with manufacturer, part number, LCSC number, library type, quantity, stock, unit price at the needed quantity, and designators. All 76 lines are in JLCPCB&#x27;s library and in stock in the needed quantity (smallest margin: OPA1679IDR, 2 493 for 10).
+
+| Group | Types | Pieces ordered | USD |
+|---|---:|---:|---:|
+| Extended: 2 × OPA1679 7.90, PCM5102A 7.45, RP2040 5.43, 2 × PCM1808 5.22, TPS61085 3.02, flash 1.44, USBLC6 1.09, USB-C 0.94, 2 polyfuses 0.55, inductor 0.43 | 10 | 73 | 33.46 |
+| Preferred Extended: 27 Ω | 1 | 20 | 0.04 |
+| Basic | 65 | 2 344 | 29.47 |
+| **SMD parts, 5 boards** | **76** | **2 437** | **62.97** |
+| of which fitted on the boards (358 parts × 5) | | 1 790 | 56.10 |
+
+Quantity = 5 × parts per board + attrition, at least JLCPCB&#x27;s minimum for the part. **The attrition and minimum figures are estimates**: JLCPCB&#x27;s figures recorded on 2026-11-20 for the same package classes (for example 0603: 10 extra, minimum 20; SOT-23: 5 extra, minimum 10; ICs: none), table in `src/stock_check.py`. They add USD 6.87 to the lot.
+
+All eleven prices that the schematic phase had to estimate (assumption A52: both pots, PJ-611C, TL072, inductor, 100 Ω 1206, header, socket, three through-hole capacitors) are now read from the database; the open range of review note M-17 is closed for these parts. Basic status confirmed in the database for all passives named in M-18 (C15008, C1017, C14709) and for C17901 and C6961; the inductor C38117 is Extended, as assumed.</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Add substitution, patch stock_check.py, regenerate, diff</summary><pre>{
+ &quot;command&quot;: &quot;cat &gt;&gt; jlcpcb/src/bom_substitutions.csv &lt;&lt;&#x27;EOF&#x27;\nC3975133,C2684726,2x7 1.27mm socket X1321FV-2x07-C43D24 (straight THT),C-J14,\&quot;Loose part of the front panel PCB, not on the main board (make_bom_cpl.py finds no footprint with C3975133; stock_check.py applies it to loose_parts.csv). Enclosure review M2: the panel needs a straight through-hole socket soldered from the outside face (C-E05, C-E14); +USD 1.53 per order\&quot;\nEOF\n.venv/bin/python - &lt;&lt;&#x27;EOF&#x27;\nfrom pathlib import Path\np=Path(\&quot;jlcpcb/src/stock_check.py\&quot;); s=p.read_text()\ns=s.replace(&#x27;&#x27;&#x27;  * LCSC&#x27;s own warehouse stock and minimum order quantities of the loose parts: the JLCPCB assembly\n    library stock is used as the indicator; the LCSC cart shows the binding figures.\n&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;  * LCSC&#x27;s own warehouse stock and minimum order quantities of the loose parts: the JLCPCB assembly\n    library stock is used as the indicator; the LCSC cart shows the binding figures.\n\nLoose parts are ordered under the LCSC number of src/bom_substitutions.csv where the schematic BOM\n(hardware/bom_schematic.csv, not written here) still names an older part (J902: DECISIONS.md C-J14).\n&#x27;&#x27;&#x27;)\ns=s.replace(&#x27;&#x27;&#x27;    \&quot;C3975133\&quot;: (1, \&quot;fine-pitch socket, hand-soldered: one spare\&quot;),&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;    \&quot;C2684726\&quot;: (1, \&quot;fine-pitch socket, hand-soldered: one spare\&quot;),&#x27;&#x27;&#x27;)\ns=s.replace(&#x27;&#x27;&#x27;def preferred_flags():&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;def substitutions():\n    \&quot;\&quot;\&quot;{schematic LCSC: (order LCSC, order comment, decision)} from src/bom_substitutions.csv\&quot;\&quot;\&quot;\n    with open(SRC / \&quot;bom_substitutions.csv\&quot;, newline=\&quot;\&quot;, encoding=\&quot;utf-8\&quot;) as fh:\n        return {r[\&quot;Board LCSC\&quot;]: (r[\&quot;Order LCSC\&quot;], r[\&quot;Order comment\&quot;], r[\&quot;Decision\&quot;])\n                for r in csv.DictReader(x for x in fh if not x.startswith(\&quot;#\&quot;))}\n\n\ndef preferred_flags():&#x27;&#x27;&#x27;)\ns=s.replace(&#x27;&#x27;&#x27;    loose_in = [r for r in csv.DictReader(open(ROOT / \&quot;hardware/bom_schematic.csv\&quot;, encoding=\&quot;utf-8\&quot;))\n                if \&quot;hand-soldered\&quot; in r[\&quot;assembly\&quot;]]\n&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;    loose_in = [r for r in csv.DictReader(open(ROOT / \&quot;hardware/bom_schematic.csv\&quot;, encoding=\&quot;utf-8\&quot;))\n                if \&quot;hand-soldered\&quot; in r[\&quot;assembly\&quot;]]\n    subs = substitutions()\n    for r in loose_in:\n        if r[\&quot;LCSC\&quot;] in subs:\n            new, comment, dec = subs[r[\&quot;LCSC\&quot;]]\n            r[\&quot;sub_note\&quot;] = f\&quot;ordered as {new} instead of schematic {r[&#x27;LCSC&#x27;]} ({dec})\&quot;\n            r[\&quot;LCSC\&quot;], r[\&quot;value\&quot;] = new, comment\n&#x27;&#x27;&#x27;)\ns=s.replace(&#x27;&#x27;&#x27;            \&quot;note\&quot;: \&quot;; \&quot;.join(x for x in (LOOSE_NOTE.get(code, \&quot;\&quot;), why) if x),&#x27;&#x27;&#x27;,&#x27;&#x27;&#x27;            \&quot;note\&quot;: \&quot;; \&quot;.join(x for x in (LOOSE_NOTE.get(code, \&quot;\&quot;), r.get(\&quot;sub_note\&quot;, \&quot;\&quot;), why) if x),&#x27;&#x27;&#x27;)\np.write_text(s)\nEOF\n.venv/bin/python jlcpcb/src/stock_check.py &gt; /tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/3531bd12-8fb0-40c9-8918-544b7ae40a03/scratchpad/stock_out.txt &amp;&amp; .venv/bin/python jlcpcb/src/cost_estimate.py &gt; /tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/3531bd12-8fb0-40c9-8918-544b7ae40a03/scratchpad/cost_after.txt; git diff --stat jlcpcb; git diff jlcpcb/loose_parts.csv jlcpcb/src/stock_summary.json; diff /tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/3531bd12-8fb0-40c9-8918-544b7ae40a03/scratchpad/cost_before.txt /tmp/claude-1000/-home-<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>-bass-interface/3531bd12-8fb0-40c9-8918-544b7ae40a03/scratchpad/cost_after.txt&quot;,
+ &quot;description&quot;: &quot;Add substitution, patch stock_check.py, regenerate, diff&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre> jlcpcb/loose_parts.csv           |  2 +-
+ jlcpcb/src/bom_substitutions.csv |  1 +
+ jlcpcb/src/stock_check.py        | 20 ++++++++++++++++++--
+ jlcpcb/src/stock_summary.json    |  6 +++---
+ 4 files changed, 23 insertions(+), 6 deletions(-)
+diff --git a/jlcpcb/loose_parts.csv b/jlcpcb/loose_parts.csv
+index 2a99af2..1f493a7 100644
+--- a/jlcpcb/loose_parts.csv
++++ b/jlcpcb/loose_parts.csv
+@@ -5,10 +5,10 @@ C470470,RK09L1220A1B,ALPSALPINE,2x100k lin (1B) RK09L1220A1B,main board,hand-sol
+ C496169,2MS1T1B1M1QES-5,Dailywell,2MS1T1B1M1QES,front panel PCB,hand-soldered by the user (bought loose from LCSC),1,0,5,3738,1.495,7.475,OK,,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,SW901
+ C496170,2MD1T1B1M1QES-5,Dailywell,2MD1T1B1M1QES,front panel PCB,hand-soldered by the user (bought loose from LCSC),1,0,5,492,1.415,7.075,OK,,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,SW902
+ C309280,PJ-611C,HOOYA,PJ-611C,main board,hand-soldered by the user (bought loose from LCSC),2,0,10,1524,0.389,3.89,OK,,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,J501 J502
++C2684726,X1321FV-2x07-C43D24,XKB Connection,2x7 1.27mm socket X1321FV-2x07-C43D24 (straight THT),front panel PCB,hand-soldered by the user (bought loose from LCSC),1,1,6,262,0.569,3.414,OK,&quot;ordered as C2684726 instead of schematic C3975133 (C-J14); fine-pitch socket, hand-soldered: one spare&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,J902
+ C309324,DIN-327,HOOYA,DIN-327,main board,hand-soldered by the user (bought loose from LCSC),1,0,5,1263,0.663,3.315,OK,,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,J503
+ C2838125,NJM4556AD,JRC,NJM4556AD,main board,hand-soldered by the user (bought loose from LCSC),1,1,6,172,0.476,2.856,OK,&quot;thin stock; plan B: NJM4556AD from a franchised distributor, see cost_estimate.md section 7; DIP-8, thin stock: one spare&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,U401
+ C2881827,X1321WR-2x07J-C40D18,XKB Connection,2x7 1.27mm RA X1321WR-2x07J-C40D18,main board,hand-soldered by the user (bought loose from LCSC),1,1,6,657,0.388,2.328,OK,fine-pitch header: one spare,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,J901
+-C3975133,PM127-2-07-S-4.3,HCTL,2x7 1.27mm socket PM127-2-07-S-4.3,front panel PCB,hand-soldered by the user (bought loose from LCSC),1,1,6,1296,0.314,1.884,OK,&quot;fine-pitch socket, hand-soldered: one spare&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,J902
+ C359195,NXH63V47M6.3*11 LO,SamYoung Electronics,47u 63V,main board,hand-soldered by the user (bought loose from LCSC),2,3,13,310,0.141,1.833,OK,&quot;electrolytic, cheap&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,C505 C507
+ C43823,GR477M016F12RR0VL4FP0,CX(Dongguan Chengxing Elec),470u 16V,main board,hand-soldered by the user (bought loose from LCSC),5,5,30,1205,0.046,1.38,OK,&quot;electrolytic, cheap&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,C407 C409 C722 C725 C731
+ C125106,LTST-C230KGKT,Lite-On,green LTST-C230KGKT,front panel PCB,hand-soldered by the user (bought loose from LCSC),4,10,30,20897,0.04,1.2,OK,&quot;reverse-mount LED, hand-soldered: spares&quot;,2026-11-22,&quot;kicad-jlcpcb-tools parts database, build 2026-11-22T14:29 UTC (JLCPCB library stock and price as indicator: LCSC&#x27;s cart is binding)&quot;,D901 D902 D903 D906
+diff --git a/jlcpcb/src/stock_summary.json b/jlcpcb/src/stock_summary.json
+index f969501..93a93bc 100644
+--- a/jlcpcb/src/stock_summary.json
++++ b/jlcpcb/src/stock_summary.json
+@@ -69,10 +69,10 @@
+  &quot;smd_parts_usd_per_board_fitted&quot;: 11.22,
+  &quot;smd_placements_per_board&quot;: 358,
+  &quot;loose_lines&quot;: 17,
+- &quot;loose_usd_5_units_incl_spares&quot;: 88.48,
+- &quot;loose_usd_per_unit_fitted&quot;: 17.042,
++ &quot;loose_usd_5_units_incl_spares&quot;: 90.01,
++ &quot;loose_usd_per_unit_fitted&quot;: 17.297,
+  &quot;loose_main_usd_5&quot;: 69.75,
+- &quot;loose_panel_usd_5&quot;: 18.72,
++ &quot;loose_panel_usd_5&quot;: 20.25,
+  &quot;not_ok&quot;: [],
+  &quot;thin&quot;: []
+ }
+\ No newline at end of file
+4c4
+&lt; Loose parts from LCSC, hand-soldered, incl. spares (17 lines) (E)               88.48 USD    74.32 CHF  14.86 CHF/unit
+---
+&gt; Loose parts from LCSC, hand-soldered, incl. spares (17 lines) (E)               90.01 USD    75.61 CHF  15.12 CHF/unit
+6,10c6,10
+&lt; Swiss import VAT 8.1 %, share of this phase&#x27;s goods                                   USD    16.32 CHF   3.26 CHF/unit
+&lt; Clearance fee (CHF 16 + 3 %), share of this phase&#x27;s goods (E)                         USD    20.73 CHF   4.15 CHF/unit
+&lt; JLCPCB phase total: 238.55 CHF = 47.71 CHF per unit
+&lt; enclosure-phase planning values (panels 12, knobs 7.5, feet 2 USD in the same parcel; box 14.88 + 15 USD shipping): 46.48 CHF = 9.30 CHF per unit
+&lt; FINISHED UNIT, planning total: 285.03 CHF = 57.01 CHF per unit
+---
+&gt; Swiss import VAT 8.1 %, share of this phase&#x27;s goods                                   USD    16.43 CHF   3.29 CHF/unit
+&gt; Clearance fee (CHF 16 + 3 %), share of this phase&#x27;s goods (E)                         USD    20.78 CHF   4.16 CHF/unit
+&gt; JLCPCB phase total: 239.98 CHF = 48.00 CHF per unit
+&gt; enclosure-phase planning values (panels 12, knobs 7.5, feet 2 USD in the same parcel; box 14.88 + 15 USD shipping): 46.47 CHF = 9.29 CHF per unit
+&gt; FINISHED UNIT, planning total: 286.45 CHF = 57.29 CHF per unit
+12,18c12,18
+&lt; 27R resistor not Preferred Extended (+1 feeder fee)                                                           48.29 CHF/unit  (+0.58)
+&lt; ENIG instead of lead-free HASL (E, +18 USD)                                                                   51.09 CHF/unit  (+3.38)
+&lt; NJM4556AD from a franchised distributor instead of LCSC (E: 6 x 1.5 USD + 9 USD shipping, minus LCSC line)    50.55 CHF/unit  (+2.84)
+&lt; all loose-part prices +30 %                                                                                   52.69 CHF/unit  (+4.98)
+&lt; PCB 30 USD, shipping 35 USD (top of both ranges)                                                              52.40 CHF/unit  (+4.69)
+&lt; worst case: PCB 30, shipping 35, loose parts +30 %, 15 Extended types                                         60.25 CHF/unit  (+12.54)
+&lt; best case: PCB 7, shipping 15                                                                                 44.33 CHF/unit  (-3.38)
+---
+&gt; 27R resistor not Preferred Extended (+1 feeder fee)                                                           48.57 CHF/unit  (+0.58)
+&gt; ENIG instead of lead-free HASL (E, +18 USD)                                                                   51.37 CHF/unit  (+3.38)
+&gt; NJM4556AD from a franchised distributor instead of LCSC (E: 6 x 1.5 USD + 9 USD shipping, minus LCSC line)    50.84 CHF/unit  (+2.84)
+&gt; all loose-part prices +30 %                                                                                   53.06 CHF/unit  (+5.06)
+&gt; PCB 30 USD, shipping 35 USD (top of both ranges)                                                              52.69 CHF/unit  (+4.69)
+&gt; worst case: PCB 30, shipping 35, loose parts +30 %, 15 Extended types                                         60.62 CHF/unit  (+12.62)
+&gt; best case: PCB 7, shipping 15                                                                                 44.62 CHF/unit  (-3.38)</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Compute derived figures and find references to update</summary><pre>{
+ &quot;command&quot;: &quot;cd /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/src &amp;&amp; /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/.venv/bin/python -c \&quot;\nimport cost_estimate as c\nn=c.jlc(); print({k:round(v,3) for k,v in n.items()})\nt=n[&#x27;total_chf&#x27;]\nprint(&#x27;loose%&#x27;,n[&#x27;loose&#x27;]*0.84/t, &#x27;smd%&#x27;,n[&#x27;smd&#x27;]*.84/t,&#x27;ship+vat+clr&#x27;,(n[&#x27;ship&#x27;]*.84+n[&#x27;vat&#x27;]+n[&#x27;clear&#x27;])/t,&#x27;fees&#x27;,n[&#x27;fees&#x27;]*.84/t,&#x27;pcb&#x27;,n[&#x27;pcb&#x27;]*.84/t)\nprint(&#x27;parcel usd&#x27;, n[&#x27;goods&#x27;]+21.5+n[&#x27;ship&#x27;])\nprint(&#x27;pm30&#x27;, 0.3*c.S[&#x27;loose_usd_5_units_incl_spares&#x27;]*0.84*(1+0.081+0.03)/5)\n\&quot;; grep -n \&quot;47.7\\|88.48\\|18.72\\|17.04\\|3.49\\|C3975133\\|SMD socket\\|socket\&quot; /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/cost_estimate.md /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/order_settings.md | grep -v \&quot;^.*:105:\&quot;&quot;,
+ &quot;description&quot;: &quot;Compute derived figures and find references to update&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>{&#x27;pcb&#x27;: 15.0, &#x27;fees&#x27;: 48.428, &#x27;smd&#x27;: 62.97, &#x27;loose&#x27;: 90.01, &#x27;extra&#x27;: 0.0, &#x27;ship&#x27;: 25.0, &#x27;goods&#x27;: 216.408, &#x27;vat&#x27;: 16.425, &#x27;clear&#x27;: 20.775, &#x27;vat_all&#x27;: 17.888, &#x27;clear_all&#x27;: 22.625, &#x27;total_chf&#x27;: 239.983, &#x27;parcel_total_chf&#x27;: 261.356}
+loose% 0.31505710726446984 smd% 0.22041046599759653 ship+vat+clr 0.24251884825142336 fees 0.1695098943517803 pcb 0.05250368413473
+parcel usd 262.908
+pm30 5.040055944000001
+/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/order_settings.md:140:| Front panel PCB | J902 | 2 × 7 socket, 1.27 mm, SMD, PM127-2-07-S-4.3 | C3975133 | 1 |
+/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/order_settings.md:142:Quantities to order for 5 units, with a few spares of the cheap parts, are in `loose_parts.csv` (column `qty_to_order`). LCSC may round a quantity up to its minimum or multiple: accept it. Not on the list: a DIP-8 socket for U401 (optional; soldering the NJM4556AD directly gives the better heat path, a socket is only needed for plan B of section 9) and wire for the two toggle switches.
+/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/order_settings.md:183:| **NJM4556AD** (DIP-8) | 172 in JLCPCB&#x27;s library; LCSC&#x27;s own stock was 0–12 in earlier snapshots (risk P8) | Plan B: buy NJM4556AD from a franchised distributor that delivers to Switzerland duty paid (cost: `cost_estimate.md` section 7). Emergency stand-in for bring-up only: NE5532P in a DIP-8 socket (less output current: not for the release). The SMD version NJM4556AM (C3018893, 3 454 in stock) does **not** fit the footprint and was rejected for its power rating (decision C-044) |
+/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/cost_estimate.md:29:| Loose parts from LCSC, soldered by hand, with spares (17 lines) | 88.48 | 74.32 | 14.86 | **E** (JLCPCB library prices as indicator), section 5 |
+/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/cost_estimate.md:35:| **JLCPCB phase total** | **239.88** | **238.55** | **47.71** | |
+/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/cost_estimate.md:79:All eleven prices that the schematic phase had to estimate (assumption A52: both pots, PJ-611C, TL072, inductor, 100 Ω 1206, header, socket, three through-hole capacitors) are now read from the database; the open range of review note M-17 is closed for these parts. Basic status confirmed in the database for all passives named in M-18 (C15008, C1017, C14709) and for C17901 and C6961; the inductor C38117 is Extended, as assumed.
+/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/cost_estimate.md:113:| **Loose parts, 5 units** | | | | **88.48** | main board 69.75, front panel 18.72 |
+/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/cost_estimate.md:115:Fitted value per unit: USD 17.04 (main board 13.55, front panel parts 3.49).
+/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/cost_estimate.md:130:| Estimate (this document) | 47.71 | |</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Fitted values split; view rest of cost md and order settings table</summary><pre>{
+ &quot;command&quot;: &quot;cd /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/src &amp;&amp; /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/.venv/bin/python -c \&quot;\nimport csv\nr=list(csv.DictReader(open(&#x27;../loose_parts.csv&#x27;)))\nm=sum(float(x[&#x27;unit_price_usd_est&#x27;])*int(x[&#x27;qty_per_unit&#x27;]) for x in r if x[&#x27;where&#x27;]==&#x27;main board&#x27;)\np=sum(float(x[&#x27;unit_price_usd_est&#x27;])*int(x[&#x27;qty_per_unit&#x27;]) for x in r if x[&#x27;where&#x27;]!=&#x27;main board&#x27;)\nprint(m,p,m+p)\&quot;; grep -n \&quot;\&quot; /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/cost_estimate.md | sed -n 115,175p; sed -n 130,145p /home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/order_settings.md&quot;,
+ &quot;description&quot;: &quot;Fitted values split; view rest of cost md and order settings table&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>13.549000000000001 3.748 17.297
+115:Fitted value per unit: USD 17.04 (main board 13.55, front panel parts 3.49).
+116:
+117:**All loose-part prices are estimates**: they are the prices of JLCPCB&#x27;s assembly library, which normally follow LCSC&#x27;s. LCSC&#x27;s own price, stock, minimum quantity and multiple could not be read (its public pages show none without a browser session); the LCSC cart is binding. A change of ± 30 % on the whole list is ± CHF 5.0 per unit. Stock in JLCPCB&#x27;s library is sufficient for every line; supply notes for the pots, the NJM4556AD and the Neutrik jack are in `order_settings.md` section 9.
+118:
+119:## 6. Shipping, VAT, clearance (estimates)
+120:
+121:- **One parcel** for JLCPCB order (main boards, panel PCBs) and the LCSC parts (`order_settings.md` section 7): about 0.8 kg. **USD 25 is an estimate (range 15–35)**; the checkout shows the methods and prices for the Swiss address.
+122:- **Swiss import VAT 8.1 %** on goods plus shipping. For the whole parcel (USD 261.38 with the enclosure phase&#x27;s items): CHF 17.78; this phase&#x27;s share CHF 16.32. No customs duty: Switzerland abolished duties on industrial goods on 2024-01-01.
+123:- **Clearance fee: CHF 16 + 3 % of the value** (the postal tariff used since the architecture phase; express carriers charge a comparable fixed fee). Whole parcel CHF 22.59, this phase&#x27;s share CHF 20.73. **Estimate**: the real fee depends on the carrier chosen at checkout. If JLCPCB offers a duty-paid method for Switzerland at checkout, compare it: it replaces VAT-on-delivery and the clearance fee.
+124:- The box (JLCMC) is a separate parcel and is in the enclosure estimate.
+125:
+126:## 7. What can change the figure
+127:
+128:| Case | CHF per unit | Change |
+129:|---|---:|---:|
+130:| Estimate (this document) | 47.71 | |
+131:| Best case: bare boards USD 7, shipping USD 15 | 44.33 | −3.38 |
+132:| 27 Ω resistor charged as Extended | 48.29 | +0.58 |
+133:| ENIG instead of lead-free HASL (estimate + USD 18; `order_settings.md` section 10) | 51.09 | +3.38 |
+134:| NJM4556AD not available at LCSC: 6 pieces from a franchised distributor (estimate USD 1.50 each + USD 9 shipping, delivered duty paid) | 50.55 | +2.84 |
+135:| All loose-part prices 30 % higher | 52.69 | +4.98 |
+136:| Bare boards USD 30 and shipping USD 35 (top of both ranges) | 52.40 | +4.69 |
+137:| **Worst case**: boards 30, shipping 35, loose parts + 30 %, 15 Extended types | **60.25** | +12.54 |
+138:
+139:With the enclosure planning value of CHF 9.30 the worst case of this order gives CHF 69.6 per finished unit: above the target, below the hard limit of CHF 80. (The enclosure phase states its own worst case.)
+140:
+141:## 8. Global Sourcing
+142:
+143:Not needed: every assembled part is in JLCPCB&#x27;s own library and in stock, and the loose parts are in LCSC&#x27;s catalogue. There is therefore no `global_sourcing.csv`. If a part runs out before the order, the fallbacks in `order_settings.md` section 9 come first; Global Sourcing (JLCPCB buys the part from a distributor, with its handling fee and one to two weeks of delay) would only be the last step for an assembled IC.
+144:
+145:## 9. Savings taken and rejected in this phase
+146:
+147:| | Per unit | Decision |
+148:|---|---:|---|
+149:| **78L05: UTC 78L05G-AB3-R (C71136, Basic) instead of CJ78L05 (C2079, Extended)** | − CHF 0.57 | **taken** (C-J03): same SOT-89 pin order (output, ground, input), same ratings, output 4.90–5.10 V (± 2 %; the usual 78L05 figure is ± 4 %) |
+150:| Hand soldering of all through-hole parts instead of JLCPCB assembly | − CHF 7.61 | **taken** (confirms C-026) |
+151:| Economic instead of Standard PCBA | about − CHF 21 | **taken** (confirms C-029) |
+152:| Basic replacement for the 10 µH inductor, the polyfuse, the USB ESD array, the flash, the USB-C receptacle | − CHF 0.57 each | rejected: the Basic library (351 parts in the database) has no power inductor, no resettable fuse, no SOT-23-6 ESD array and no USB-C receptacle; the only Basic flash is a 128 Mbit part in the wide SOIC-8 that does not fit the footprint and costs USD 2 more |
+153:| 22 Ω or 33 Ω (Basic) instead of 27 Ω for the USB series resistors | 0 or − CHF 0.57 | rejected: 27 Ω is the RP2040&#x27;s specified value; the part is expected to be free of the feeder fee anyway |
+154:| Assembling only 2 of the 5 boards | none per finished unit | rejected: 5 units are the build |
+155:| Leaded HASL | about − CHF 0.2 (estimate) | rejected: RoHS (SPEC 27, 33) |
+156:| No &quot;Confirm Parts Placement&quot; | − CHF 0.08 | rejected: 35 polarised placements could not be verified in this run |
+157:| ENIG | + CHF 3.4 | not taken; fallback if JLCPCB asks for it |
+| Main board | J901 | 2 × 7 header, 1.27 mm, right angle, X1321WR-2x07J-C40D18 | C2881827 | 1 |
+| Main board | SW501 | SK12D07VG4 slide switch (ground lift) | C393937 | 1 |
+| Main board | C407, C409, C722, C725, C731 | 470 µF / 16 V electrolytic, 8 × 12 mm | C43823 | 5 |
+| Main board | C505, C507 | 47 µF / 63 V electrolytic, 6.3 × 11 mm | C359195 | 2 |
+| Main board | C102 | 100 nF / 63 V film, 5 mm pitch | C600429 | 1 |
+| Front panel PCB | SW901 | Dailywell 2MS1T1B1M1QES toggle, SPDT (pad) | C496169 | 1 |
+| Front panel PCB | SW902 | Dailywell 2MD1T1B1M1QES toggle, DPDT (headphone gain) | C496170 | 1 |
+| Front panel PCB | D901, D902, D903, D906 | LTST-C230KGKT green, reverse mount | C125106 | 4 |
+| Front panel PCB | D904 | LTST-C230KFKT orange, reverse mount | C284942 | 1 |
+| Front panel PCB | D905 | LTST-C230KRKT red, reverse mount | C125107 | 1 |
+| Front panel PCB | J902 | 2 × 7 socket, 1.27 mm, SMD, PM127-2-07-S-4.3 | C3975133 | 1 |
+
+Quantities to order for 5 units, with a few spares of the cheap parts, are in `loose_parts.csv` (column `qty_to_order`). LCSC may round a quantity up to its minimum or multiple: accept it. Not on the list: a DIP-8 socket for U401 (optional; soldering the NJM4556AD directly gives the better heat path, a socket is only needed for plan B of section 9) and wire for the two toggle switches.
+
+JLCPCB&#x27;s own part pages state that parts bought through JLCPCB &quot;cannot be shipped separately&quot;: loose parts must come from LCSC.</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Apply md edits, inspect DECISIONS.md structure</summary><pre>{
+ &quot;command&quot;: &quot;.venv/bin/python - &lt;&lt;&#x27;EOF&#x27;\nfrom pathlib import Path\ndef rep(path, pairs):\n    p=Path(path); s=p.read_text()\n    for a,b in pairs:\n        assert s.count(a)==1, (path,a)\n        s=s.replace(a,b)\n    p.write_text(s)\nrep(\&quot;jlcpcb/order_settings.md\&quot;,[\n(\&quot;| Front panel PCB | J902 | 2 × 7 socket, 1.27 mm, SMD, PM127-2-07-S-4.3 | C3975133 | 1 |\&quot;,\n \&quot;| Front panel PCB | J902 | 2 × 7 socket, 1.27 mm, straight through-hole, XKB X1321FV-2x07-C43D24 (soldered from the panel&#x27;s outside face; replaces the SMD socket C3975133 of the schematic BOM, DECISIONS.md C-J14) | C2684726 | 1 |\&quot;),\n])\nrep(\&quot;jlcpcb/cost_estimate.md\&quot;,[\n(\&quot;| Loose parts from LCSC, soldered by hand, with spares (17 lines) | 88.48 | 74.32 | 14.86 |\&quot;,\n \&quot;| Loose parts from LCSC, soldered by hand, with spares (17 lines) | 90.01 | 75.61 | 15.12 |\&quot;),\n(\&quot;| **JLCPCB phase total** | **239.88** | **238.55** | **47.71** | |\&quot;,\n \&quot;| **JLCPCB phase total** | **241.41** | **239.98** | **48.00** | |\&quot;),\n(\&quot;| Swiss import VAT 8.1 % (this phase&#x27;s share of the parcel) | | 16.32 | 3.26 |\&quot;,\n \&quot;| Swiss import VAT 8.1 % (this phase&#x27;s share of the parcel) | | 16.43 | 3.29 |\&quot;),\n(\&quot;| Carrier&#x27;s clearance fee, CHF 16 + 3 % (this phase&#x27;s share) | | 20.73 | 4.15 |\&quot;,\n \&quot;| Carrier&#x27;s clearance fee, CHF 16 + 3 % (this phase&#x27;s share) | | 20.78 | 4.16 |\&quot;),\n(\&quot;their share of VAT and clearance): CHF 46.48 for 5 = CHF 9.30 per unit.\&quot;,\n \&quot;their share of VAT and clearance): CHF 46.47 for 5 = CHF 9.29 per unit.\&quot;),\n(\&quot;**Finished unit: CHF 57.0 (target ≤ 60, hard limit 80).** Before this phase: CHF 57.6. The enclosure phase replaces the CHF 9.30 by its own figure.\&quot;,\n \&quot;**Finished unit: CHF 57.3 (target ≤ 60, hard limit 80).** Before this phase: CHF 57.6. The enclosure phase replaces the CHF 9.29 by its own figure. Includes the J902 substitution of the enclosure review (C-J14, through-hole socket C2684726 instead of the SMD socket C3975133: + USD 1.53 per order, + CHF 0.29 per unit with VAT and clearance; JLCPCB phase total before it: CHF 47.71 per unit).\&quot;),\n(\&quot;| Socket 2 × 7, 1.27 mm, SMD | C3975133 | 6 | 0.314 | 1.88 | front panel |\\n\&quot;,\&quot;\&quot;),\n(\&quot;| HOOYA PJ-611C jack | C309280 | 10 | 0.389 | 3.89 | main board |\\n\&quot;,\n \&quot;| HOOYA PJ-611C jack | C309280 | 10 | 0.389 | 3.89 | main board |\\n| Socket 2 × 7, 1.27 mm, straight through-hole, XKB X1321FV-2x07-C43D24 (C-J14) | C2684726 | 6 | 0.569 | 3.41 | front panel |\\n\&quot;),\n(\&quot;| **Loose parts, 5 units** | | | | **88.48** | main board 69.75, front panel 18.72 |\&quot;,\n \&quot;| **Loose parts, 5 units** | | | | **90.01** | main board 69.75, front panel 20.25 |\&quot;),\n(\&quot;Fitted value per unit: USD 17.04 (main board 13.55, front panel parts 3.49).\&quot;,\n \&quot;Fitted value per unit: USD 17.30 (main board 13.55, front panel parts 3.75).\\n\\nJ902 is ordered as C2684726 (XKB X1321FV-2x07-C43D24, straight through-hole) instead of the schematic BOM&#x27;s SMD socket C3975133 (HCTL PM127-2-07-S-4.3): the enclosure review (M2) requires a through-hole socket soldered from the panel&#x27;s outside face (DECISIONS.md C-E05, C-E14, C-J14). 6 × USD 0.569 = 3.41 instead of 6 × 0.314 = 1.88: + USD 1.53 per order. Stock 262 and price from the parts database build 2026-11-22 (estimate, like every loose part). The swap is listed in `src/bom_substitutions.csv` and applied by `src/stock_check.py`; J902 is not on the main board, so `bom.csv`, `cpl.csv` and `gerbers.zip` are unchanged.\&quot;),\n(\&quot;A change of ± 30 % on the whole list is ± CHF 5.0 per unit.\&quot;,\&quot;A change of ± 30 % on the whole list is ± CHF 5.1 per unit.\&quot;),\n(\&quot;For the whole parcel (USD 261.38 with the enclosure phase&#x27;s items): CHF 17.78; this phase&#x27;s share CHF 16.32.\&quot;,\n \&quot;For the whole parcel (USD 262.91 with the enclosure phase&#x27;s items): CHF 17.89; this phase&#x27;s share CHF 16.43.\&quot;),\n(\&quot;Whole parcel CHF 22.59, this phase&#x27;s share CHF 20.73.\&quot;,\&quot;Whole parcel CHF 22.63, this phase&#x27;s share CHF 20.78.\&quot;),\n(\&quot;| Estimate (this document) | 47.71 | |\&quot;,\&quot;| Estimate (this document) | 48.00 | |\&quot;),\n(\&quot;| Best case: bare boards USD 7, shipping USD 15 | 44.33 | −3.38 |\&quot;,\&quot;| Best case: bare boards USD 7, shipping USD 15 | 44.62 | −3.38 |\&quot;),\n(\&quot;| 27 Ω resistor charged as Extended | 48.29 | +0.58 |\&quot;,\&quot;| 27 Ω resistor charged as Extended | 48.57 | +0.58 |\&quot;),\n(\&quot;section 10) | 51.09 | +3.38 |\&quot;,\&quot;section 10) | 51.37 | +3.38 |\&quot;),\n(\&quot;delivered duty paid) | 50.55 | +2.84 |\&quot;,\&quot;delivered duty paid) | 50.84 | +2.84 |\&quot;),\n(\&quot;| All loose-part prices 30 % higher | 52.69 | +4.98 |\&quot;,\&quot;| All loose-part prices 30 % higher | 53.06 | +5.06 |\&quot;),\n(\&quot;(top of both ranges) | 52.40 | +4.69 |\&quot;,\&quot;(top of both ranges) | 52.69 | +4.69 |\&quot;),\n(\&quot;15 Extended types | **60.25** | +12.54 |\&quot;,\&quot;15 Extended types | **60.62** | +12.62 |\&quot;),\n(\&quot;With the enclosure planning value of CHF 9.30 the worst case of this order gives CHF 69.6 per finished unit\&quot;,\n \&quot;With the enclosure planning value of CHF 9.29 the worst case of this order gives CHF 69.9 per finished unit\&quot;),\n])\nEOF\ngrep -n \&quot;J902\\|C-J1[0-9]\\|^## \\|C-J0\&quot; DECISIONS.md | head -60; sed -n 1,30p DECISIONS.md&quot;,
+ &quot;description&quot;: &quot;Apply md edits, inspect DECISIONS.md structure&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>8:## Running cost estimate
+18:| 2026-11-23 | enclosure, attempt 1 | **CHF 64.0** (target ≤ 60, hard limit 80); CHF 59.2 if knobs and feet are found at the planned prices; CHF 83.2 with the worst cases of both orders at once | `enclosure/order/cost_estimate.md`: JLCPCB / LCSC order CHF 47.71 (C-J12) + enclosure **CHF 16.32** (planning value was 9.30): box 2.50 (price read), JLCMC shipping 2.52 E, pan-head screws 0.34 E, two panel PCBs 3.06 E (106 mm long: outside the USD 2 offer; with their remainder of the shared parcel&#x27;s VAT and clearance), knobs and feet from RS Switzerland with delivery and VAT 6.70 E, XLR screws and tape 1.20 E |
+19:| 2026-11-23 | enclosure, attempt 2 | **CHF 62.1** (target ≤ 60: missed by CHF 2.1; hard limit 80 kept); CHF 59.1 if knobs are found at LCSC at the planned price; CHF 81.8 with the worst cases of both orders at once | `enclosure/order/cost_estimate.md`: JLCPCB / LCSC order CHF 47.71 + J902 substitution 0.28 (through-hole socket, to be applied by the jlcpcb phase) + enclosure **CHF 14.14**: box 2.50 R, JLCMC shipping 2.52 E, LCSC fasteners 0.17 L/E, two panel PCBs with their VAT / clearance share 3.08 E, knobs from RS Switzerland with delivery and VAT 4.37 E, DIY feet and tape 1.50 E |
+21:## Phase: architecture (2026-11-20)
+60:## Phase: architecture, revision 2 (2026-11-20, after review attempt 1: findings B1–B4, M1–M14)
+74:## Phase: architecture, revision 3 (2026-11-20, after review attempt 2: finding N-B1, notes N-M1–N-M8)
+84:## Phase: schematic (2026-11-20, attempt 1)
+109:## Phase: firmware (2026-11-20, attempt 1)
+126:## Phase: firmware, attempt 2 (2026-11-20, after review attempt 1: finding B-1, notes M-1 … M-14)
+136:## Phase: pcb (2026-11-20 / 2026-11-21, attempt 1)
+154:## Phase: pcb, attempt 2 (2026-11-22, after `reviews/pcb.md`: M1 – M3, N1 – N12)
+164:## Phase: jlcpcb (2026-11-23, attempt 1)
+171:| C-J01 | 2026-11-23 | jlcpcb | 26, Software and tools | **Part data (stock, price, Basic / Extended) comes from the parts database of kicad-jlcpcb-tools**, downloaded from the plugin&#x27;s documented public location (`https://bouni.github.io/kicad-jlcpcb-tools/`, 12 zip parts, build 2026-11-22 14:29 UTC, 7.17 million parts, 5.4 GB, kept in `out/jlcpcb_partsdb/`, not in git). `support/jlc_parts.py` was not run; no vendor interface was queried. Own lookup `jlcpcb/src/partsdb.py` (60 lines of SQLite) because the plugin&#x27;s search is part of its wxPython window. Corrects C-032 and toolchain note N2 (&quot;its host is not reachable&quot;): the host is reachable in this run | `support/jlc_parts.py` (posts to an undocumented endpoint: not allowed); public part pages (show no stock or price); LCSC product pages and data-sheet files (refuse scripted access: not retried) | The tool the SPEC names, used through its documented channel. Limits: no &quot;Preferred Extended&quot; flag, no attrition figures, no footprints, not LCSC&#x27;s own stock | jlcpcb/src/README.md, toolchain |
+172:| C-J02 | 2026-11-23 | jlcpcb | 26, 29 | **Economic PCBA, top side, 5 of 5 boards assembled; every through-hole part is soldered by hand** (19 parts, 11 types, 97 joints per main board; plus toggles, six LEDs and the socket on the front panel PCB). `bom.csv` / `cpl.csv` hold only the 358 machine-placed parts (76 lines). The loose parts are a separate LCSC order list, `jlcpcb/loose_parts.csv` (17 lines), combined into the JLCPCB shipment. Confirms C-026 and C-029 with numbers | JLCPCB through-hole assembly: + USD 45.30 for the lot (11 × 3.07 feeder fees, 3.58 labour, 485 joints × 0.0164) = CHF 7.6 per unit and 21 Extended types against the limit of 15; Standard PCBA: about USD 125 more (feeder fee on all 76 types); assembling 2 of 5 boards | Cheapest way that meets [26]; each through-hole type would cost its own feeder fee for a few joints | OS §0, §6, CE §5 |
+173:| C-J03 | 2026-11-23 | jlcpcb | 26, Phil. Cost | **U705 is ordered as UTC 78L05G-AB3-R (C71136, Basic) instead of CJ78L05 (C2079, Extended).** Applied in the order files through `jlcpcb/src/bom_substitutions.csv`; the board and schematic keep the field `LCSC = C2079` (this phase may not change them) | Keep the CJ78L05 (USD 3.07 feeder fee); change the schematic field (not allowed in this phase; to be done at the next schematic touch) | Equivalent and Basic: same SOT-89 package, same pin order 1 output / 2 ground / 3 input (UTC data sheet QW-R101-001.AC, ordering table: `-AB3-R` = O G I; the board has +5VA on pad 1, GND on pad 2, input on pad 3), 100 mA, 30 V input, dropout 1.7 V, noise 40 µV, quiescent current 2 mA typical, output 4.90–5.10 V (the usual 78L05 figure is 4.8–5.2 V; the CJ78L05 sheet could not be opened in this run). Saves CHF 0.57 per unit; Extended types 11 → 10. Not to be confused with the `-AB3-C-R` variant (G I O) | CE §9, RC note 6 |
+174:| C-J04 | 2026-11-23 | jlcpcb | 26, Phil. Cost | **No other Extended part is swapped.** Searched in the database&#x27;s Basic library (351 parts): no power inductor (only multilayer chips of 3–15 mA), no resettable fuse, no SOT-23-6 ESD array, no USB-C receptacle, no boost converter; the only Basic flash is the W25Q128JVSIQ in the 208 mil SOIC-8 (does not fit, USD 2 dearer). The 27 Ω USB resistors stay (RP2040&#x27;s specified value; counted as Preferred Extended) | 22 Ω / 33 Ω Basic resistors; a footprint change for a Basic part (board is frozen) | A swap must not hurt the design [Cost]; nothing equivalent exists | CE §9 |
+175:| C-J05 | 2026-11-23 | jlcpcb | 29, Software and tools | **BOM and CPL are written by the `Fabrication` class of kicad-jlcpcb-tools (git 97d8ce3), run without its window** (`jlcpcb/src/make_bom_cpl.py`, kept from premium-v1 D-160 and adapted): DNP parts are left out by the plugin itself (X601, R629, R633: verified absent), through-hole parts are flagged &quot;excluded&quot; in the script&#x27;s part table only, net ties, test pads and fiducials are excluded by their footprint attributes. Reasons per designator: `jlcpcb/src/excluded_parts.csv` | `kicad-cli pcb export pos` plus a conversion script (no rotation corrections); the plugin&#x27;s GUI (no display) | The SPEC&#x27;s preferred tool does the grouping, positions and corrections; only the window is replaced | jlcpcb/src/README.md |
+176:| C-J06 | 2026-11-23 | jlcpcb | 29 | **Gerbers and drill files with `kicad-cli` 10.0.8 and JLCPCB&#x27;s settings, origin = the board&#x27;s drill / place origin** (top left corner), the same origin the plugin uses for the CPL. Read back with gerbonara: 4 copper layers, outline 100.0 × 100.0 mm (0.5 mm corner radius), In1 one solid ground area, In2 six supply areas, 943 vias of 0.3 mm all tented, nine vias in the RP2040 pad, 1 044 plated and 6 unplated holes | Absolute page coordinates as in the premium package (the CPL would then be offset by 100 / 40 mm from the Gerbers; JLCPCB usually re-aligns, but it need not be left to chance); the plugin&#x27;s own Gerber export (needs its window) | One coordinate system for all files | OS §2, jlcpcb/inspection/ |
+177:| C-J07 | 2026-11-23 | jlcpcb | 29 | **Rotations: 291 of 358 placements verified against JLCPCB&#x27;s library drawings; 67 (20 part types, 35 placements of 9 polarised types) could not be verified and are set by rule.** Per-part rules replace the database rule for TPS61085 (270°), USB-C (0°) and the three-pin SOT-23 parts (180°; verified for MMBT3904, AO3401A, CJ431, by analogy for BAV99, AO3400A, SS8550, XC6206). SOIC-14, SOIC-8 (TL072, flash), TSSOP-14 and SOT-89 follow the database rule (270° / 180°), which is verified on this board for LM393 and PCM5102A. &quot;Confirm Parts Placement&quot; is ordered and the unverified designators are listed for the preview | Downloading the missing drawings with easyeda2kicad or the plugin&#x27;s `jlcfootprint` fetcher (vendor interface: not allowed, C-043 / C-050); trusting the database rule `^SOT-23 → −90°` (wrong for every SOT-23 drawing seen so far) | States exactly what is proven; the remaining risk is caught in JLCPCB&#x27;s preview before production | RC, OS §8 |
+178:| C-J08 | 2026-11-23 | jlcpcb | 27, 28 | **Lead-free HASL, green mask, 1.6 mm, JLC04161H-7628 with impedance control, 1 oz / 0.5 oz, tented vias** on the order page. Checked against JLCPCB&#x27;s Economic PCBA capability table (read 2026-11-23): 2 / 4 / 6 layers, 0.8–1.6 mm, standard stack-up only, single side, 2–50 pieces, smallest part 0402, **minimum IC pin spacing 0.4 mm** (RP2040: 0.4 mm), no gold fingers / castellations. ENIG stays the fallback (+ about CHF 3.4 per unit) if JLCPCB&#x27;s review asks for it (risk P6) | ENIG now; black mask on the main board (not needed inside the box; Economic PCBA offers a limited set of colour / finish combinations for 4 layers) | No part needs ENIG [27]; cheapest combination that Economic PCBA accepts | OS §3, §10 |
+179:| C-J09 | 2026-11-23 | jlcpcb | 23, 29 | **Both Alps pots are bought from existing stock for this build; they are discontinued and have no electrical drop-in.** RK09L12B0A31: obsolete in a distributor index (last-time buy 2025-10-31), 1 089 in JLCPCB&#x27;s library. RK09L1220A1B: **no centre detent**, not in Alps&#x27; current list, 1 111 in the library. Named mechanical drop-ins from Alps&#x27; current list (same footprint, 15 mm flat shaft): RK09L12B0A4S (2 × 10 kΩ log, C28224284) and RK09L122002H (2 × 10 kΩ linear with centre detent, C25481564); both need a schematic revision (10 kΩ) | Changing the pot values now (schematic and simulations are frozen and reviewed; the stock covers 100 times the build) | Answers N-11; the risk is for a later production run, not for the 5 units | OS §9, risk J2 |
+180:| C-J10 | 2026-11-23 | jlcpcb | 29 | **Order structure: one JLCPCB order with three items (main board with PCBA, front panel PCB, rear panel PCB), one LCSC order for the loose parts combined into the same shipment at LCSC&#x27;s checkout, the JLCMC boxes as a separate order.** LCSC&#x27;s FAQ: same account and currency, only one JLCPCB order can be combined, no split afterwards. JLCPCB library parts cannot be shipped loose (statement on JLCPCB&#x27;s part pages), so the loose parts must be an LCSC order. No Global Sourcing, no `global_sourcing.csv` | Loose parts as JLCPCB &quot;Parts Manager&quot; pre-order (cannot be shipped); two shipments (a second clearance fee of about CHF 16) | Closes O10 | OS §0, §7 |
+181:| C-J11 | 2026-11-23 | jlcpcb | 26, Software and tools | **`stock_check.csv` lists the 76 lines of `bom.csv` (what JLCPCB assembles and what the Extended limit of [26] is about); the hand-soldered parts have their own stock list in `loose_parts.csv`.** Their JLCPCB library type (Extended) is irrelevant because no feeder is loaded for them; they are not hidden: 17 lines with stock, price and notes | One file with a &quot;hand-soldered&quot; library type for the loose parts | The check counts feeder fees; mixing in parts that cause none would misstate the count either way | jlcpcb/src/stock_check.py |
+182:| C-J12 | 2026-11-23 | jlcpcb | Phil. Cost | **Cost of this order: CHF 47.71 per unit; finished unit CHF 57.0** with the enclosure planning value; worst case of this order CHF 60.25 (finished unit 69.6). Estimates: bare boards USD 15 (7–30), shipping USD 25 (15–35), clearance CHF 16 + 3 %, attrition quantities, all loose-part prices (JLCPCB library prices as indicator). The eleven part prices of A52 are now read from the database (M-17 closed for them): the pots cost USD 1.55–1.79 instead of the estimated 1.50, the PJ-611C 0.39 instead of 0.55 | – | [Cost]; the quote is binding | CE |
+183:| C-J13 | 2026-11-23 | jlcpcb | – | **Files of the premium package that are no longer used could not be deleted** (`jlcpcb/src/fetch_ee_footprints.py`, `ee_from_repo.py`, footprint files of parts no longer on the board): the run&#x27;s safety check refused the removal command and the removal was not attempted another way. All delivered files were regenerated and overwritten; the leftovers are named in `jlcpcb/src/README.md` for the user to delete | – | Stated instead of worked around | jlcpcb/src/README.md |
+185:## Phase: enclosure (2026-11-23, attempt 1)
+196:| C-E05 | 2026-11-23 | enclosure | 23, 31 | **J902 is a through-hole socket soldered from the outside face; the footprint also keeps SMD pads for the upper row.** An SMD socket&#x27;s lower lead row would lie 0.1–1.1 mm below the board&#x27;s top face, on the strip where the board&#x27;s front edge meets the panel | SMD socket with trimmed lower leads (not solderable by hand); a notch in the board&#x27;s front edge (board change, not allowed in this phase); a cable (no room: 5 mm between header and panel) | Works without touching the board; the socket aligns itself when soldered with the panel mounted; price: 14 small solder joints visible between the Mix and Volume knobs. **The parts list still has the SMD socket C3975133** (handed to the docs phase / user) | 08 §4.3, OS §5 |
+212:| C-E14 | 2026-11-23 | enclosure | 23, 29, 31 | **J902 = XKB Connection X1321FV-2x07-C43D24 (LCSC C2684726)**, straight through-hole 2 × 7 socket, 1.27 mm, body 4.3 mm, pins 0.45 mm square × 2.4 mm, gold; 6 pieces at USD 0.569 (L, stock 262 on 2026-11-22). Its drawing (read on the public LCSC datasheet page) gives hole 0.70 mm, names the X1321W wafer — the series of header J901 — as its mate. Panel footprint reduced to 14 plated holes of 0.70 mm with 1.0 mm pads (the SMD pads of attempt 1&#x27;s hybrid footprint removed). Substitution for C3975133 to be applied by the jlcpcb phase (+ USD 1.53) | HCTL PM127-2-07-Z-4.3-G0 (C5380276, USD 0.241, stock 1 248): drawing not obtainable from a public page; SMD C3975133 with bent leads (attempt 1&#x27;s emergency path, dropped) | The only through-hole candidate whose drawing could be read; same maker and mating series as J901 | OS §5, 08 §4.3, `hardware_parts.csv` 14 |
+214:| C-E16 | 2026-11-23 | enclosure | 31 | **Tracks of the outside face near the pot nuts (review m8): not rerouted; a flat washer of at least 13 mm outer diameter under each pot nut is required, never a serrated one.** The ten signals must pass round the ends of the socket J902, whose end pads are 6.2 mm from the Mix and Volume axes, so a 7 mm keep-out cannot be met without moving the socket (board change) | Rerouting outside 7 mm (impossible in the 6.75 mm corridor between the axes&#x27; 7 mm circles at the socket&#x27;s ends); moving tracks to the inside face (bare pot rings and the board edge are there) | The mask under a flat washer is loaded evenly; risk N9 keeps the inspection step | 08 §4.4, `hardware_parts.csv` 11 |
+# bass-(inter)face · prototype v1 — Decision log (cost-first revision)
+
+Every design decision of the run, in the order it was taken. Format: ID · date · phase · SPEC requirement(s) served · decision · alternatives considered · reason.
+&quot;Phil.&quot; = design philosophy section of `SPEC.md`. Details and numbers are in the document named under &quot;See&quot; (`00` = `docs/00_assumptions.md`, `02` = `docs/02_architecture.md`, `03` = `docs/03_enclosure_concept.md`).
+
+This log starts new with the cost-first revision. The log of the premium design (decisions D-001 … D-169, about CHF 280 per unit) is in `git show premium-v1:DECISIONS.md`; where a premium decision was kept, the entry says so.
+
+## Running cost estimate
+
+| Date | Phase | Per finished unit (5 units, everything included) | Basis |
+|---|---|---:|---|
+| 2026-11-20 | architecture, attempt 1 | CHF 56.4 | superseded: box price was an estimate for a box that is not sold in 100 mm length |
+| 2026-11-20 | architecture, revision 2 | CHF 56.6; worst case CHF 66.2 | superseded by revision 3 (headphone amplifier in DIP-8) |
+| 2026-11-20 | architecture, revision 3 | **CHF 56.5** (target ≤ 60, hard limit 80); worst case CHF 66.6; 11 Extended types | `support/cost_estimate.py`, `02` §13: library prices of 2026-11-20 for the parts, box price read from the JLCMC page (USD 2.9757); estimates for board prices, both shipping costs and the clearance fee (CHF 16 + 3 %). Worst case = all estimates at the top of their range and 15 Extended types |
+| 2026-11-20 | schematic, attempt 1 | **CHF 57.5**; worst case CHF 67.6; 11 Extended types | `support/cost_estimate.py` with the part totals of `hardware/bom_schematic.csv` (346 SMD parts, 918 joints, USD 11.62; loose parts USD 17.40 + knobs, feet); 11 part prices are estimates (public part pages show none, A52) |
+| 2026-11-20 | schematic, attempt 2 | **CHF 57.6**; CHF 63.9 if the 11 estimated part prices are twice the estimate; worst case CHF 74.1; 11 Extended types | `support/cost_estimate.py`: 357 SMD parts, 944 joints, USD 11.72; the worst case now also doubles the estimated part prices (USD 6.74 per unit, review M-17) |
+| 2026-11-23 | jlcpcb, attempt 1 | **CHF 57.0**; CHF 69.6 with this order&#x27;s worst case (boards USD 30, shipping USD 35, loose parts + 30 %, 15 Extended types); **10 Extended types** | `jlcpcb/src/cost_estimate.py`, `jlcpcb/cost_estimate.md`: JLCPCB / LCSC order CHF 47.71 per unit (bare board 2.52 E, Economic PCBA fees 8.14, SMD parts 10.58, loose parts 14.86 E, shipping 4.20 E, VAT 3.26, clearance 4.15 E) + CHF 9.30 planning value for box, panels, knobs, feet (enclosure phase replaces it). Part prices and stock from the kicad-jlcpcb-tools parts database of 2026-11-22; fees from JLCPCB&#x27;s published table; 946 joints, 358 placed parts |
+| 2026-11-23 | enclosure, attempt 1 | **CHF 64.0** (target ≤ 60, hard limit 80); CHF 59.2 if knobs and feet are found at the planned prices; CHF 83.2 with the worst cases of both orders at once | `enclosure/order/cost_estimate.md`: JLCPCB / LCSC order CHF 47.71 (C-J12) + enclosure **CHF 16.32** (planning value was 9.30): box 2.50 (price read), JLCMC shipping 2.52 E, pan-head screws 0.34 E, two panel PCBs 3.06 E (106 mm long: outside the USD 2 offer; with their remainder of the shared parcel&#x27;s VAT and clearance), knobs and feet from RS Switzerland with delivery and VAT 6.70 E, XLR screws and tape 1.20 E |
+| 2026-11-23 | enclosure, attempt 2 | **CHF 62.1** (target ≤ 60: missed by CHF 2.1; hard limit 80 kept); CHF 59.1 if knobs are found at LCSC at the planned price; CHF 81.8 with the worst cases of both orders at once | `enclosure/order/cost_estimate.md`: JLCPCB / LCSC order CHF 47.71 + J902 substitution 0.28 (through-hole socket, to be applied by the jlcpcb phase) + enclosure **CHF 14.14**: box 2.50 R, JLCMC shipping 2.52 E, LCSC fasteners 0.17 L/E, two panel PCBs with their VAT / clearance share 3.08 E, knobs from RS Switzerland with delivery and VAT 4.37 E, DIY feet and tape 1.50 E |
+
+## Phase: architecture (2026-11-20)
+
+| ID | Date | Phase | SPEC | Decision | Alternatives considered | Reason | See |
+|---|---|---|---|---|---|---|---|
+| C-001 | 2026-11-20 | architecture | 15, 16, 17, 26, Phil. Cost | USB audio bridge stays **RP2040** (C2040) with TinyUSB UAC2; flash changed to **Puya P25Q16SH** (C7466814); 12 MHz crystal C9002 (Basic) | XMOS; STM32 + ULPI PHY; CH32V305 / AT32F405; UAC1 codec chips; Winbond W25Q16JV flash (USD 1.11 today) | USD 1.46 for the bridge, 25 mA, and the premium firmware (4 in / 2 out, feedback endpoint, DFU detach) is reused with three simplifications. The Winbond flash costs four times the Puya part today | 02 §3.1 |
+| C-002 | 2026-11-20 | architecture | 15 | **Full speed, UAC2, 24-bit, fixed 48 kHz**; 96 kHz not offered (kept from premium D-002) | High-speed bridge | Does not fit a full-speed frame; every high-speed option costs CHF 4–15 and 0.2–0.4 W | 00 A01 |
+| C-003 | 2026-11-20 | architecture | 16 | **Four capture channels**: 1 bass post-gain, 2 bass pre-gain (fixed sensitivity), 3/4 analog loopback; 2 playback (kept from premium D-003) | Exactly three channels | Two stereo ADCs have four inputs; a 2 + 2 layout is handled cleanly by every DAW; two resistors and a capacitor | 00 A03 |
+| C-004 | 2026-11-20 | architecture | 17 | Firmware update by **DFU-runtime detach → RP2040 ROM bootloader**; `BOOT` / `RUN` test pads for recovery (kept from premium D-004) | Own DFU bootloader; button | Cannot be bricked, no extra code, no button on the panel | 00 A02 |
+| C-005 | 2026-11-20 | architecture | 15, 16, 26, Phil. Cost | Converters: **2 × PCM1808** (C55513) + **PCM5102A** (C107671), all strapped by pins, no I²C | PCM1865 (premium, USD 6.56); ES7210 + ES8156; ES8388 + PCM1808; AK4619VN; CS4272 | USD 2.75 for 4 in / 2 out instead of 8.05; no register set-up, so the hardware does not depend on firmware state; ground-centred DAC needs no coupling capacitors. Price: recording dynamic range 99 dB instead of 110 dB, more than a bass signal uses | 02 §3.2 |
+| C-006 | 2026-11-20 | architecture | 15, 21, Phil. Cost | **RP2040 is I²S clock master**: system clock 61.44 MHz (12 MHz × 128 ÷ 25), MCLK 12.288 MHz, BCK and LRCK integer-divided; unpopulated footprint for a 12.288 MHz oscillator | Oscillator + ADC as master (premium D-006 principle); fractional divider | No clock parts; exact 48 kHz; calculated jitter effect is below the ADC noise for bass content. Replaces premium D-006, knowingly | 02 §3.3, risk P2 |</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Add DECISIONS entries; verify references</summary><pre>{
+ &quot;command&quot;: &quot;.venv/bin/python - &lt;&lt;&#x27;EOF&#x27;\nfrom pathlib import Path\np=Path(\&quot;DECISIONS.md\&quot;); s=p.read_text()\nrow19 = [l for l in s.splitlines() if l.startswith(\&quot;| 2026-11-23 | enclosure, attempt 2 |\&quot;)][0]\nnew_row = (\&quot;| 2026-11-23 | jlcpcb, follow-up after enclosure review (C-J14) | **CHF 62.1** (unchanged at one decimal; target ≤ 60 missed by CHF 2.1, hard limit 80 kept); this order&#x27;s worst case CHF 60.62 (was 60.25) | \&quot;\n           \&quot;`jlcpcb/src/cost_estimate.py`, `jlcpcb/cost_estimate.md`: JLCPCB / LCSC order now **CHF 48.00** per unit (was 47.71: J902 through-hole socket C2684726 instead of C3975133, + USD 1.53 per order, + CHF 0.29 per unit with VAT and clearance share; loose parts USD 90.01 for 5 units, E) + enclosure CHF 14.14 (attempt 2). Order total CHF 239.98 for 5 units (USD 241.41 before VAT and clearance) |\&quot;)\ns=s.replace(row19, row19+\&quot;\\n\&quot;+new_row,1)\nc13=[l for l in s.splitlines() if l.startswith(\&quot;| C-J13 |\&quot;)][0]\ncj14=(\&quot;| C-J14 | 2026-11-23 | jlcpcb | 23, 29, 31, Phil. Cost | **J902 (front panel PCB, loose part) is ordered as XKB Connection X1321FV-2x07-C43D24 (LCSC C2684726), straight through-hole 2 × 7 socket, 1.27 mm, instead of HCTL PM127-2-07-S-4.3 (C3975133, SMD).** 6 pieces (5 + 1 spare) at USD 0.569 = 3.414 instead of 6 × 0.314 = 1.884: **+ USD 1.53 per order, + CHF 0.29 per unit** with VAT and clearance share; this order CHF 47.71 → **48.00 per unit** (CHF 239.98 for 5). Stock 262 and price read from the local kicad-jlcpcb-tools parts database (build 2026-11-22), estimates like every loose part; LCSC&#x27;s cart is binding. Applied through `jlcpcb/src/bom_substitutions.csv` (new row) and `stock_check.py` (now applies that file to the loose parts of `hardware/bom_schematic.csv`, which still names C3975133 and is not changed by this phase). J902 is not on the main board: `bom.csv`, `cpl.csv`, `gerbers.zip` unchanged (checksums identical before and after) | Keep the SMD socket (its lower lead row lies below the panel board&#x27;s top face at the front edge: not solderable, C-E05); HCTL PM127-2-07-Z-4.3-G0 (C5380276, USD 0.241): no readable drawing (C-E14) | Reason: enclosure review M2 — the front panel needs a through-hole socket soldered from the outside face (see `enclosure/order/hardware_parts.csv` item 14, `docs/08_enclosure_notes.md` §4.3, C-E05, C-E14). Cheapest through-hole part with a verified drawing; same mating series as header J901 | CE §5, OS §5 |\&quot;)\ns=s.replace(c13, c13+\&quot;\\n\&quot;+cj14,1)\np.write_text(s)\nEOF\ngrep -n \&quot;§5\\|## 5\\|^## \&quot; jlcpcb/order_settings.md | head; grep -n \&quot;4.3\&quot; docs/08_enclosure_notes.md | head -3; sed -n 14p enclosure/order/hardware_parts.csv; sed -n 15p enclosure/order/hardware_parts.csv&quot;,
+ &quot;description&quot;: &quot;Add DECISIONS entries; verify references&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>14:## 0. What is ordered where
+28:## 1. Before you start (in this order)
+35:## 2. Upload
+53:## 3. PCB options
+87:## 4. PCB assembly options
+109:## 5. BOM and CPL upload
+120:## 6. Parts soldered by hand (order B, `loose_parts.csv`)
+146:## 7. One shipment for JLCPCB and LCSC (open item O10)
+156:## 8. Placement preview: what to check
+177:## 9. Parts with a supply risk, and what to do
+27:| **Items that need a decision or a check** | 1. ledge go / no-go on the measured box (§7.2). 2. J902: `jlcpcb/loose_parts.csv` must get the through-hole XKB X1321FV-2x07-C43D24, C2684726 (§4.3, §11). 3. knobs: 11.5 mm on Gain and Mix, gaps 4.65–5.1 mm (§4.5) |
+88:| J101 bass input, NMJ6HCD2 | 14.35 | 15.3 | Ø 11.4 milled | 7.5 |
+89:| RV101 Gain | 32.95 | 14.3 | Ø 9.3 milled | 6.5 |
+13,&quot;Tinned copper wire 0.5 mm, about 10 mm per stub&quot;,&quot;9 stubs from the toggle lugs to the panel pads&quot;,9,0,&quot;offcuts of component leads&quot;,,,0,CHF,0,0,&quot;-&quot;,2026-11-23,&quot;&quot;
+14,&quot;Socket 2 x 7, 1.27 mm, straight, through-hole, 4.3 mm body, pins 2.4 mm (J902 on the front panel PCB)&quot;,&quot;mates with header J901 (XKB X1321WR-2x07J-C40D18); body on the inside face, pins soldered on the outside face&quot;,1,6,&quot;XKB Connection X1321FV-2x07-C43D24&quot;,LCSC (main parcel; line belongs in jlcpcb/loose_parts.csv),C2684726,0.569,USD,3.41,2.87,&quot;estimate: library price (1-9 pieces) and stock 262 of 2026-11-22; drawing X-X1321FV-2x07-C43D24 rev. A0 read on the public LCSC datasheet page 2026-11-23&quot;,2026-11-23,&quot;COST COUNTED IN jlcpcb/cost_estimate.md (substitution for C3975133), not in this document&#x27;s total; listed here so that the enclosure package names the part. 6 pieces = one spare&quot;</pre></details>
+<details class="tool"><summary>tool: <b>Bash</b> Fix reference, verify checksums, run phase check</summary><pre>{
+ &quot;command&quot;: &quot;sed -i &#x27;s/same mating series as header J901 | CE §5, OS §5 |/same mating series as header J901 | CE §5, OS §6 |/&#x27; DECISIONS.md &amp;&amp; grep -c \&quot;CE §5, OS §6\&quot; DECISIONS.md &amp;&amp; sha256sum jlcpcb/gerbers.zip jlcpcb/bom.csv jlcpcb/cpl.csv &amp;&amp; grep -c \&quot;C2684726\\|C3975133\&quot; jlcpcb/stock_check.csv; .venv/bin/python scripts/phase.py check jlcpcb; echo EXIT $?; git status --short jlcpcb DECISIONS.md&quot;,
+ &quot;description&quot;: &quot;Fix reference, verify checksums, run phase check&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>1
+55009311f04cd01650bf3befe19c2a199da779f34315485a89382785081f86f5  jlcpcb/gerbers.zip
+465230766a3608c7da7fe0da3e18710f9f1ee620a20267834931da5d5c096272  jlcpcb/bom.csv
+4bd94738b4c7fa9edede20d67797a7ab33a74d728323f1da4f29167b7cbd2d8a  jlcpcb/cpl.csv
+0
+PASS  file jlcpcb/order_settings.md
+PASS  file jlcpcb/cost_estimate.md
+PASS  jlcpcb/gerbers.zip exists
+PASS  gerbers contain inner layers In1/In2
+PASS  gerbers contain drill file
+PASS  gerbers contain board outline
+PASS  jlcpcb/bom.csv exists
+PASS  jlcpcb/cpl.csv exists
+PASS  BOM has lines  (76 lines)
+PASS  every BOM line has an LCSC number or is in global_sourcing.csv
+PASS  BOM and CPL designators match  (only BOM: [] only CPL: [])
+PASS  jlcpcb/stock_check.csv exists
+PASS  stock check covers every LCSC part  (missing: [])
+PASS  all parts in stock in the needed quantity  (short: [])
+PASS  at most 15 Extended part types  (10 Extended: [&#x27;C2878631&#x27;, &#x27;C107671&#x27;, &#x27;C2040&#x27;, &#x27;C55513&#x27;, &#x27;C113659&#x27;, &#x27;C7466814&#x27;, &#x27;C7519&#x27;, &#x27;C165948&#x27;, &#x27;C545214&#x27;, &#x27;C38117&#x27;])
+
+15/15 checks passed for phase &#x27;jlcpcb&#x27;.
+EXIT 0
+ M DECISIONS.md
+ M jlcpcb/cost_estimate.md
+ M jlcpcb/loose_parts.csv
+ M jlcpcb/order_settings.md
+ M jlcpcb/src/bom_substitutions.csv
+ M jlcpcb/src/stock_check.py
+ M jlcpcb/src/stock_summary.json</pre></details>
+<details class="tool"><summary>tool: <b>SubagentHandback</b> </summary><pre>{
+ &quot;message&quot;: &quot;The J902 swap is done through the phase&#x27;s own scripts, and `.venv/bin/python scripts/phase.py check jlcpcb` passes 15/15 with 10 Extended types. `gerbers.zip`, `bom.csv` and `cpl.csv` have the same checksums before and after. The swap adds USD 1.53 to the order and CHF 0.29 per unit (you estimated 0.28; the exact difference is 0.286). Nothing was committed, `phase.py done` was not run, and nothing outside the local files was contacted.\n\n**New figures (from `cost_estimate.py`)**\n- **JLCPCB / LCSC order:** CHF 239.98 for 5 units (USD 241.41 before VAT and clearance). It was CHF 238.55 / USD 239.88.\n- **Per unit:** CHF 48.00, was 47.71.\n- **Loose parts:** USD 90.01, was 88.48. The front-panel share is USD 20.25, was 18.72.\n- **Finished unit with the enclosure&#x27;s CHF 14.14:** CHF 62.1, the same at one decimal. This order&#x27;s worst case is CHF 60.62, was 60.25.\n\nThe J902 price and stock were re-read read-only from the local parts database (build 2026-11-22): 6 × USD 0.569 = 3.414, stock 262. Both are labelled as estimates like the other loose parts.\n\n**How it was applied:** `make_bom_cpl.py` only substitutes parts that are on the main board, and J902 is not, so a new row in `bom_substitutions.csv` alone changes nothing. I changed `stock_check.py` to apply `bom_substitutions.csv` to the hand-soldered parts too. `hardware/bom_schematic.csv`, which is outside this phase, still names C3975133. `make_bom_cpl.py` was not changed and not re-run.\n\n**Changed files**\n- `/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/src/bom_substitutions.csv`: new row C3975133 → C2684726, decision C-J14.\n- `/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/src/stock_check.py`: new `substitutions()` function applied to the loose parts. The one-spare entry now uses C2684726, and the substitution is written into each line&#x27;s note.\n- `/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/loose_parts.csv` (regenerated): the J902 line is now C2684726, X1321FV-2x07-C43D24, qty 6, USD 0.569, 3.414, stock 262.\n- `/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/src/stock_summary.json` (regenerated): loose-part totals.\n- `/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/cost_estimate.md`: same structure, figures updated in the summary, the loose-parts table (J902 line moved to its sorted place), sections 6 and 7 and the worst-case sentence. Section 5 has a new paragraph explaining the swap.\n- `/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/jlcpcb/order_settings.md`: J902 row in the section 6 table now names C2684726, through-hole, soldered from the panel&#x27;s outside face, and refers to C-J14.\n- `/home/<span class="rd" title="private, blacked out">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>/bass-interface/DECISIONS.md`: C-J14 added after C-J13 with the reason you gave (enclosure review M2, `hardware_parts.csv` item 14, `08` §4.3, C-E05 and C-E14). There is also a new running-cost row, \&quot;jlcpcb, follow-up after enclosure review (C-J14)\&quot;.\n- `stock_check.csv` was regenerated but is byte-identical: it lists only the 76 lines of `bom.csv`, and J902 was never one of them.\n\n**Checksums (sha256, identical before and after)**\n- `gerbers.zip`: 55009311f04cd01650bf3befe19c2a199da779f34315485a89382785081f86f5\n- `bom.csv`: 465230766a3608c7da7fe0da3e18710f9f1ee620a20267834931da5d5c096272\n- `cpl.csv`: 4bd94738b4c7fa9edede20d67797a7ab33a74d728323f1da4f29167b7cbd2d8a\n\nC-J12 still records the old CHF 47.71 / 57.0 figures. I left it as the history of that attempt; C-J14 replaces those figures.&quot;
+}</pre></details>
+<details class="tool"><summary>result</summary><pre>{&quot;success&quot;:true,&quot;message&quot;:&quot;Report delivered to your caller.&quot;}</pre></details>

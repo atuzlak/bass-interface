@@ -78,6 +78,7 @@ The supply voltages, the output levels, and the gain and DC voltage of the headp
 | [`paper/`](paper/) | the paper and its LaTeX source |
 | [`data/`](data/README.md) | recordings, analysis scripts and simulation results of the paper |
 | [`CLAUDE.md`](CLAUDE.md), [`.claude/agents/`](.claude/agents/), [`reviews/`](reviews/) | the rules for the agents and the reviews of each step |
+| [`docs/design_sessions/`](docs/design_sessions/index.html) | the complete sessions with the agents, as HTML pages ([readable on the project page](https://people.ee.ethz.ch/~atuzlak/ai-hardware/sessions/)) |
 
 **Open.** Open `hardware/bass-interface.kicad_pro` with KiCad 10 or newer. A few 3D models are missing in the 3D view, see [THIRD_PARTY.md](THIRD_PARTY.md); the board itself is complete.
 
@@ -104,7 +105,11 @@ The design documents were written by the agents before the boards were ordered. 
 | 11–14 Dec | Through-hole parts soldered, first power-up, measurements |
 | 15 Dec | Paper and data published |
 
-Each step is documented where it happened: the decisions with their reasons in `DECISIONS.md` (the first run's log is in the tag below), the reviews in `reviews/`, my 18 inputs from the second run on in `data/design_process/inputs_18.csv`, and my inputs during the first run in [`docs/design_history/`](docs/design_history/README.md). The conversations with the agents themselves are not published.
+![How the design was made. Top: the loop every design phase went through, from the specification over the phase agent and the automatic checks to an independent review, with failed reviews sent back. Bottom: the timeline of both design runs and the preparation of the order, one bar per phase, with the review results and the author's inputs.](docs/figures/workflow.png)
+
+Each step is documented where it happened: the decisions with their reasons in `DECISIONS.md` (the first run's log is in the tag below), the reviews in `reviews/`, my 18 inputs from the second run on in `data/design_process/inputs_18.csv`, and my inputs during the first run in [`docs/design_history/`](docs/design_history/README.md).
+
+The complete sessions with the agents, from the first run to the preparation of the order, are in [`docs/design_sessions/`](docs/design_sessions/index.html); GitHub shows them as source code, so they are also [readable on the project page](https://people.ee.ethz.ch/~atuzlak/ai-hardware/sessions/). Private details are blacked out, and content of third parties (web pages, data sheets) is replaced by a note with its source. I drafted the specification and the workflow rules with the help of Claude chat; those conversations are not published.
 
 ### Earlier design version
 
