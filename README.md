@@ -104,7 +104,7 @@ The design documents were written by the agents before the boards were ordered. 
 | 11–14 Dec | Through-hole parts soldered, first power-up, measurements |
 | 15 Dec | Paper and data published |
 
-Each step is documented where it happened: the decisions with their reasons in `DECISIONS.md` (the first run's log is in the tag below), the reviews in `reviews/`, my 18 inputs from the second run on in `data/design_process/inputs_18.csv`. The conversations with the agents themselves are not published.
+Each step is documented where it happened: the decisions with their reasons in `DECISIONS.md` (the first run's log is in the tag below), the reviews in `reviews/`, my 18 inputs from the second run on in `data/design_process/inputs_18.csv`, and my inputs during the first run in [`docs/design_history/`](docs/design_history/README.md). The conversations with the agents themselves are not published.
 
 ### Earlier design version
 
